@@ -9,12 +9,43 @@ if (location.protocol === 'file:') {
 
 const menu = document.querySelector('#menu')
 function toggle(open) {
+  if (!open) closeGroup()
   menu.setAttribute('aria-expanded', open)
   menu.textContent = open ? '×' : '☰'
   document.querySelector('#links').classList.toggle('open', open)
 }
 menu.onclick = () => toggle(menu.getAttribute('aria-expanded') !== 'true')
-document.onkeydown = e => { if (e.key === 'Escape') toggle(false) }
+const navigation = document.querySelector('#links')
+const mobile = matchMedia('(max-width: 1050px)')
+function closeGroup(restoreFocus = false) {
+  const group = navigation.querySelector('details[open]')
+  if (!group) return
+  group.open = false
+  if (restoreFocus) group.querySelector('summary').focus()
+}
+menu.addEventListener('click', () => {
+  if (navigation.classList.contains('open')) navigation.querySelector('summary').focus()
+})
+navigation.addEventListener('click', event => {
+  const summary = event.target.closest('summary')
+  if (summary && !summary.parentElement.open) closeGroup()
+  if (event.target.closest('a')) toggle(false)
+})
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return
+  if (navigation.querySelector('details[open]')) closeGroup(true)
+  else if (navigation.classList.contains('open')) {
+    toggle(false)
+    menu.focus()
+  }
+})
+for (const type of ['click', 'focusin']) {
+  document.addEventListener(type, event => {
+    if (!navigation.contains(event.target) && !menu.contains(event.target)) toggle(false)
+    else if (type === 'focusin' && event.target.closest('summary') && !event.target.closest('details').open) closeGroup()
+  })
+}
+mobile.addEventListener('change', () => toggle(false))
 const scope = document.querySelector('#scope')
 if (scope) {
   const selected = new URLSearchParams(location.search).get("scope")

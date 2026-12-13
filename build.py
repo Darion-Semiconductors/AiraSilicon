@@ -8,9 +8,45 @@ template = Path('source/home.tpl').read_text().replace(' id=""','')
 def block(tag, key=''):
     return re.search(f'<{tag}{key}>.*?</{tag}>', template, re.S)[0]
 
-nav = ['Capabilities','Solutions','Insights','About','Careers','Contact']
-links = ''.join(f'<a href="/{x.lower()}">{x}</a>' for x in nav)
-header = re.sub('<nav.*?</nav>',f'<nav id="links">{links}</nav>',block('header'),flags=re.S)
+navigation = {
+    'Capabilities': ('Explore our engineering services', [
+        ('fpga','FPGA prototyping','Run firmware before silicon arrives.'),
+        ('rtl','RTL verification','Check design behavior and coverage.'),
+        ('lab','Post-silicon validation','Investigate faults on the bench.'),
+        ('teams','Dedicated teams','Add specialists to your team.')]),
+    'Solutions': ('Compare engagement models', [
+        ('solutions#milestones','Milestone delivery','Agree on a defined result and acceptance tests.'),
+        ('solutions#dedicated','Dedicated team','Plan ongoing work across releases.'),
+        ('solutions#kickoff','Project kickoff','Set priorities and review the first results.')]),
+    'Insights': ('Browse guides and worksheets', [
+        ('prototype-plan','FPGA test plan','Define a repeatable firmware test.'),
+        ('coverage-review','RTL coverage review','Track gaps and verification decisions.'),
+        ('bring-up-log','Board bring-up log','Compare successful and failed boots.')]),
+    'About': ('Get to know AiraSilicon', [
+        ('about#about','Our mission','See how hardware and firmware teams collaborate.'),
+        ('about#leadership','Technical leadership','Explore engineering responsibilities.'),
+        ('about#ip','Intellectual property','Review confidentiality and ownership.')]),
+    'Careers': ('Explore engineering careers', [
+        ('careers#life','Life at AiraSilicon','Learn how engineers work together.'),
+        ('careers#careers','Open roles','Find a position and apply by email.'),
+        ('careers#application','Application guidance','Choose a project to share with us.')]),
+    'Contact': ('Contact AiraSilicon', [
+        ('contact#project','Project inquiries','Describe your goals and timeline.'),
+        ('contact#billing','Billing and purchasing','Get help with invoices or purchase orders.'),
+        ('careers#careers','Recruitment','Contact the team about an opening.')]),
+}
+
+def dropdown(label, overview, destinations):
+    entries = ''.join(
+        f'<a href="/{path}">{title}<span>{description}</span></a>'
+        for path, title, description in destinations)
+    return (f'<details name="primary" class="group"><summary>{label}</summary>'
+            f'<div class="panel"><a href="/{label.lower()}">{overview} <i aria-hidden="true">→</i></a>'
+            f'<div class="destinations">{entries}</div></div></details>')
+
+links = ''.join(f'<a href="/{x.lower()}">{x}</a>' for x in navigation)
+groups = ''.join(dropdown(label, *data) for label, data in navigation.items())
+header = re.sub('<nav.*?</nav>',f'<nav id="links" aria-label="Main">{groups}</nav>',block('header'),flags=re.S)
 header = header.replace('#top','/').replace('#contact','/contact')
 footer = block('footer').replace('#top','/').replace('<details id="msa">',f'<nav aria-label="Footer">{links}</nav><details id="msa">')
 pages = []
@@ -63,6 +99,8 @@ def page(slug, title, description, body, group=None):
     active = group or slug
     active_url = '/' if active == 'index' else '/'+active
     bar = header.replace(f'href="{active_url}">',f'href="{active_url}" aria-current="{"location" if group else "page"}">')
+    if group:
+        bar = bar.replace(f'href="/{slug}">', f'href="/{slug}" aria-current="page">')
     Path(slug+'.html').write_text(head+bar+'\n<main>'+body+'</main>\n'+footer+'\n<script src="site.js"></script></body></html>\n')
 
 def artwork(index):
@@ -88,8 +126,11 @@ def cta(i=4):
     return f'<a class="cta" href="/contact?scope={i}">Discuss your project <i>→</i></a>'
 
 def split(title,body,label=''):
+    anchors = {'Milestone delivery':'milestones','Dedicated team':'dedicated',
+               'Kickoff and review':'kickoff','What to include':'application'}
+    anchor = f' id="{anchors[title]}"' if title in anchors else ''
     eyebrow=f'<small>{label}</small>' if label else ''
-    return f'<section><div>{eyebrow}<h2>{title}</h2></div><div>{body}</div></section>'
+    return f'<section{anchor}><div>{eyebrow}<h2>{title}</h2></div><div>{body}</div></section>'
 
 def item(slug,title,desc):
     return f'<a class="item" href="/{slug}"><div><h3>{title}</h3><p>{desc}</p></div><i>↗</i></a>'
@@ -187,7 +228,7 @@ careers_intro = 'Explore life at AiraSilicon and find open roles in FPGA verific
 careers_nav = '<div class="actions"><a class="cta" href="#careers">View open roles ↓</a><a href="#life">Life at AiraSilicon ↓</a></div>'
 careers_body = hero('Careers',careers_title,careers_intro,careers_nav)+block('section',' id="life" aria-labelledby="life-title"')+jobs
 page('careers',careers_title,careers_intro,careers_body+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
-contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
+contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form id="project"><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
 landing('contact','Contact AiraSilicon','Tell us which milestone you are working toward. The form prepares a draft for you to send from your email app.',contact)
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}</loc></url>\n' for url in pages)+'</urlset>')
 

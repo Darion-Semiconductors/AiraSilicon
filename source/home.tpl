@@ -159,7 +159,7 @@
 <h3>We help engineering teams make hardware and software work together.</h3>
 <p>A design can pass simulation and still behave differently when firmware runs on a board. Our engineers follow a problem across those boundaries, comparing the design specification with simulation results, firmware logs and measurements from the lab.</p>
 <p>We can take responsibility for a specific milestone or join your team across multiple releases. In either case, we document what we tested, what we learned and what still needs attention.</p>
-<details id="">
+<details id="leadership">
 <summary>Technical Leadership Team</summary>
 <p>Managing Proprietor / Founder: Dedicated VLSI and hardware operations lead driving company strategy, commercial governance, and client engagements. Oversees lab asset acquisition, quality protocols, and contractual execution.</p>
 <p>Engineering & Verification Lead: Systems architect directing UVM testbench execution, FPGA mapping pipelines, and hardware laboratory safety. Ensures all delivered bitstreams and validation matrices meet customer acceptance criteria.</p>
@@ -212,7 +212,7 @@
 <p>General & Client Inquiries<br>
 <a href="mailto:contact@airasilicon.in">contact@airasilicon.in</a>
 </p>
-<p>Billing, Invoicing & POs<br>
+<p id="billing">Billing, Invoicing & POs<br>
 <a href="mailto:billing@airasilicon.in">billing@airasilicon.in</a>
 </p>
 </div>

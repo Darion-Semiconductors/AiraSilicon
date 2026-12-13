@@ -49,6 +49,10 @@ for url, file in files.items():
     for srcset in re.findall('srcset="([^"]+)"',html):
         for candidate in srcset.split(','):
             assert Path(candidate.split()[0]).is_file(), (file,candidate)
+    navigation = one('<nav id="links" aria-label="Main">(.*?)</nav>')
+    assert navigation.count('<details name="primary"') == 6, file
+    for panel in re.findall('<div class="destinations">(.*?)</div>', navigation):
+        assert panel.count('<span>') >= 3, file
     links[url]=set()
     for href in re.findall('<a [^>]*href="([^"]+)"',html):
         dest=urlsplit(urljoin(url,href))
