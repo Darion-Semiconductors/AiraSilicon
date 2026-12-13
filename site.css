@@ -199,3 +199,9 @@ section{overflow-wrap:anywhere}
   .destinations a{padding:10px 12px;background:#f8fafc;margin-bottom:3px}
   .destinations span{font-size:13px}
 }
+
+.footer-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;padding:6px 0 12px}
+.footer-info h3{font:600 15px/1.4 Inter;letter-spacing:normal;margin:0}
+.footer-info p{font-size:15px;line-height:1.65;margin:8px 0 0;max-width:65ch}
+.footer-info a{min-height:44px;margin-top:6px;line-height:1.45}
+@media(max-width:850px){.footer-info{grid-template-columns:1fr;gap:22px}}
