@@ -254,7 +254,10 @@ Telangana 500081, India</p>
 <svg width="42" height="40" viewBox="0 0 42 40" fill="currentColor">
 <path d="M0 36 18 3h7L7 36zm11 0L27 7l4 7-12 22zm11 0 11-19 9 19h-8l-2-5-3 5z"/>
 </svg>AiraSilicon</a>
-<p>Semiconductor and systems engineering across digital design, embedded firmware and hardware testing.</p>
+<div class="company-overview">
+<p>AiraSilicon is a semiconductor and systems engineering company based in Hyderabad, India. We help product teams design digital circuits, develop embedded firmware and test how the two work together on physical hardware.</p>
+<p>Our engineers can take on a specific milestone, such as getting a prototype board to boot, or work alongside your team across multiple product releases.</p>
+</div>
 <a class="location-link" href="/contact#location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>T-Hub, Hyderabad, India</a>
 <details id="msa">
 <summary>Master Services Agreement</summary>
