@@ -1,0 +1,2 @@
+Requirement,Coverage point,Seed,Evidence,Finding,Next action,Owner,Reviewer,Status
+BUS-07,Read stall during burst,173,wave-173,Monitor missed stall,Check sampling event,Verification lead,Design lead,Open

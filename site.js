@@ -1,0 +1,47 @@
+const menu = document.querySelector('#menu')
+function toggle(open) {
+  menu.setAttribute('aria-expanded', open)
+  menu.textContent = open ? '×' : '☰'
+  document.querySelector('#links').classList.toggle('open', open)
+}
+menu.onclick = () => toggle(menu.getAttribute('aria-expanded') !== 'true')
+document.onkeydown = e => { if (e.key === 'Escape') toggle(false) }
+const scope = document.querySelector('#scope')
+if (scope) {
+  const selected = new URLSearchParams(location.search).get("scope")
+  scope.selectedIndex = /^[0-3]$/.test(selected) ? Number(selected) : 4
+}
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]')
+  if (!link) return
+  toggle(false)
+  const target = document.querySelector(link.hash)
+  if (target instanceof HTMLDetailsElement) target.open = true
+})
+function reveal() {
+  const el = document.getElementById(location.hash.slice(1))
+  if (el instanceof HTMLDetailsElement) el.open = true
+}
+window.onhashchange = reveal
+reveal()
+const email = document.querySelector('#email')
+if (email) {
+email.oninput = () => email.setCustomValidity(/@(gmail|hotmail|yahoo|outlook|icloud|protonmail|live)\./i.test(email.value) ? 'Enter your business email address.' : '')
+document.querySelector('form').onsubmit = e => {
+  e.preventDefault()
+  const body = Array.from(new FormData(e.target), ([k,v]) => k + ': ' + v).join('\n')
+  location.href = 'mailto:contact@airasilicon.in?subject=' + encodeURIComponent(scope.value) + '&body=' + encodeURIComponent(body)
+  e.target.querySelector('p').textContent = 'If your email app didn’t open, send your inquiry to contact@airasilicon.in.'
+}
+}
+
+// Preserve bookmarks from the original single-page site.
+if (document.querySelector('.hero')) {
+  const legacy = ['contact','careers','solutions','about','fpga','rtl','teams','lab']
+  const redirect = () => {
+    const name = location.hash.slice(1)
+    if (legacy.includes(name)) location.replace(name + '.html')
+  }
+  window.addEventListener('hashchange', redirect)
+  redirect()
+}

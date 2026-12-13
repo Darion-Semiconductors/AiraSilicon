@@ -1,0 +1,188 @@
+"""Run python3 build.py to regenerate the static site."""
+from pathlib import Path
+import re
+import json
+from html import escape
+
+template = Path('source/home.tpl').read_text().replace(' id=""','')
+def block(tag, key=''):
+    return re.search(f'<{tag}{key}>.*?</{tag}>', template, re.S)[0]
+
+nav = ['Capabilities','Solutions','Insights','About','Careers','Contact']
+links = ''.join(f'<a href="{x.lower()}.html">{x}</a>' for x in nav)
+header = re.sub('<nav.*?</nav>',f'<nav id="links">{links}</nav>',block('header'),flags=re.S)
+header = header.replace('#top','index.html').replace('#contact','contact.html')
+footer = block('footer').replace('#top','index.html').replace('<details id="msa">',f'<nav aria-label="Footer">{links}</nav><details id="msa">')
+pages = []
+base = 'https://airasilicon.in/'
+topics = {
+    'index':'FPGA Prototyping & Silicon Validation in India',
+    'capabilities':'Semiconductor Engineering Services',
+    'solutions':'VLSI Engineering Engagement Models',
+    'about':'Semiconductor Engineering Team in India',
+    'careers':'FPGA, Firmware & Silicon Validation Careers',
+    'contact':'Contact Our Semiconductor Engineering Team',
+    'prototype-plan':'FPGA Prototype Test Plan and CSV Template',
+    'coverage-review':'RTL Coverage Review Guide and Worksheet',
+    'bring-up-log':'Board Bring-Up Log Template and Example',
+    'teams':'Dedicated VLSI Engineering Teams',
+    'lab':'Post-Silicon Validation & Board Bring-Up',
+    'insights':'FPGA, RTL & Board Bring-Up Guides',
+}
+def metadata(slug,title,description,url,group):
+    headline = topics.get(slug,title)+' | AiraSilicon'
+    org = {'@type':'Organization','@id':base+'#organization','logo':base+'logo.svg','name':'AiraSilicon','url':base}
+    site = {'@type':'WebSite','@id':base+'#website','name':'AiraSilicon','url':base,'publisher':{'@id':org['@id']}}
+    kind = {'about':'AboutPage','contact':'ContactPage','insights':'CollectionPage','capabilities':'CollectionPage'}.get(slug,'WebPage')
+    current = {'@type':kind,'@id':url+'#page','url':url,'name':headline,'description':description,'isPartOf':{'@id':site['@id']}}
+    if slug=='about':
+        current['mainEntity']={'@id':org['@id']}
+    if group=='capabilities':
+        current['mainEntity']={'@type':'Service','name':title,'description':description,'provider':{'@id':org['@id']}}
+    if group=='insights':
+        current['mainEntity']={'@type':'TechArticle','headline':title,'description':description,'publisher':{'@id':org['@id']},'url':url}
+        current['mainEntity']['encoding']={'@type':'MediaObject','encodingFormat':'text/csv','contentUrl':base+slug+'.csv'}
+    if slug!='index':
+        trail=[('Home',base)]
+        if group:
+            trail.append((group.title(),base+group+'.html'))
+        trail.append((title,url))
+        current['breadcrumb']={'@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':i,'name':label,'item':link}
+            for i,(label,link) in enumerate(trail,1)]}
+    data=json.dumps({'@context':'https://schema.org','@graph':[org,site,current]},ensure_ascii=False).replace('<',r'\u003c')
+    return template.split('<header>')[0].format(title=escape(headline),description=escape(description),
+        url=url,kind='article' if group=='insights' else 'website',schema=data,
+        )
+
+def page(slug, title, description, body, group=None):
+    url = base + (slug+'.html' if slug!='index' else '')
+    pages.append(url)
+    head = metadata(slug,title,description,url,group)
+    active = group or slug
+    bar = header.replace(f'href="{active}.html">',f'href="{active}.html" aria-current="{"location" if group else "page"}">')
+    Path(slug+'.html').write_text(head+bar+'\n<main>'+body+'</main>\n'+footer+'\n<script src="site.js"></script></body></html>\n')
+
+def artwork(index):
+    # Draw vector signal traces over a measurement grid.
+    paths=[]
+    for row in range(5):
+        y=55+row*38
+        d=f'M0 {y}'
+        for j in range(10):
+            x=j*48
+            if (index+row*3+j*j+j*row)%7<4:
+                d+=f'H{x+8}v-22h28v22'
+        paths.append(f'<path d="{d}H480" opacity="{1-row*.12}"/>')
+    return '<svg class="signal" aria-hidden="true" viewBox="0 0 480 240" fill="none" stroke="currentColor" stroke-width="2">'+''.join(paths)+'</svg>'
+
+def hero(label,title,desc,action='',parent=''):
+    crumb='<a href="index.html">Home</a> / '
+    if parent:
+        crumb+=f'<a href="{parent.lower()}.html">{parent}</a> / '
+    return f'<div class="banner"><div><div class="crumb">{crumb}{label}</div><h1>{title}</h1><p>{desc}</p>{action}</div>{artwork(len(pages))}</div>'
+
+def cta(i=4):
+    return f'<a class="cta" href="contact.html?scope={i}">Discuss your project <i>→</i></a>'
+
+def split(title,body,label=''):
+    eyebrow=f'<small>{label}</small>' if label else ''
+    return f'<section><div>{eyebrow}<h2>{title}</h2></div><div>{body}</div></section>'
+
+def item(slug,title,desc):
+    return f'<a class="item" href="{slug}.html"><div><h3>{title}</h3><p>{desc}</p></div><i>↗</i></a>'
+
+services=[
+('fpga','FPGA prototyping & emulation','AiraSilicon maps ASIC designs onto FPGA boards so firmware teams can test drivers and interfaces before silicon arrives.',
+'Which parts of the design need to run on the board?','Start with the firmware path you want to exercise. For a PCIe driver, that might mean enumerating the device, reading a register and completing one transfer. We map the required logic and document where the prototype differs from the target chip.',
+'Target device, clock constraints, available boards and the first firmware milestone.'),
+('rtl','RTL design & functional verification','Our RTL verification engineers build SystemVerilog and UVM testbenches, check assertions and review coverage gaps before tape-out.',
+'What happens when requests overlap?','Consider a peripheral that receives a reset during a pending write. We agree on the expected result, encode the rule in a checker and exercise variations in the timing of both events. Coverage reports show which cases still need attention.',
+'Design maturity, interfaces, existing simulation environment and coverage goals.'),
+('lab','Post-silicon validation','Our post-silicon validation team brings up boards, investigates intermittent boot failures and measures performance across voltage and temperature ranges.',
+'Why does a board boot only some of the time?','We compare successful and failed boots using a shared time reference. Aligning power, reset, clock and firmware events helps narrow the investigation to the first point where traces diverge.',
+'Board revision, target operating conditions, observed symptoms and available instruments.'),
+('teams','Dedicated engineering teams','Add dedicated VLSI engineers in India to your team for RTL verification, firmware development or laboratory testing.',
+'Who owns each handoff?','For a shared validation effort, your design lead may own the acceptance criteria while our engineers own test execution and evidence collection. A named reviewer decides whether each issue is closed or needs another run.',
+'Skills required, collaboration hours, expected duration and the first work package.')]
+guides=[
+('prototype-plan','Planning your first FPGA prototype','Plan an FPGA prototype by choosing a measurable firmware milestone, defining the RTL boundary and documenting a repeatable board test.',0,[
+('Choose one observable outcome','“Boot the software” leaves too much open. A sharper first target is to run a driver that reads a known device ID through the intended bus. Write down the expected value and the point where you will capture the transaction.'),
+('Set the prototype boundary','List the blocks on that path, from the processor interface to the register file. Mark each as mapped RTL, board hardware or a model. If a peripheral is modeled, record which timing assumptions the model leaves untested.'),
+('Make the run repeatable','Bundle the bitstream identifier, board revision, clock settings, firmware commit and expected console output. Ask another engineer to repeat the test from a powered-off board using only those notes.')]),
+('coverage-review','Reviewing RTL coverage gaps','Review RTL coverage gaps by tracing each bin to a requirement, checking stimulus and sampling, and recording a test or waiver decision.',1,[
+('Trace a gap to a requirement','Suppose the coverage report shows no stalled reads during a burst. Check whether the interface specification allows that combination and whether the monitor samples the stall before or after the transfer completes.'),
+('Separate stimulus from observation','Look for a matching transaction in a waveform. If the transaction occurred, inspect sampling conditions. If it never occurred, review constraints and sequences before adding more random seeds.'),
+('Document the decision','Record the requirement, coverage point, seed, waveform and owner. For an unreachable case, attach the rationale and reviewer approval. For a missing test, keep the case open until a regression confirms it.')]),
+('bring-up-log','What belongs in a board bring-up log?','A board bring-up log records hardware and firmware revisions, test conditions, time-aligned traces and the first difference between passing and failing runs.',2,[
+('Identify the setup','Record the board serial number and revision, silicon stepping, firmware build, boot source and connected peripherals. Distinguish a cold start from a reset with power still applied.'),
+('Align the evidence','Choose a shared event such as reset release. Save the scope capture and serial log against the same run ID. Label each trace with its signal name, units and time reference.'),
+('Compare a pass and a failure','Keep both records. If the first difference is a missing clock before firmware starts, flag that observation separately from any proposed cause. Change one condition per repeat and log the result.')])]
+worksheets = {
+    'prototype-plan': (
+        'FPGA prototype test plan',
+        'Use one row per firmware milestone. Replace the sample register value with the value in your specification. Keep the modeled blocks visible when reviewing what the test proves.',
+        'Test ID,Milestone,Mapped logic,Modeled blocks,Board,Bitstream,Firmware,Expected result,Observed result,Evidence,Status',
+        'P01,Read device ID,Control bus and ID register,External memory,Rev A,build-04,fw-12,ID 0x1234,ID 0x1234,trace-P01,Pass'),
+    'coverage-review': (
+        'RTL coverage review worksheet',
+        'Use one row per coverage gap. In this example the waveform shows a stall but the coverage monitor misses it. Keep the item open until a rerun confirms the fix.',
+        'Requirement,Coverage point,Seed,Evidence,Finding,Next action,Owner,Reviewer,Status',
+        'BUS-07,Read stall during burst,173,wave-173,Monitor missed stall,Check sampling event,Verification lead,Design lead,Open'),
+    'bring-up-log': (
+        'Board bring-up log template',
+        'Log each boot separately. These two example runs share a setup and time reference. The missing serial message narrows the investigation but does not establish the cause.',
+        'Run ID,Board,Silicon,Firmware,Boot mode,Time reference,Scope capture,Serial log,Observation,Outcome',
+        'B01,Rev A unit 2,A1,fw-12,Cold,Reset release,B01.wfm,B01.log,Boot message at 42 ms,Pass\nB02,Rev A unit 2,A1,fw-12,Cold,Reset release,B02.wfm,B02.log,No message within 500 ms,Fail')
+}
+
+def worksheet(slug):
+    name, instructions, columns, rows = worksheets[slug]
+    Path(slug+'.csv').write_text(columns+'\n'+rows+'\n')
+    fields = ''.join(f'<li>{field}</li>' for field in columns.split(','))
+    return split(name, f'<p>{instructions}</p><details><summary>Worksheet fields</summary><ul>{fields}</ul></details>'
+                 f'<a class="download" href="{slug}.csv" download>Download {name} (CSV) ↓</a>', 'Worked example')
+
+catalog=''.join(item(*s[:3]) for s in services)
+library=''.join(item(*g[:3]) for g in guides)
+home=template.split('<main>')[1].split('<section id="capabilities">')[0]
+for name in ['fpga','lab','teams','contact']:
+    home=home.replace('#'+name,name+'.html')
+home+= '<div id="capabilities">'+split('From RTL to validation',catalog,'Capabilities')+'</div>'
+home+=split('Engineering insights',library,'Field guides')+split('Work with us',item('solutions','Plan an engagement','Compare milestone delivery and dedicated teams.')+item('about','About AiraSilicon','Meet the engineering functions behind our work.')+item('careers','Careers','Explore FPGA, firmware and lab roles.'))
+page('index','AiraSilicon','AiraSilicon provides FPGA prototyping, RTL verification, post-silicon validation and dedicated VLSI engineering teams in India.',home)
+def landing(slug,title,desc,content):
+    page(slug,title,desc,hero(slug.title(),title,desc)+content)
+landing('capabilities','Semiconductor engineering services','Compare FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams by scope and deliverables.',split('Our services',catalog)+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
+landing('insights','FPGA, RTL and board bring-up guides','Practical guides for engineers planning prototypes, reviewing coverage and bringing up boards.',split('Field guides',library))
+for i,(slug,title,desc,question,example,inputs) in enumerate(services):
+    source=block('details',f' id="{slug}"')
+    output=source.split('Deliverables: ')[1].split('</p>')[0]
+    body=hero('Service',title,desc,cta(i),'Capabilities')
+    body+=split(question,f'<p>{example}</p>','Project example')
+    body+=split('Scope of work',re.search('<ul>.*?</ul>',source,re.S)[0]+f'<h3>What you receive</h3><p>{output}</p>')
+    body+=split('Start a conversation',f'<p>Include these details in your inquiry.</p><p>{inputs}</p>'+cta(i))
+    related = [2,0,3,1][i]
+    resource = item(*guides[i][:3]) if i<3 else item('solutions','Engagement models','Plan responsibilities and delivery milestones.')
+    body+=split('Explore further',resource+item(*services[related][:3]))
+    page(slug,title,desc,body,'capabilities')
+for slug,title,desc,i,steps in guides:
+    body=hero('Field guide',title,desc,'<a href="#worksheet">Jump to the CSV template ↓</a>',parent='Insights')
+    for n,(heading,copy) in enumerate(steps,1):
+        body+=split(heading,f'<p>{copy}</p>',f'0{n}')
+    body+='<div id="worksheet">'+worksheet(slug)+'</div>'
+    body+=split('Related reading',item(*services[i][:3])+item(*guides[(i+1)%len(guides)][:3]))
+    page(slug,title,desc,'<article>'+body+'</article>','insights')
+landing('solutions','Engagement models','Choose a defined milestone or a dedicated engineering team based on how often your priorities change.',
+split('Milestone delivery','<p>Choose this model when you can define a testable result, such as a working FPGA image or a validation report for a board revision. We agree on the inputs, acceptance tests and review dates in a statement of work.</p>'+item('capabilities','Explore services','Compare technical deliverables.'))+
+split('Dedicated team','<p>Choose this model when multiple releases share a changing backlog. Your technical lead sets priorities and our engineers track progress, blockers and test results in your team’s tools.</p>'+item(*services[3][:3]))+
+split('Kickoff and review','<ol><li>Describe the next engineering decision and its deadline.</li><li>Agree on confidentiality, access boundaries, deliverables and ownership before sharing design files.</li><li>Review the first test evidence together and agree on the next milestone.</li></ol>'+cta()))
+about=block('section',' id="about"')
+landing('about','About AiraSilicon','We are an India-based semiconductor engineering firm working across digital design, FPGA prototyping and lab validation.',about+split('How we work',item('solutions','Client partnerships','See how we organize a project and define ownership.')+item('careers','Join the team','Explore engineering roles.')))
+jobs=block('section',' id="careers"').replace('Build Real Hardware With Us.','Open engineering roles')
+landing('careers','Careers in FPGA, firmware and silicon validation','Work on the path from simulated logic to a working board. Explore our engineering roles and apply by email.',jobs+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
+contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
+landing('contact','Contact AiraSilicon','Tell us which milestone you are working toward. The form prepares a draft for you to send from your email app.',contact)
+Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}</loc></url>\n' for url in pages)+'</urlset>')
+
+Path('robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')

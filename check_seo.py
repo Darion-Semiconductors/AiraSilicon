@@ -1,0 +1,90 @@
+"""Offline regression checks for generated AiraSilicon pages."""
+import csv
+import json
+import re
+from html import unescape
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
+from xml.etree import ElementTree
+
+base = 'https://airasilicon.in/'
+robots = RobotFileParser()
+robots.parse(Path('robots.txt').read_text().splitlines())
+assert base+'sitemap.xml' in robots.site_maps()
+locations = ElementTree.parse('sitemap.xml').findall('.//{*}loc')
+urls = {node.text for node in locations}
+assert len(urls) == len(locations)
+files = {base+('' if f.name=='index.html' else f.name):f for f in Path('.').glob('*.html')}
+assert urls == files.keys(), urls.symmetric_difference(files)
+titles, descriptions, links = set(), set(), {}
+for url, file in files.items():
+    html = file.read_text()
+    def one(pattern):
+        matches = re.findall(pattern, html, re.S)
+        assert len(matches)==1 and matches[0].strip(), (file,pattern)
+        return unescape(matches[0])
+    assert robots.can_fetch('*',url), file
+    assert one('<link rel="canonical" href="(.*?)">') == url
+    one('<h1.*?>(.*?)</h1>')
+    title = one('<title>(.*?)</title>')
+    desc = one('<meta name="description" content="(.*?)">')
+    assert title not in titles and desc not in descriptions, file
+    titles.add(title)
+    descriptions.add(desc)
+    for prop, value in [('url',url),('title',title),('description',desc)]:
+        assert one(f'<meta property="og:{prop}" content="(.*?)">')==value, file
+    graph = json.loads(one('<script type="application/ld[+]json">(.*?)</script>'))['@graph']
+    current = next(item for item in graph if item['@id']==url+'#page')
+    assert current['name']==title and current['description']==desc and current['url']==url
+    for entry in current.get('breadcrumb',{}).get('itemListElement',[]):
+        assert entry['item'] in urls, file
+    if url != base:
+        assert current['breadcrumb']['itemListElement'][-1]['item']==url
+    if current.get('mainEntity',{}).get('@type')=='TechArticle':
+        download = one('<a class="download" href="([^"]+)" download>')
+        assert current['mainEntity']['encoding']['contentUrl']==base+download
+    for asset in re.findall(r'(?:src|href)="([^"]+[.](?:woff2|css|js|svg|webp))"',html):
+        assert Path(asset).is_file(), (file,asset)
+    for srcset in re.findall('srcset="([^"]+)"',html):
+        for candidate in srcset.split(','):
+            assert Path(candidate.split()[0]).is_file(), (file,candidate)
+    links[url]=set()
+    for href in re.findall('<a [^>]*href="([^"]+)"',html):
+        dest=urlsplit(urljoin(url,href))
+        if dest.hostname != 'airasilicon.in':
+            continue
+        target = base if dest.path=='/index.html' else base+dest.path.lstrip('/')
+        if dest.path.endswith('.csv'):
+            with Path(dest.path.lstrip('/')).open(newline='') as sheet:
+                fields, *rows = csv.reader(sheet)
+                assert fields and rows and all(len(row)==len(fields) for row in rows), href
+            continue
+        assert target in urls, (file,href)
+        if dest.fragment:
+            assert f'id="{dest.fragment}"' in files[target].read_text(), (file,href)
+        links[url].add(target)
+seen=set()
+todo=[base]
+while todo:
+    url=todo.pop()
+    seen.add(url)
+    todo.extend(links[url]-seen)
+assert seen==urls, urls-seen
+print(f'{len(seen)} pages passed offline SEO checks.')
+
+# Check the approved brand on every page, including the two responsive sizes.
+from hashlib import sha256
+mark = Path('logo.svg').read_bytes()
+assert sha256(mark).hexdigest() == 'ce3bba8ffadc31ff142c071aae820ef02986eda1de15b282763f5361ce54bdab'
+assert mark == Path('brand/logo.svg').read_bytes()
+path_data = ElementTree.fromstring(mark)[0].get('d')
+for file in files.values():
+    content = file.read_text()
+    assert content.count(f'<path d="{path_data}"/>\n</svg>AiraSilicon</a>') == 2, file
+    assert 'href="logo.svg"' in content
+css = Path('site.css').read_text()
+for rule in ('--blue:#1d4ed8', '.logo{font:700 28px Space;letter-spacing:-1.6px;gap:7px}',
+             '.logo{font-size:22px}', '.logo svg{width:32px}'):
+    assert rule in css, rule
+print('Approved logo and wordmark checks passed.')

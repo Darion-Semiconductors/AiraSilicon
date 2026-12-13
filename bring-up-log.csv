@@ -1,0 +1,3 @@
+Run ID,Board,Silicon,Firmware,Boot mode,Time reference,Scope capture,Serial log,Observation,Outcome
+B01,Rev A unit 2,A1,fw-12,Cold,Reset release,B01.wfm,B01.log,Boot message at 42 ms,Pass
+B02,Rev A unit 2,A1,fw-12,Cold,Reset release,B02.wfm,B02.log,No message within 500 ms,Fail

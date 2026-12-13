@@ -1,0 +1,2 @@
+Test ID,Milestone,Mapped logic,Modeled blocks,Board,Bitstream,Firmware,Expected result,Observed result,Evidence,Status
+P01,Read device ID,Control bus and ID register,External memory,Rev A,build-04,fw-12,ID 0x1234,ID 0x1234,trace-P01,Pass
