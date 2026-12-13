@@ -203,6 +203,7 @@
 <a href="mailto:careers@airasilicon.in?subject=Embedded%20Firmware%20%26%20Test%20Engineer">Apply by email ↗</a>
 </details>
 <p>Submit your resume, GitHub/portfolio links, and a concise summary of hardware projects you have debugged to <a href="mailto:careers@airasilicon.in">careers@airasilicon.in</a>.</p>
+<a class="linkedin" href="@linkedin" target="_blank" rel="noopener noreferrer">Follow AiraSilicon on LinkedIn <span aria-hidden="true">↗</span></a>
 </div>
 </section>
 <section id="contact">
@@ -215,6 +216,7 @@
 <p id="billing">Billing, Invoicing & POs<br>
 <a href="mailto:billing@airasilicon.in">billing@airasilicon.in</a>
 </p>
+<a class="linkedin" href="@linkedin" target="_blank" rel="noopener noreferrer">Connect with us on LinkedIn <span aria-hidden="true">↗</span></a>
 <div id="location">
 <small>Location</small>
 <h3>T-Hub, Hyderabad</h3>
@@ -258,7 +260,10 @@ Telangana 500081, India</p>
 <p>AiraSilicon helps semiconductor companies design and verify digital circuits, develop embedded firmware and test how hardware and software work together.</p>
 <p>Based in Hyderabad, India, our engineers can help your team bring up a new board, investigate a design issue or support development across multiple product releases.</p>
 </div>
+<div class="footer-contact">
 <a class="location-link" href="/contact#location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>T-Hub, Hyderabad, India</a>
+<a class="linkedin" href="@linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+</div>
 <details id="msa">
 <summary>Master Services Agreement</summary>
 <div class="footer-info">

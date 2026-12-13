@@ -4,7 +4,8 @@ import re
 import json
 from html import escape
 
-template = Path('source/home.tpl').read_text().replace(' id=""','')
+linkedin = 'https://www.linkedin.com/company/airasilicon/'
+template = Path('source/home.tpl').read_text().replace(' id=""','').replace('@linkedin', linkedin)
 def block(tag, key=''):
     return re.search(f'<{tag}{key}>.*?</{tag}>', template, re.S)[0]
 
@@ -69,7 +70,7 @@ topics = {
 company = 'AiraSilicon is a semiconductor and systems engineering company in India supporting digital design, embedded firmware, prototyping and hardware testing.'
 def metadata(slug,title,description,url,group):
     headline = topics.get(slug,title)+' | AiraSilicon'
-    org = {'@type':'Organization','@id':base+'#organization','logo':base+'logo.svg','description':company,'name':'AiraSilicon','url':base}
+    org = {'@type':'Organization','@id':base+'#organization','logo':base+'logo.svg','description':company,'sameAs':[linkedin],'name':'AiraSilicon','url':base}
     site = {'@type':'WebSite','@id':base+'#website','name':'AiraSilicon','url':base,'publisher':{'@id':org['@id']}}
     kind = {'about':'AboutPage','contact':'ContactPage','insights':'CollectionPage','capabilities':'CollectionPage'}.get(slug,'WebPage')
     current = {'@type':kind,'@id':url+'#page','url':url,'name':headline,'description':description,'isPartOf':{'@id':site['@id']}}

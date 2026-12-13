@@ -35,6 +35,12 @@ for url, file in files.items():
     for prop, value in [('url',url),('title',title),('description',desc)]:
         assert one(f'<meta property="og:{prop}" content="(.*?)">')==value, file
     graph = json.loads(one('<script type="application/ld[+]json">(.*?)</script>'))['@graph']
+    profile = 'https://www.linkedin.com/company/airasilicon/'
+    org = next(node for node in graph if node['@type']=='Organization')
+    assert profile in org['sameAs'], file
+    assert f'href="{profile}"' in html.split('<footer>')[1], file
+    if file.stem in ('contact', 'careers'):
+        assert f'href="{profile}"' in html.split('<main>')[1].split('</main>')[0], file
     current = next(item for item in graph if item['@id']==url+'#page')
     assert current['name']==title and current['description']==desc and current['url']==url
     for entry in current.get('breadcrumb',{}).get('itemListElement',[]):
