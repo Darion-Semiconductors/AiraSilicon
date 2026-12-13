@@ -182,7 +182,11 @@ split('Kickoff and review','<ol><li>Describe the next engineering decision and i
 about=block('section',' id="about"')
 landing('about','About AiraSilicon','Based in India, AiraSilicon works with product teams from the first digital designs through firmware integration and testing on physical hardware.',about+split('How we work',item('solutions','Client partnerships','See how we organize a project and define ownership.')+item('careers','Join the team','Explore engineering roles.')))
 jobs=block('section',' id="careers"').replace('Build Real Hardware With Us.','Open engineering roles')
-landing('careers','Hardware and embedded engineering careers','Join AiraSilicon to work on digital circuits, embedded firmware and hardware testing. Explore open roles and apply by email.',jobs+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
+careers_title = 'Hardware and embedded engineering careers'
+careers_intro = 'Explore life at AiraSilicon and find open roles in FPGA verification, post-silicon validation and embedded firmware.'
+careers_nav = '<div class="actions"><a class="cta" href="#careers">View open roles ↓</a><a href="#life">Life at AiraSilicon ↓</a></div>'
+careers_body = hero('Careers',careers_title,careers_intro,careers_nav)+block('section',' id="life" aria-labelledby="life-title"')+jobs
+page('careers',careers_title,careers_intro,careers_body+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
 contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
 landing('contact','Contact AiraSilicon','Tell us which milestone you are working toward. The form prepares a draft for you to send from your email app.',contact)
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}</loc></url>\n' for url in pages)+'</urlset>')

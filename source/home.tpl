@@ -166,6 +166,17 @@
 </details>
 </div>
 </section>
+<section id="life" aria-labelledby="life-title">
+<div>
+<small>Our culture</small>
+<h2 id="life-title">Life at AiraSilicon</h2>
+<p>Some of the best conversations start with two people looking at the same waveform and seeing different things.</p>
+<p>Imagine a board that boots nine times and stalls on the tenth. You might bring a firmware log to the bench while a teammate pulls up a scope trace. Together, you line up the two runs and find the first moment they differ.</p>
+<p>That’s the kind of collaboration we value. Ask a clear question, invite a second opinion and leave enough detail for the next engineer to repeat the test.</p>
+<a href="/bring-up-log">Explore a board bring-up example →</a>
+</div>
+<img src="careers-lab.webp" width="1200" height="800" loading="lazy" alt="Illustration of two engineers examining a circuit board beside an oscilloscope">
+</section>
 <section id="careers">
 <div>
 <small>Careers</small>
