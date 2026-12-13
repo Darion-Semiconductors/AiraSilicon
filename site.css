@@ -205,3 +205,9 @@ section{overflow-wrap:anywhere}
 .footer-info p{font-size:15px;line-height:1.65;margin:8px 0 0;max-width:65ch}
 .footer-info a{min-height:44px;margin-top:6px;line-height:1.45}
 @media(max-width:850px){.footer-info{grid-template-columns:1fr;gap:22px}}
+
+#location{border-top:var(--line);margin-top:28px;padding-top:26px}
+#location h3{margin:16px 0 8px}
+#location p{margin:0 0 8px;line-height:1.65}
+#location a,.location-link{min-height:44px;gap:8px}
+@media(max-width:800px){#location{margin-bottom:32px}}

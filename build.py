@@ -33,6 +33,7 @@ navigation = {
     'Contact': ('Contact AiraSilicon', [
         ('contact#project','Project inquiries','Describe your goals and timeline.'),
         ('contact#billing','Billing and purchasing','Get help with invoices or purchase orders.'),
+        ('contact#location','T-Hub, Hyderabad','Find the address and get directions.'),
         ('careers#careers','Recruitment','Contact the team about an opening.')]),
 }
 
