@@ -9,18 +9,18 @@ def block(tag, key=''):
     return re.search(f'<{tag}{key}>.*?</{tag}>', template, re.S)[0]
 
 nav = ['Capabilities','Solutions','Insights','About','Careers','Contact']
-links = ''.join(f'<a href="{x.lower()}.html">{x}</a>' for x in nav)
+links = ''.join(f'<a href="/{x.lower()}">{x}</a>' for x in nav)
 header = re.sub('<nav.*?</nav>',f'<nav id="links">{links}</nav>',block('header'),flags=re.S)
-header = header.replace('#top','index.html').replace('#contact','contact.html')
-footer = block('footer').replace('#top','index.html').replace('<details id="msa">',f'<nav aria-label="Footer">{links}</nav><details id="msa">')
+header = header.replace('#top','/').replace('#contact','/contact')
+footer = block('footer').replace('#top','/').replace('<details id="msa">',f'<nav aria-label="Footer">{links}</nav><details id="msa">')
 pages = []
 base = 'https://airasilicon.in/'
 topics = {
-    'index':'FPGA Prototyping & Silicon Validation in India',
+    'index':'Semiconductor & Systems Engineering in India',
     'capabilities':'Semiconductor Engineering Services',
     'solutions':'VLSI Engineering Engagement Models',
     'about':'Semiconductor Engineering Team in India',
-    'careers':'FPGA, Firmware & Silicon Validation Careers',
+    'careers':'Hardware and Embedded Engineering Careers',
     'contact':'Contact Our Semiconductor Engineering Team',
     'prototype-plan':'FPGA Prototype Test Plan and CSV Template',
     'coverage-review':'RTL Coverage Review Guide and Worksheet',
@@ -29,9 +29,10 @@ topics = {
     'lab':'Post-Silicon Validation & Board Bring-Up',
     'insights':'FPGA, RTL & Board Bring-Up Guides',
 }
+company = 'AiraSilicon is a semiconductor and systems engineering company in India supporting digital design, embedded firmware, prototyping and hardware testing.'
 def metadata(slug,title,description,url,group):
     headline = topics.get(slug,title)+' | AiraSilicon'
-    org = {'@type':'Organization','@id':base+'#organization','logo':base+'logo.svg','name':'AiraSilicon','url':base}
+    org = {'@type':'Organization','@id':base+'#organization','logo':base+'logo.svg','description':company,'name':'AiraSilicon','url':base}
     site = {'@type':'WebSite','@id':base+'#website','name':'AiraSilicon','url':base,'publisher':{'@id':org['@id']}}
     kind = {'about':'AboutPage','contact':'ContactPage','insights':'CollectionPage','capabilities':'CollectionPage'}.get(slug,'WebPage')
     current = {'@type':kind,'@id':url+'#page','url':url,'name':headline,'description':description,'isPartOf':{'@id':site['@id']}}
@@ -45,7 +46,7 @@ def metadata(slug,title,description,url,group):
     if slug!='index':
         trail=[('Home',base)]
         if group:
-            trail.append((group.title(),base+group+'.html'))
+            trail.append((group.title(),base+group))
         trail.append((title,url))
         current['breadcrumb']={'@type':'BreadcrumbList','itemListElement':[
             {'@type':'ListItem','position':i,'name':label,'item':link}
@@ -56,11 +57,12 @@ def metadata(slug,title,description,url,group):
         )
 
 def page(slug, title, description, body, group=None):
-    url = base + (slug+'.html' if slug!='index' else '')
+    url = base + (slug if slug!='index' else '')
     pages.append(url)
     head = metadata(slug,title,description,url,group)
     active = group or slug
-    bar = header.replace(f'href="{active}.html">',f'href="{active}.html" aria-current="{"location" if group else "page"}">')
+    active_url = '/' if active == 'index' else '/'+active
+    bar = header.replace(f'href="{active_url}">',f'href="{active_url}" aria-current="{"location" if group else "page"}">')
     Path(slug+'.html').write_text(head+bar+'\n<main>'+body+'</main>\n'+footer+'\n<script src="site.js"></script></body></html>\n')
 
 def artwork(index):
@@ -77,20 +79,20 @@ def artwork(index):
     return '<svg class="signal" aria-hidden="true" viewBox="0 0 480 240" fill="none" stroke="currentColor" stroke-width="2">'+''.join(paths)+'</svg>'
 
 def hero(label,title,desc,action='',parent=''):
-    crumb='<a href="index.html">Home</a> / '
+    crumb='<a href="/">Home</a> / '
     if parent:
-        crumb+=f'<a href="{parent.lower()}.html">{parent}</a> / '
+        crumb+=f'<a href="/{parent.lower()}">{parent}</a> / '
     return f'<div class="banner"><div><div class="crumb">{crumb}{label}</div><h1>{title}</h1><p>{desc}</p>{action}</div>{artwork(len(pages))}</div>'
 
 def cta(i=4):
-    return f'<a class="cta" href="contact.html?scope={i}">Discuss your project <i>→</i></a>'
+    return f'<a class="cta" href="/contact?scope={i}">Discuss your project <i>→</i></a>'
 
 def split(title,body,label=''):
     eyebrow=f'<small>{label}</small>' if label else ''
     return f'<section><div>{eyebrow}<h2>{title}</h2></div><div>{body}</div></section>'
 
 def item(slug,title,desc):
-    return f'<a class="item" href="{slug}.html"><div><h3>{title}</h3><p>{desc}</p></div><i>↗</i></a>'
+    return f'<a class="item" href="/{slug}"><div><h3>{title}</h3><p>{desc}</p></div><i>↗</i></a>'
 
 services=[
 ('fpga','FPGA prototyping & emulation','AiraSilicon maps ASIC designs onto FPGA boards so firmware teams can test drivers and interfaces before silicon arrives.',
@@ -146,11 +148,11 @@ def worksheet(slug):
 catalog=''.join(item(*s[:3]) for s in services)
 library=''.join(item(*g[:3]) for g in guides)
 home=template.split('<main>')[1].split('<section id="capabilities">')[0]
-for name in ['fpga','lab','teams','contact']:
-    home=home.replace('#'+name,name+'.html')
-home+= '<div id="capabilities">'+split('From RTL to validation',catalog,'Capabilities')+'</div>'
-home+=split('Engineering insights',library,'Field guides')+split('Work with us',item('solutions','Plan an engagement','Compare milestone delivery and dedicated teams.')+item('about','About AiraSilicon','Meet the engineering functions behind our work.')+item('careers','Careers','Explore FPGA, firmware and lab roles.'))
-page('index','AiraSilicon','AiraSilicon provides FPGA prototyping, RTL verification, post-silicon validation and dedicated VLSI engineering teams in India.',home)
+for name in ['teams','contact']:
+    home=home.replace('#'+name,'/'+name)
+home+= '<div id="capabilities">'+split('How we support your engineering team',catalog,'Capabilities')+'</div>'
+home+=split('Engineering insights',library,'Field guides')+split('Work with us',item('solutions','Plan an engagement','Compare milestone delivery and dedicated teams.')+item('about','About AiraSilicon','See how our hardware and firmware engineers work together.')+item('careers','Careers','Explore open engineering roles.'))
+page('index','AiraSilicon',company,home)
 def landing(slug,title,desc,content):
     page(slug,title,desc,hero(slug.title(),title,desc)+content)
 landing('capabilities','Semiconductor engineering services','Compare FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams by scope and deliverables.',split('Our services',catalog)+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
@@ -178,9 +180,9 @@ split('Milestone delivery','<p>Choose this model when you can define a testable 
 split('Dedicated team','<p>Choose this model when multiple releases share a changing backlog. Your technical lead sets priorities and our engineers track progress, blockers and test results in your team’s tools.</p>'+item(*services[3][:3]))+
 split('Kickoff and review','<ol><li>Describe the next engineering decision and its deadline.</li><li>Agree on confidentiality, access boundaries, deliverables and ownership before sharing design files.</li><li>Review the first test evidence together and agree on the next milestone.</li></ol>'+cta()))
 about=block('section',' id="about"')
-landing('about','About AiraSilicon','We are an India-based semiconductor engineering firm working across digital design, FPGA prototyping and lab validation.',about+split('How we work',item('solutions','Client partnerships','See how we organize a project and define ownership.')+item('careers','Join the team','Explore engineering roles.')))
+landing('about','About AiraSilicon','Based in India, AiraSilicon works with product teams from the first digital designs through firmware integration and testing on physical hardware.',about+split('How we work',item('solutions','Client partnerships','See how we organize a project and define ownership.')+item('careers','Join the team','Explore engineering roles.')))
 jobs=block('section',' id="careers"').replace('Build Real Hardware With Us.','Open engineering roles')
-landing('careers','Careers in FPGA, firmware and silicon validation','Work on the path from simulated logic to a working board. Explore our engineering roles and apply by email.',jobs+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
+landing('careers','Hardware and embedded engineering careers','Join AiraSilicon to work on digital circuits, embedded firmware and hardware testing. Explore open roles and apply by email.',jobs+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
 contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
 landing('contact','Contact AiraSilicon','Tell us which milestone you are working toward. The form prepares a draft for you to send from your email app.',contact)
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}</loc></url>\n' for url in pages)+'</urlset>')

@@ -13,7 +13,7 @@ Edit the shared template in `source/home.tpl` and page content in `build.py`. Re
 ```sh
 python3 build.py
 python3 check_seo.py
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 preview.py
 ```
 
 Open [the local homepage](http://127.0.0.1:8000/).

@@ -19,7 +19,7 @@ header .cta{height:46px;padding:0 18px}
 i{font:23px Arial}
 #menu{display:none}
 .hero{position:relative;display:flex;align-items:center;min-height:clamp(590px,46vw,860px);padding:5vw var(--edge)}
-.chip{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.hero picture{position:absolute;right:0;top:0;width:58%;height:100%;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 30%)}
 .intro{position:relative}
 small{font:600 clamp(11px,.9vw,15px) Mono;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
 small:before{content:'';width:34px;height:2px;background:currentColor}
@@ -61,7 +61,7 @@ header nav a{padding:10px 0}
 .actions{gap:15px}
 .actions a{font-size:14px;gap:8px}
 .intro p{max-width:46vw}
-.chip{width:55%}
+.hero picture{width:55%}
 }
 @media(max-width:800px){
 header{height:66px}
@@ -70,7 +70,7 @@ header{height:66px}
 header .cta{font-size:12px;padding:0 10px;gap:5px;height:38px}
 #menu{margin-left:5px;padding:2px;min-width:44px;height:44px}
 .hero{display:block;padding:48px var(--edge) 0}
-.chip{inset:auto 0 0;width:100%;height:69vw;mask-image:linear-gradient(transparent,#000 20%)}
+.hero picture{inset:auto 0 0;width:100%;height:69vw;mask-image:linear-gradient(transparent,#000 20%)}
 .intro{padding-bottom:calc(69vw + 12px)}
 .intro p{max-width:560px;font-size:16px;margin-bottom:22px}
 h1{font-size:9.65vw;margin:18px 0}
@@ -124,3 +124,37 @@ section{overflow-wrap:anywhere}
 
 .download{padding:20px 0;line-height:1.5}
 @media(max-width:800px){main>article{margin:0}}
+
+
+.chip{display:block;width:100%;height:100%;object-fit:cover}
+
+@media (prefers-reduced-motion:no-preference){
+  header::after{
+    content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;
+    pointer-events:none;transform-origin:left;background:linear-gradient(90deg,#1d4ed8,#428aff 88%,#80daff);
+    opacity:0;animation:finish-load .65s cubic-bezier(.22,.68,.25,1) backwards;
+  }
+  .loading header::after{
+    background:linear-gradient(90deg,transparent,var(--blue),#68baff,transparent) 0 0 / 36% 100% no-repeat;
+    opacity:1;animation:load-pulse 1.15s ease-in-out infinite;
+  }
+  .illuminated::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 32%,#cadfff26 44%,#fff7 49%,#d2faff29 54%,transparent 64%);
+    opacity:0;animation:chip-light 1.15s cubic-bezier(.28,.55,.42,1) backwards;
+  }
+  .intro,.banner>div{animation:arrive .48s cubic-bezier(.2,.75,.25,1)}
+  .signal path{
+    stroke-dasharray:1100;
+    animation:draw-signal .85s cubic-bezier(.35,.1,.25,1) backwards;
+  }
+  .signal path:nth-child(2){animation-delay:60ms}
+  .signal path:nth-child(3){animation-delay:120ms}
+  .signal path:nth-child(4){animation-delay:180ms}
+  .signal path:nth-child(5){animation-delay:240ms}
+}
+@keyframes load-pulse{from{background-position:-60% 0}to{background-position:160% 0}}
+@keyframes finish-load{from{opacity:1;transform:scaleX(0)}70%{transform:scaleX(1);opacity:1}to{opacity:0}}
+@keyframes chip-light{from{opacity:1;transform:translateX(-100%)}to{opacity:1;transform:translateX(100%)}}
+@keyframes arrive{from{transform:translateY(10px)}to{transform:translateY(0)}}
+@keyframes draw-signal{from{stroke-dashoffset:1100}to{stroke-dashoffset:0}}

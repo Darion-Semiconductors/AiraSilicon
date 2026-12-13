@@ -1,3 +1,12 @@
+// Keep direct file previews usable without changing hosted links.
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[href^="/"]')) {
+    if (/^\/[a-z-]*$/.test(link.pathname)) {
+      link.href = (link.pathname.slice(1) || 'index') + '.html' + link.search + link.hash
+    }
+  }
+}
+
 const menu = document.querySelector('#menu')
 function toggle(open) {
   menu.setAttribute('aria-expanded', open)
@@ -40,8 +49,23 @@ if (document.querySelector('.hero')) {
   const legacy = ['contact','careers','solutions','about','fpga','rtl','teams','lab']
   const redirect = () => {
     const name = location.hash.slice(1)
-    if (legacy.includes(name)) location.replace(name + '.html')
+    if (legacy.includes(name)) location.replace(location.protocol === 'file:' ? name + '.html' : '/' + name)
   }
   window.addEventListener('hashchange', redirect)
   redirect()
+}
+
+// Track real loading without holding up navigation or the first paint.
+const root = document.documentElement
+if (document.readyState !== 'complete') {
+  root.classList.add('loading')
+  window.addEventListener('load', () => root.classList.remove('loading'), {once:true})
+}
+const chip = document.querySelector('.chip')
+if (chip) {
+  const illuminate = () => {
+    if (chip.naturalWidth) chip.parentElement.classList.add('illuminated')
+  }
+  if (chip.complete) illuminate()
+  else chip.addEventListener('load', illuminate, {once:true})
 }

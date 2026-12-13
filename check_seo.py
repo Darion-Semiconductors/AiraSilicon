@@ -15,7 +15,7 @@ assert base+'sitemap.xml' in robots.site_maps()
 locations = ElementTree.parse('sitemap.xml').findall('.//{*}loc')
 urls = {node.text for node in locations}
 assert len(urls) == len(locations)
-files = {base+('' if f.name=='index.html' else f.name):f for f in Path('.').glob('*.html')}
+files = {base+('' if f.name=='index.html' else f.stem):f for f in Path('.').glob('*.html')}
 assert urls == files.keys(), urls.symmetric_difference(files)
 titles, descriptions, links = set(), set(), {}
 for url, file in files.items():
@@ -54,7 +54,8 @@ for url, file in files.items():
         dest=urlsplit(urljoin(url,href))
         if dest.hostname != 'airasilicon.in':
             continue
-        target = base if dest.path=='/index.html' else base+dest.path.lstrip('/')
+        assert not dest.path.endswith('.html'), (file,href)
+        target = base+dest.path.lstrip('/')
         if dest.path.endswith('.csv'):
             with Path(dest.path.lstrip('/')).open(newline='') as sheet:
                 fields, *rows = csv.reader(sheet)

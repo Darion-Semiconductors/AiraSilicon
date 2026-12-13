@@ -7,3 +7,5 @@ Edit build.py, source/home.tpl and shared assets. Run `python3 build.py` and `py
 Give each page a distinct visitor question or task, descriptive title and summary, one clear H1, useful crawlable internal links and accurate structured data. Preserve established URLs, mobile usability and fast loading. Use specific engineering examples and label illustrative scenarios. Never invent credentials, testimonials, results or search performance. Distinguish local checks from production verification and Search Console data.
 
 Keep the approved AiraSilicon logo exactly as supplied. Preserve logo.svg, the header and footer mark, Space Grotesk wordmark, sizing, spacing and cobalt color. Use brand/ for exports. Do not redraw or replace the identity unless the user explicitly requests a change.
+
+Present AiraSilicon as a semiconductor and systems engineering company. Keep FPGA engineering and silicon validation as individual capabilities, not the overall company identity.

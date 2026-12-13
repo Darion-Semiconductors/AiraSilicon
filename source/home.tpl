@@ -44,11 +44,9 @@
  width="1254" height="1254" alt="Illustration of a silicon die mounted on a circuit board" fetchpriority="high">
 </picture>
 <div class="intro">
-<small>SEMICONDUCTOR ENGINEERING & LAB OPERATIONS</small>
-<h1>Precision Silicon<br>Validation &amp;<br>
-<span>FPGA Engineering.</span>
-</h1>
-<p>AiraSilicon delivers dedicated RTL verification, FPGA prototyping, post-silicon bring-up, and specialized semiconductor engineering operations for modern hardware teams.</p>
+<small>SEMICONDUCTOR &amp; SYSTEMS ENGINEERING</small>
+<h1>From chip<br> design to<br> <span>working systems.</span></h1>
+<p>AiraSilicon brings hardware and firmware engineers together to help product teams design digital circuits, build prototypes and test how the whole system performs.</p>
 <div class="actions">
 <a class="cta" href="#contact">Start a Conversation <i>→</i>
 </a>
@@ -58,15 +56,15 @@
 </div>
 </div>
 <nav class="quick" aria-label="Quick links">
-<a href="#fpga">
+<a href="/capabilities">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
 <path d="M5 5h14v14H5z M9 9h6v6H9z M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3"/>
-</svg>FPGA & Emulation<i>↗</i>
+</svg>Our Capabilities<i>↗</i>
 </a>
-<a href="#lab">
+<a href="/insights">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
 <path d="M1 12h5l3-9 5 18 3-9h6"/>
-</svg>Post-Silicon Bring-Up<i>↗</i>
+</svg>Engineering Insights<i>↗</i>
 </a>
 <a href="#ip">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
@@ -158,8 +156,9 @@
 <h2>Our mission</h2>
 </div>
 <div>
-<h3>To make hardware verification, FPGA bring-up, and semiconductor engineering operations predictable, transparent, and accessible for ambitious hardware builders.</h3>
-<p>AiraSilicon is an Indian semiconductor engineering and technical operations firm specializing in FPGA prototyping, RTL verification, post-silicon validation, and dedicated VLSI engineering teams. Built for precision and speed, AiraSilicon partners with hardware innovators to accelerate silicon bring-up, lab validation, and production-ready hardware delivery.</p>
+<h3>We help engineering teams make hardware and software work together.</h3>
+<p>A design can pass simulation and still behave differently when firmware runs on a board. Our engineers follow a problem across those boundaries, comparing the design specification with simulation results, firmware logs and measurements from the lab.</p>
+<p>We can take responsibility for a specific milestone or join your team across multiple releases. In either case, we document what we tested, what we learned and what still needs attention.</p>
 <details id="">
 <summary>Technical Leadership Team</summary>
 <p>Managing Proprietor / Founder: Dedicated VLSI and hardware operations lead driving company strategy, commercial governance, and client engagements. Oversees lab asset acquisition, quality protocols, and contractual execution.</p>
@@ -173,7 +172,7 @@
 <h2>Build Real Hardware With Us.</h2>
 </div>
 <div>
-<p>We are seeking curious, first-principles VLSI, FPGA, and embedded engineers who thrive on low-level system interactions and physical validation. At AiraSilicon, you don't push synthetic mock-ups—you interface directly with gate-level simulations, synthesis pipelines, and live test benches.</p>
+<p>Our engineers work across digital design, embedded software and the lab. We look for people who can follow a problem from a line of code to a signal on a board and explain what they found to the rest of the team.</p>
 <details id="">
 <summary>FPGA Verification Engineer</summary>
 <p>Solid background in Verilog/SystemVerilog, digital synthesis, timing closure, and hands-on laboratory debugging on Xilinx or Intel FPGA suites.</p>
@@ -218,7 +217,7 @@
 <option>General Partnership Inquiry</option>
 </select>
 </label>
-<label>Project Specifications<textarea rows="4" name="Project" placeholder="Silicon stage, target protocols and delivery timeline">
+<label>Project Specifications<textarea rows="4" name="Project" placeholder="Project goals, current challenges and target timeline">
 </textarea>
 </label>
 <button class="cta">Create email draft <i>↗</i>
@@ -232,7 +231,7 @@
 <svg width="42" height="40" viewBox="0 0 42 40" fill="currentColor">
 <path d="M0 36 18 3h7L7 36zm11 0L27 7l4 7-12 22zm11 0 11-19 9 19h-8l-2-5-3 5z"/>
 </svg>AiraSilicon</a>
-<p>AiraSilicon — Precision Silicon Engineering, FPGA Prototyping & Hardware Validation Operations.</p>
+<p>Semiconductor and systems engineering across digital design, embedded firmware and hardware testing.</p>
 <details id="msa">
 <summary>Master Services Agreement</summary>
 <p>Every engagement is bound by clear Master Services Agreements, airtight NDAs, and granular Statements of Work (SOWs). We operate on transparent milestone delivery gates, ensuring our clients retain 100% of generated intellectual property, firmware, and test suites with zero proprietary vendor lock-in.</p>
