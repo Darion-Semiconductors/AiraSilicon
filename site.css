@@ -165,3 +165,7 @@ section{overflow-wrap:anywhere}
 .banner .actions{margin-top:28px;flex-wrap:wrap}
 .banner .actions .cta{margin:0}
 @media(max-width:800px){#life img{margin-top:22px}}
+#life figure{margin:0}
+#life figure img{aspect-ratio:4/3;object-fit:cover;object-position:center 58%}
+#life figcaption{margin-top:10px;font-size:13px;color:#475569}
+#life figcaption a{display:inline;font-size:inherit;padding:0}
