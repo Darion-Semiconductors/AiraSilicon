@@ -34,7 +34,7 @@ navigation = {
     'Contact': ('Contact AiraSilicon', [
         ('contact#project','Project inquiries','Describe your goals and timeline.'),
         ('contact#billing','Billing and purchasing','Get help with invoices or purchase orders.'),
-        ('contact#location','T-Hub, Hyderabad','Find the address and get directions.'),
+        ('contact#location','T-Works, Hyderabad','Find the address and get directions.'),
         ('careers#careers','Recruitment','Contact the team about an opening.')]),
 }
 
@@ -75,6 +75,7 @@ def metadata(slug,title,description,url,group):
     headline = topic if 'AiraSilicon' in topic else topic+' | AiraSilicon'
     org = {'@type':'Organization','@id':base+'#organization','logo':base+'logo.svg','description':company,'sameAs':[linkedin],'name':'AiraSilicon','url':base}
     org['address']={'@type':'PostalAddress','addressLocality':'Hyderabad','addressRegion':'Telangana',
+                    'streetAddress':'T-Works, Plots 1/D, 1/E, 1/F, Survey No. 83/1, Raidurgam, Ranga Reddy District',
                     'postalCode':'500081','addressCountry':'IN'}
     site = {'@type':'WebSite','@id':base+'#website','name':'AiraSilicon','url':base,'publisher':{'@id':org['@id']}}
     kind = {'about':'AboutPage','contact':'ContactPage','insights':'CollectionPage','capabilities':'CollectionPage'}.get(slug,'WebPage')
@@ -252,7 +253,7 @@ careers_nav = '<div class="actions"><a class="cta" href="#careers">View open rol
 careers_body = hero('Careers',careers_title,careers_intro,careers_nav)+block('section',' id="life" aria-labelledby="life-title"')+jobs
 page('careers',careers_title,careers_intro,careers_body+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
 contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form id="project"><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
-landing('contact','Contact AiraSilicon','Contact our engineering team in Hyderabad about a project, find billing details or get directions to T-Hub. The inquiry form opens a draft in your email app.',contact)
+landing('contact','Contact AiraSilicon','Contact our engineering team in Hyderabad about a project, find billing details or get directions to T-Works. The inquiry form opens a draft in your email app.',contact)
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}</loc></url>\n' for url in pages)+'</urlset>')
 
 Path('robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')

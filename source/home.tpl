@@ -225,12 +225,12 @@
 </p>
 <div id="location">
 <small>Location</small>
-<h3>T-Hub, Hyderabad</h3>
-<p>Plot No. 1/C, Survey No. 83/1<br>
-Raidurgam Panmaktha, Hyderabad Knowledge City<br>
-Serilingampally, Hyderabad<br>
+<h3>T-Works, Hyderabad</h3>
+<p>Plots 1/D, 1/E, 1/F, Survey No. 83/1<br>
+Raidurgam, Ranga Reddy District<br>
+Hyderabad,
 Telangana 500081, India</p>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=T-Hub%20Phase%202%2C%20Hyderabad%20Knowledge%20City%2C%20Raidurgam%2C%20Hyderabad%20500081" target="_blank" rel="noopener noreferrer">View T-Hub on Google Maps ↗</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=T-Works%2C%20Raidurgam%2C%20Hyderabad%20500081" target="_blank" rel="noopener noreferrer">View T-Works on Google Maps ↗</a>
 </div>
 </div>
 <form>
@@ -267,7 +267,7 @@ Telangana 500081, India</p>
 <p>Based in Hyderabad, India, our engineers can help your team bring up a new board, investigate a design issue or support development across multiple product releases.</p>
 </div>
 <div class="footer-contact">
-<a class="location-link" href="/contact#location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>T-Hub, Hyderabad, India</a>
+<a class="location-link" href="/contact#location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>T-Works, Hyderabad, India</a>
 <a class="linkedin" href="@linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
 </div>
 <details id="msa">
