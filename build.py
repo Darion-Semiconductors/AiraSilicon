@@ -98,6 +98,8 @@ def page(slug, title, description, body, group=None):
     url = base + (slug if slug!='index' else '')
     pages.append(url)
     head = metadata(slug,title,description,url,group)
+    if slug == 'index':
+        head = head.replace('</head>', '<meta name="google-site-verification" content="p7xaVb0dS2TG4RLPkVjEVs760-naXO0N5voAUX-_k0Q">\n</head>')
     active = group or slug
     active_url = '/' if active == 'index' else '/'+active
     bar = header.replace(f'href="{active_url}">',f'href="{active_url}" aria-current="{"location" if group else "page"}">')
