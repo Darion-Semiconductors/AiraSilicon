@@ -10,7 +10,12 @@
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
+<meta property="og:site_name" content="AiraSilicon">
 <meta property="og:image" content="https://www.airasilicon.in/chip.webp">
+<meta property="og:image:alt" content="Illustration of a silicon die mounted on a circuit board">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="robots" content="max-image-preview:large">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preload" as="font" type="font/woff2" href="space-grotesk.woff2" crossorigin>
@@ -19,6 +24,7 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body id="top">
+<a class="skip" href="#content">Skip to main content</a>
 <header>
 <a class="logo" href="#top">
 <svg width="42" height="40" viewBox="0 0 42 40" fill="currentColor">
@@ -46,7 +52,7 @@
 <div class="intro">
 <small>SEMICONDUCTOR &amp; SYSTEMS ENGINEERING</small>
 <h1>From chip<br> design to<br> <span>working systems.</span></h1>
-<p>AiraSilicon brings hardware and firmware engineers together to help product teams design digital circuits, build prototypes and test how the whole system performs.</p>
+<p>AiraSilicon is a semiconductor and systems engineering company in India. We design digital circuits, develop embedded firmware and test how they work together on hardware.</p>
 <div class="actions">
 <a class="cta" href="#contact">Start a Conversation <i>→</i>
 </a>
@@ -210,13 +216,13 @@
 <div>
 <small>Contact</small>
 <h2>Let's Build & Validate Together.</h2>
+<a class="linkedin" href="@linkedin" target="_blank" rel="noopener noreferrer">Connect with us on LinkedIn <span aria-hidden="true">↗</span></a>
 <p>General & Client Inquiries<br>
 <a href="mailto:contact@airasilicon.in">contact@airasilicon.in</a>
 </p>
 <p id="billing">Billing, Invoicing & POs<br>
 <a href="mailto:billing@airasilicon.in">billing@airasilicon.in</a>
 </p>
-<a class="linkedin" href="@linkedin" target="_blank" rel="noopener noreferrer">Connect with us on LinkedIn <span aria-hidden="true">↗</span></a>
 <div id="location">
 <small>Location</small>
 <h3>T-Hub, Hyderabad</h3>

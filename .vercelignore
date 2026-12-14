@@ -1,0 +1,12 @@
+*.py
+*.md
+*.pdf
+source/
+__pycache__/
+brand/*.html
+*.PDF
+*.zip
+.env*
+*.pem
+*.key
+dist/

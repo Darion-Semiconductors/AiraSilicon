@@ -1,8 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node publish.mjs",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "airasilicon.vercel.app" }],
+      "destination": "https://www.airasilicon.in/:path*",
+      "permanent": true
+    },
     { "source": "/index", "destination": "/", "permanent": true }
   ]
 }

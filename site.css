@@ -218,3 +218,11 @@ section{overflow-wrap:anywhere}
 .footer-contact{display:flex;align-items:center;flex-wrap:wrap;gap:0 28px}
 .linkedin{min-height:44px;gap:6px}
 .linkedin span{font:18px Arial}
+.skip{position:fixed;top:8px;left:8px;z-index:5;padding:12px;background:white;transform:translateY(-150%)}
+.skip:focus{transform:none}
+.byline{margin:0;padding:16px var(--edge);font-size:14px;border-bottom:var(--line)}
+.record{margin:24px 0;border-top:2px solid var(--blue)}
+.record div{display:grid;grid-template-columns:40% 1fr;gap:12px;padding:9px 0;border-bottom:var(--line);overflow-wrap:anywhere}
+.record dt{font-weight:600}
+.record dd{margin:0}
+section p a[href*="#worksheet"]{display:inline;font:inherit;text-decoration:underline}

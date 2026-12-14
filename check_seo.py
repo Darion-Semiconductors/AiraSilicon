@@ -24,8 +24,14 @@ for url, file in files.items():
         matches = re.findall(pattern, html, re.S)
         assert len(matches)==1 and matches[0].strip(), (file,pattern)
         return unescape(matches[0])
+    for agent in ('*','Googlebot','bingbot','OAI-SearchBot','Claude-SearchBot','PerplexityBot'):
+        assert robots.can_fetch(agent,url), (file,agent)
     assert 'https://airasilicon.in/' not in html, file
-    assert robots.can_fetch('*',url), file
+    assert 'noindex' not in html.lower(), file
+    assert len(re.findall(r'<h1\b',html)) == 1, file
+    image = one('<meta property="og:image" content="(.*?)">')
+    assert image.startswith(base) and Path(image[len(base):]).is_file(), file
+    one('<meta property="og:image:alt" content="(.*?)">')
     assert one('<link rel="canonical" href="(.*?)">') == url
     one('<h1.*?>(.*?)</h1>')
     title = one('<title>(.*?)</title>')
@@ -41,16 +47,22 @@ for url, file in files.items():
     assert profile in org['sameAs'], file
     assert f'href="{profile}"' in html.split('<footer>')[1], file
     if file.stem in ('contact', 'careers'):
-        assert f'href="{profile}"' in html.split('<main>')[1].split('</main>')[0], file
+        assert f'href="{profile}"' in html.split('<main id="content">')[1].split('</main>')[0], file
     current = next(item for item in graph if item['@id']==url+'#page')
     assert current['name']==title and current['description']==desc and current['url']==url
     for entry in current.get('breadcrumb',{}).get('itemListElement',[]):
         assert entry['item'] in urls, file
     if url != base:
         assert current['breadcrumb']['itemListElement'][-1]['item']==url
-    if current.get('mainEntity',{}).get('@type')=='TechArticle':
+    entity = current.get('mainEntity',{})
+    if entity.get('@type')=='ItemList':
+        entries = entity['itemListElement']
+        assert [e['position'] for e in entries]==list(range(1,len(entries)+1))
+        for entry in entries:
+            assert entry['url'] in urls and f'href="{urlsplit(entry["url"]).path}"' in html.split('<main id="content">')[1].split('</main>')[0]
+    if entity.get('@type')=='TechArticle':
         download = one('<a class="download" href="([^"]+)" download>')
-        assert current['mainEntity']['encoding']['contentUrl']==base+download
+        assert current['mainEntity']['associatedMedia']['contentUrl']==base+download
     for asset in re.findall(r'(?:src|href)="([^"]+[.](?:woff2|css|js|svg|webp))"',html):
         assert Path(asset).is_file(), (file,asset)
     for srcset in re.findall('srcset="([^"]+)"',html):

@@ -1,0 +1,8 @@
+*.[pP][dD][fF]
+.env
+.env.*
+*.pem
+*.key
+.vercel/
+__pycache__/
+dist/

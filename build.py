@@ -59,28 +59,41 @@ topics = {
     'solutions':'VLSI Engineering Engagement Models',
     'about':'Semiconductor Engineering Team in India',
     'careers':'Hardware and Embedded Engineering Careers',
-    'contact':'Contact Our Semiconductor Engineering Team',
+    'contact':'Contact AiraSilicon in Hyderabad, India',
     'prototype-plan':'FPGA Prototype Test Plan and CSV Template',
     'coverage-review':'RTL Coverage Review Guide and Worksheet',
     'bring-up-log':'Board Bring-Up Log Template and Example',
     'teams':'Dedicated VLSI Engineering Teams',
+    'fpga':'FPGA Prototyping & Emulation for ASIC Designs',
+    'rtl':'RTL Design & UVM Verification Services',
     'lab':'Post-Silicon Validation & Board Bring-Up',
     'insights':'FPGA, RTL & Board Bring-Up Guides',
 }
 company = 'AiraSilicon is a semiconductor and systems engineering company in India supporting digital design, embedded firmware, prototyping and hardware testing.'
 def metadata(slug,title,description,url,group):
-    headline = topics.get(slug,title)+' | AiraSilicon'
+    topic = topics.get(slug,title)
+    headline = topic if 'AiraSilicon' in topic else topic+' | AiraSilicon'
     org = {'@type':'Organization','@id':base+'#organization','logo':base+'logo.svg','description':company,'sameAs':[linkedin],'name':'AiraSilicon','url':base}
+    org['address']={'@type':'PostalAddress','addressLocality':'Hyderabad','addressRegion':'Telangana',
+                    'postalCode':'500081','addressCountry':'IN'}
     site = {'@type':'WebSite','@id':base+'#website','name':'AiraSilicon','url':base,'publisher':{'@id':org['@id']}}
     kind = {'about':'AboutPage','contact':'ContactPage','insights':'CollectionPage','capabilities':'CollectionPage'}.get(slug,'WebPage')
     current = {'@type':kind,'@id':url+'#page','url':url,'name':headline,'description':description,'isPartOf':{'@id':site['@id']}}
-    if slug=='about':
+    current['inLanguage']='en'
+    if slug in ('capabilities','insights'):
+        entries = services if slug=='capabilities' else guides
+        current['mainEntity']={'@type':'ItemList','itemListElement':[
+            {'@type':'ListItem','position':i,'name':entry[1],'url':base+entry[0]}
+            for i,entry in enumerate(entries,1)]}
+    if slug in ('index','about'):
         current['mainEntity']={'@id':org['@id']}
     if group=='capabilities':
         current['mainEntity']={'@type':'Service','name':title,'description':description,'provider':{'@id':org['@id']}}
     if group=='insights':
         current['mainEntity']={'@type':'TechArticle','headline':title,'description':description,'publisher':{'@id':org['@id']},'url':url}
-        current['mainEntity']['encoding']={'@type':'MediaObject','encodingFormat':'text/csv','contentUrl':base+slug+'.csv'}
+        current['mainEntity']['mainEntityOfPage']={'@id':current['@id']}
+        current['mainEntity']['author']={'@id':org['@id']}
+        current['mainEntity']['associatedMedia']={'@type':'MediaObject','encodingFormat':'text/csv','contentUrl':base+slug+'.csv'}
     if slug!='index':
         trail=[('Home',base)]
         if group:
@@ -105,7 +118,7 @@ def page(slug, title, description, body, group=None):
     bar = header.replace(f'href="{active_url}">',f'href="{active_url}" aria-current="{"location" if group else "page"}">')
     if group:
         bar = bar.replace(f'href="/{slug}">', f'href="/{slug}" aria-current="page">')
-    Path(slug+'.html').write_text(head+bar+'\n<main>'+body+'</main>\n'+footer+'\n<script src="site.js"></script></body></html>\n')
+    Path(slug+'.html').write_text(head+bar+'\n<main id="content">'+body+'</main>\n'+footer+'\n<script src="site.js"></script></body></html>\n')
 
 def artwork(index):
     # Draw vector signal traces over a measurement grid.
@@ -186,9 +199,13 @@ worksheets = {
 def worksheet(slug):
     name, instructions, columns, rows = worksheets[slug]
     Path(slug+'.csv').write_text(columns+'\n'+rows+'\n')
-    fields = ''.join(f'<li>{field}</li>' for field in columns.split(','))
-    return split(name, f'<p>{instructions}</p><details><summary>Worksheet fields</summary><ul>{fields}</ul></details>'
-                 f'<a class="download" href="{slug}.csv" download>Download {name} (CSV) ↓</a>', 'Worked example')
+    records = []
+    for row in rows.splitlines():
+        pairs = zip(columns.split(','),row.split(','),strict=True)
+        fields = ''.join(f'<div><dt>{escape(key)}</dt><dd>{escape(value)}</dd></div>' for key,value in pairs)
+        records.append(f'<dl class="record">{fields}</dl>')
+    return split(name, f'<p>{instructions}</p>{"".join(records)}'
+                 f'<a class="download" href="{slug}.csv" download>Download {name} (CSV) ↓</a>', 'Illustrative example')
 
 catalog=''.join(item(*s[:3]) for s in services)
 library=''.join(item(*g[:3]) for g in guides)
@@ -201,12 +218,13 @@ page('index','AiraSilicon',company,home)
 def landing(slug,title,desc,content):
     page(slug,title,desc,hero(slug.title(),title,desc)+content)
 landing('capabilities','Semiconductor engineering services','Compare FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams by scope and deliverables.',split('Our services',catalog)+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
-landing('insights','FPGA, RTL and board bring-up guides','Practical guides for engineers planning prototypes, reviewing coverage and bringing up boards.',split('Field guides',library))
+landing('insights','FPGA, RTL and board bring-up guides','Download CSV templates for FPGA prototype tests, RTL coverage reviews and board bring-up. Each guide includes a filled example and explains how to read it.',split('Field guides',library)+split('Which worksheet should I use?',
+    '<p>Before hardware is available, use the <a href="/prototype-plan#worksheet">prototype plan</a> to define what a driver must read. During simulation, record unobserved behavior in the <a href="/coverage-review#worksheet">coverage worksheet</a>. Once the board boots, compare runs in the <a href="/bring-up-log#worksheet">bring-up log</a>.</p>'))
 for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     source=block('details',f' id="{slug}"')
     output=source.split('Deliverables: ')[1].split('</p>')[0]
     body=hero('Service',title,desc,cta(i),'Capabilities')
-    body+=split(question,f'<p>{example}</p>','Project example')
+    body+=split(question,f'<p>{example}</p>','Illustrative scenario')
     body+=split('Scope of work',re.search('<ul>.*?</ul>',source,re.S)[0]+f'<h3>What you receive</h3><p>{output}</p>')
     body+=split('Start a conversation',f'<p>Include these details in your inquiry.</p><p>{inputs}</p>'+cta(i))
     related = [2,0,3,1][i]
@@ -215,6 +233,7 @@ for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     page(slug,title,desc,body,'capabilities')
 for slug,title,desc,i,steps in guides:
     body=hero('Field guide',title,desc,'<a href="#worksheet">Jump to the CSV template ↓</a>',parent='Insights')
+    body+='<p class="byline">By AiraSilicon</p>'
     for n,(heading,copy) in enumerate(steps,1):
         body+=split(heading,f'<p>{copy}</p>',f'0{n}')
     body+='<div id="worksheet">'+worksheet(slug)+'</div>'
@@ -233,7 +252,7 @@ careers_nav = '<div class="actions"><a class="cta" href="#careers">View open rol
 careers_body = hero('Careers',careers_title,careers_intro,careers_nav)+block('section',' id="life" aria-labelledby="life-title"')+jobs
 page('careers',careers_title,careers_intro,careers_body+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
 contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form id="project"><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
-landing('contact','Contact AiraSilicon','Tell us which milestone you are working toward. The form prepares a draft for you to send from your email app.',contact)
+landing('contact','Contact AiraSilicon','Contact our engineering team in Hyderabad about a project, find billing details or get directions to T-Hub. The inquiry form opens a draft in your email app.',contact)
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}</loc></url>\n' for url in pages)+'</urlset>')
 
 Path('robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')

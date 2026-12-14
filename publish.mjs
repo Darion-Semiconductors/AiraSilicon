@@ -1,0 +1,28 @@
+// Publish only sitemap pages and reviewed assets. Never serve the repository root.
+import { copyFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+
+const files = [
+  'robots.txt', 'sitemap.xml', 'site.css', 'site.js', 'logo.svg',
+  'space-grotesk.woff2', 'inter.woff2', 'jetbrains-mono.woff2',
+  'inter-LICENSE.txt', 'jetbrains-mono-LICENSE.txt',
+  'chip.avif', 'chip-480.avif', 'chip-760.avif', 'chip.webp',
+  'chip-480.webp', 'chip-800.webp', 'careers-lab.webp',
+  'prototype-plan.csv', 'coverage-review.csv', 'bring-up-log.csv',
+  'brand/desktop.png', 'brand/mobile.png', 'brand/logo.svg',
+  ...[128,256,512,1024].map(n => `brand/mark-${n}.png`),
+  ...readdirSync('brand/icons').filter(f => /\.(png|svg|ico|webmanifest)$/.test(f))
+    .map(f => 'brand/icons/' + f),
+];
+const sitemap = readFileSync('sitemap.xml', 'utf8');
+for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const { pathname } = new URL(url);
+  if (!/^\/[a-z0-9-]*$/.test(pathname)) throw Error('Unexpected site path ' + pathname);
+  files.push((pathname.slice(1) || 'index') + '.html');
+}
+if (!files.includes('index.html')) throw Error('Missing homepage');
+for (const file of files) {
+  const target = join('dist', file);
+  mkdirSync(dirname(target), {recursive: true});
+  copyFileSync(file, target);
+}
