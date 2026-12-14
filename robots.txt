@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://airasilicon.in/sitemap.xml
+Sitemap: https://www.airasilicon.in/sitemap.xml

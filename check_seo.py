@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
-base = 'https://airasilicon.in/'
+base = 'https://www.airasilicon.in/'
 robots = RobotFileParser()
 robots.parse(Path('robots.txt').read_text().splitlines())
 assert base+'sitemap.xml' in robots.site_maps()
@@ -24,6 +24,7 @@ for url, file in files.items():
         matches = re.findall(pattern, html, re.S)
         assert len(matches)==1 and matches[0].strip(), (file,pattern)
         return unescape(matches[0])
+    assert 'https://airasilicon.in/' not in html, file
     assert robots.can_fetch('*',url), file
     assert one('<link rel="canonical" href="(.*?)">') == url
     one('<h1.*?>(.*?)</h1>')
@@ -62,7 +63,7 @@ for url, file in files.items():
     links[url]=set()
     for href in re.findall('<a [^>]*href="([^"]+)"',html):
         dest=urlsplit(urljoin(url,href))
-        if dest.hostname != 'airasilicon.in':
+        if dest.hostname != urlsplit(base).hostname:
             continue
         assert not dest.path.endswith('.html'), (file,href)
         target = base+dest.path.lstrip('/')

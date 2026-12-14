@@ -10,7 +10,7 @@
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="https://airasilicon.in/chip.webp">
+<meta property="og:image" content="https://www.airasilicon.in/chip.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preload" as="font" type="font/woff2" href="space-grotesk.woff2" crossorigin>

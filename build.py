@@ -52,7 +52,7 @@ header = re.sub('<nav.*?</nav>',f'<nav id="links" aria-label="Main">{groups}</na
 header = header.replace('#top','/').replace('#contact','/contact')
 footer = block('footer').replace('#top','/').replace('<details id="msa">',f'<nav aria-label="Footer">{links}</nav><details id="msa">')
 pages = []
-base = 'https://airasilicon.in/'
+base = 'https://www.airasilicon.in/'
 topics = {
     'index':'Semiconductor & Systems Engineering in India',
     'capabilities':'Semiconductor Engineering Services',
