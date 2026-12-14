@@ -6,6 +6,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "airasilicon.vercel.app" }],
+      "destination": "https://www.airasilicon.in/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "airasilicon.vercel.app" }],
       "destination": "https://www.airasilicon.in/:path*",
