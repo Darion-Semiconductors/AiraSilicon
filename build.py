@@ -115,6 +115,7 @@ def page(slug, title, description, body, group=None):
     head = metadata(slug,title,description,url,group)
     if slug == 'index':
         head = head.replace('</head>', '<meta name="google-site-verification" content="p7xaVb0dS2TG4RLPkVjEVs760-naXO0N5voAUX-_k0Q">\n</head>')
+        head = head.replace("</head>", '<meta name="ahrefs-site-verification" content="b85d7cb65118af41a6f061c893b61d71757ca9e681fd916caa2d1ef5b6668cdb">\n</head>')
     active = group or slug
     active_url = '/' if active == 'index' else '/'+active
     bar = header.replace(f'href="{active_url}">',f'href="{active_url}" aria-current="{"location" if group else "page"}">')
