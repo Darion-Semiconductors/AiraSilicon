@@ -1,0 +1,5 @@
+Edge,Valid,Ready,Payload,Accepted,Running count
+10,1,0,0x35,No,0
+11,1,0,0x35,No,0
+12,1,1,0x35,Yes,1
+13,1,1,0x35,Yes,2

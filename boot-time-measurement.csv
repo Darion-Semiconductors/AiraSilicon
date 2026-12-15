@@ -1,0 +1,3 @@
+Build,Board,Boot mode,Poll interval ms,First byte ms,Valid response ms,Interval ms
+A,Unit 1,Cold,2,40,180,140
+B,Unit 1,Cold,2,42,262,220

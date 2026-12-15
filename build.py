@@ -202,7 +202,31 @@ guides=[
 ('Identify the setup','Record the board serial number and revision, silicon stepping, firmware build, boot source and connected peripherals. Distinguish a cold start from a reset with power still applied.'),
 ('Align the evidence','Choose a shared event such as reset release. Save the scope capture and serial log against the same run ID. Label each trace with its signal name, units and time reference.'),
 ('Compare a pass and a failure','Keep both records. If the first difference is a missing clock before firmware starts, flag that observation separately from any proposed cause. Change one condition per repeat and log the result.')])]
+guides.extend([
+    ('ready-valid-stalls', 'How to check ready/valid stalls in RTL',
+     'Trace a stalled transaction cycle by cycle. Use a CSV worksheet to distinguish a changing payload from a monitor that counts the same transfer twice.', 1, [
+        ('Write the transfer rule', 'For this illustrative interface, the receiver accepts a word on a rising clock edge when ready and valid are both high. Once the sender asserts valid, it must hold valid and the payload until acceptance. Check your interface specification before applying these rules.'),
+        ('Follow one word', 'At edge 10, valid is high, ready is low and the payload is 0x35. At edge 11 the receiver is still busy. At edge 12 ready rises with 0x35 still present. A monitor that records every valid edge reports three words. The receiver accepted one.'),
+        ('Separate a duplicate from lost data', 'If the payload changes to 0x36 at edge 11, the sender has broken the hold rule even if the final word count looks right. Compare the stalled payload at each subsequent edge, including the acceptance edge. Record the first mismatch separately from the scoreboard count.'),
+        ('Test consecutive transfers', 'Keep both signals high at edge 13 and present 0x35 again. The receiver has now accepted two identical words. A monitor that removes duplicates by value will miss the second transfer. Check both order and count against the input sequence.')]),
+    ('boot-time-measurement', 'How to measure board boot time',
+     'Compare cold boots using reset release, the first serial byte and application readiness. Download a CSV to isolate where startup time changed.', 2, [
+        ('Choose an observable finish', 'A boot banner tells you when logging began. To measure when a board can do useful work, choose a repeatable operation such as returning a valid response to a status request. Record the polling interval because it limits how precisely you can locate readiness.'),
+        ('Use a common clock', 'In this illustrative test, one logic analyzer captures reset release and both serial directions. Set reset release to zero. Record the start of the first transmitted byte and the end of the first complete valid status response. This interval excludes time spent powering up before reset release.'),
+        ('Compare the intervals', 'Build A emits its first byte at 40 ms and responds at 180 ms. Build B emits at 42 ms and responds at 262 ms. The total increased by 82 ms. The interval after the first byte grew from 140 to 220 ms, accounting for 80 ms of the change.'),
+        ('Narrow the next measurement', 'Add a timestamp around one initialization step between the banner and the response. Repeat both builds on the same board with the same power cycle and polling interval. Keep timeouts as separate outcomes. Two example runs can locate an interval to investigate but cannot establish a typical delay.')]),
+])
 worksheets = {
+    'ready-valid-stalls': (
+        'Ready/valid trace worksheet',
+        'Sample each row on the rising edge. Count accepted words even when adjacent payloads match.',
+        'Edge,Valid,Ready,Payload,Accepted,Running count',
+        '10,1,0,0x35,No,0\n11,1,0,0x35,No,0\n12,1,1,0x35,Yes,1\n13,1,1,0x35,Yes,2'),
+    'boot-time-measurement': (
+        'Boot timing worksheet',
+        'Use milliseconds relative to reset release. Subtract the first byte time from the response time for each run.',
+        'Build,Board,Boot mode,Poll interval ms,First byte ms,Valid response ms,Interval ms',
+        'A,Unit 1,Cold,2,40,180,140\nB,Unit 1,Cold,2,42,262,220'),
     'prototype-plan': (
         'FPGA prototype test plan',
         'Use one row per firmware milestone. Replace the sample register value with the value in your specification. Keep the modeled blocks visible when reviewing what the test proves.',
@@ -253,7 +277,7 @@ for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     resource = item(*guides[i][:3]) if i<3 else item('solutions','Engagement models','Plan responsibilities and delivery milestones.')
     body+=split('Explore further',resource+item(*services[related][:3]))
     page(slug,title,desc,body,'capabilities')
-for slug,title,desc,i,steps in guides:
+def publish_guide(slug,title,desc,i,steps):
     body=hero('Field guide',title,desc,'<a href="#worksheet">Jump to the CSV template ↓</a>',parent='Insights')
     body+='<p class="byline">By AiraSilicon</p>'
     for n,(heading,copy) in enumerate(steps,1):
@@ -261,6 +285,8 @@ for slug,title,desc,i,steps in guides:
     body+='<div id="worksheet">'+worksheet(slug)+'</div>'
     body+=split('Related reading',item(*services[i][:3])+item(*guides[(i+1)%len(guides)][:3]))
     page(slug,title,desc,'<article>'+body+'</article>','insights')
+for guide in guides[:3]:
+    publish_guide(*guide)
 landing('solutions','Engagement models','Choose a defined milestone or a dedicated engineering team based on how often your priorities change.',
 split('Milestone delivery','<p>Choose this model when you can define a testable result, such as a working FPGA image or a validation report for a board revision. We agree on the inputs, acceptance tests and review dates in a statement of work.</p>'+item('capabilities','Explore services','Compare technical deliverables.'))+
 split('Dedicated team','<p>Choose this model when multiple releases share a changing backlog. Your technical lead sets priorities and our engineers track progress, blockers and test results in your team’s tools.</p>'+item(*services[3][:3]))+
@@ -305,6 +331,8 @@ landing('contact','Contact AiraSilicon','Contact our engineering team in Hyderab
 page('life-at-airasilicon','Life at AiraSilicon','See how AiraSilicon engineers investigate a board fault together, what to expect in your first week and where to start as a graduate trainee.',block('article',' class="life-story"').replace('@workshop',stock_photo('workshop')),'careers')
 page('womens-accommodation','Women’s Accommodation in Hyderabad','Learn about optional women’s accommodation in Hyderabad, including housing choices, rent subsidies, refundable deposit advances and relocation support.',Path('source/accommodation.tpl').read_text(),'careers')
 page('shecare','SheCare Support for Women in Engineering','Discover how AiraSilicon’s SheCare programme supports eligible women through housing, relocation, health, professional learning and daily travel.',Path('source/shecare.tpl').read_text(),'careers')
+for guide in guides[3:]:
+    publish_guide(*guide)
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}</loc></url>\n' for url in pages)+'</urlset>')
 
 Path('robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
