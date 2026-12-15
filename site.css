@@ -160,14 +160,12 @@ section{overflow-wrap:anywhere}
 
 #life{grid-template-columns:45% 50%;align-items:center}
 #life img{width:100%;height:auto;display:block}
-#life a{padding:12px 0}
+.life-story #life .actions a:not(.cta){padding:12px 0}
 .banner .actions{margin-top:28px;flex-wrap:wrap}
 .banner .actions .cta{margin:0}
 @media(max-width:800px){#life img{margin-top:22px}}
 #life figure{margin:0}
 #life figure img{aspect-ratio:4/3;object-fit:cover;object-position:center 58%}
-#life figcaption{margin-top:10px;font-size:13px;color:#475569}
-#life figcaption a{display:inline;font-size:inherit;padding:0}
 
 /* Shared navigation */
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
@@ -226,3 +224,75 @@ section{overflow-wrap:anywhere}
 .record dt{font-weight:600}
 .record dd{margin:0}
 section p a[href*="#worksheet"]{display:inline;font:inherit;text-decoration:underline}
+
+/* Careers directory and individual openings */
+.opening{border-top:var(--line);padding:26px 0}
+.opening h3{margin:0}
+.opening h3 a{font:inherit;color:inherit}
+.opening p{margin:12px 0 18px}
+.role-layout{display:grid;grid-template-columns:minmax(230px,28%) minmax(0,70ch);gap:8vw;padding:5vw var(--edge);justify-content:center;align-items:start}
+.role-layout aside{position:sticky;top:108px}
+.role-layout nav{margin:22px 0 28px;border-bottom:var(--line)}
+.role-layout nav a{width:100%;padding:15px 0;border-top:var(--line);color:#334155;line-height:1.45;align-items:baseline}
+.role-layout nav span{font:13px Mono}
+.role-layout article{margin:0}
+.role-layout article>div{margin:0 0 44px;scroll-margin-top:24px}
+.role-layout h2{font-size:clamp(26px,2.4vw,36px);margin:0 0 16px;letter-spacing:-.04em}
+.role-layout p{font-size:clamp(16px,1.15vw,18px);line-height:1.78;margin:0 0 16px}
+.role-layout .example{border-left:3px solid var(--blue);padding:clamp(20px,3vw,36px);background:#f1f6ff}
+.role-layout .example p:last-child{margin:0}
+.role-layout .role-end{border-top:var(--line);padding-top:28px;margin:0}
+.role-end p{font-size:14px;margin-top:16px}
+.role-end .actions{flex-wrap:wrap;gap:20px}
+@media(max-width:800px),(max-height:630px){
+.role-layout{display:block;padding-block:36px}
+.role-layout aside{position:static;margin-bottom:38px}
+.role-layout nav a{padding:11px 0}
+}
+
+/* Life at AiraSilicon */
+.life-story{margin:0}
+.life-story #life{padding-block:clamp(36px,5vw,90px)}
+.life-story #life h1{font-size:clamp(39px,4.8vw,82px);text-wrap:balance}
+.life-story #life .lead{font:500 clamp(21px,1.7vw,31px)/1.4 Space;letter-spacing:-.025em;color:#142645}
+.life-story .actions{flex-wrap:wrap;margin-top:28px;gap:20px}
+.life-story #life .actions .cta{padding:0 20px}
+.life-story #life .crumb{flex-wrap:wrap}
+.life-story #life figure img{aspect-ratio:6/5;object-position:center 47%}
+.life-story .perspectives details:last-of-type{margin-bottom:28px}
+.perspectives details p:first-of-type{font:500 21px/1.4 Space;color:var(--blue)}
+.life-story .week{margin:0;padding:0;list-style:none;counter-reset:step}
+.week li{padding:0 0 16px 52px;counter-increment:step;position:relative;border-bottom:var(--line);margin-bottom:24px}
+.week li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:3px;font:500 15px Mono;color:var(--blue)}
+.week h3{margin:0;color:#0f172a}
+.week p{margin:10px 0 0}
+@media(max-width:800px){.life-story section{display:block}.life-story section>div+div,.life-story .week{margin-top:30px}.life-story #life figure img{aspect-ratio:4/3}}
+
+.stock{margin:0;min-width:0}
+.stock img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.stock-teams img{aspect-ratio:5/4;object-position:center 52%}
+.stock-workshop{margin-top:28px}
+@media(max-width:800px){.banner .stock{margin-top:28px}}
+#life figcaption,.stock figcaption{font:400 10px/1.45 Inter,sans-serif;color:#59697c;margin-top:5px;text-align:right}
+
+/* SheCare relocation guide */
+.stay-hero{padding:5vw var(--edge);display:grid;grid-template-columns:1.05fr 1fr;gap:6vw;align-items:center;background:#f8fafc;border-bottom:var(--line)}
+.stay-hero h1{font-size:clamp(36px,4.1vw,66px);text-wrap:balance}
+.stay-hero .actions{margin-top:30px;flex-wrap:wrap;gap:20px}
+.stay-hero .stock img{aspect-ratio:4/3}
+.stay .example .cta{margin-top:22px}
+.stay aside{max-height:calc(100vh - 130px);overflow:auto}
+.stay nav a{padding-block:12px}
+.stay summary{font-size:19px}
+.stay a,.stay-hero a,#relocation a{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:800px),(max-height:630px){.stay aside{max-height:none}}
+@media(max-width:800px){.stay-hero{display:block;padding-block:34px}.stay-hero figure{margin-top:28px}.stay-hero .crumb{flex-wrap:wrap}}
+.care-hero h1{font-size:clamp(54px,6.5vw,100px);margin-bottom:16px}
+.care-hero .care-lead{font:500 clamp(22px,2vw,32px)/1.32 Space;letter-spacing:-.025em;color:#16284a;margin:0 0 18px}
+.care-hero .stock img{object-position:62% center}
+.care article>div+div:not(.example){padding-top:38px;border-top:var(--line)}
+.care h3,.stay h3{margin:30px 0 12px}
+.care article>div>p+a{margin:18px 0 24px}
+.stay p a{font:inherit}
+@media(max-width:800px){.stay aside nav{margin-block:14px}.stay aside nav a{padding:9px 0}}
+.care .priority-render{margin:20px 0 26px}.care #priority-card{scroll-margin-top:24px}

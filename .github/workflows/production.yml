@@ -1,0 +1,31 @@
+name: Verify production
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: production-check
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify generated site
+        run: |
+          python3 build.py
+          python3 check_seo.py
+          git diff --exit-code
+          node publish.mjs
+      - name: Allow deployment to finish and compare production
+        run: |
+          for attempt in 1 2 3 4 5; do
+            python3 check_live.py && exit 0
+            sleep 30
+          done
+          python3 check_live.py

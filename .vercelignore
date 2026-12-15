@@ -10,3 +10,5 @@ brand/*.html
 *.pem
 *.key
 dist/
+
+hiring/

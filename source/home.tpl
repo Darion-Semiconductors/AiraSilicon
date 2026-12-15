@@ -172,20 +172,54 @@
 </details>
 </div>
 </section>
+<article class="life-story">
 <section id="life" aria-labelledby="life-title">
 <div>
-<small>Our culture</small>
-<h2 id="life-title">Life at AiraSilicon</h2>
-<p>Some of the best conversations start with two people looking at the same waveform and seeing different things.</p>
-<p>Imagine a board that boots nine times and stalls on the tenth. You might bring a firmware log to the bench while a teammate pulls up a scope trace. Together, you line up the two runs and find the first moment they differ.</p>
-<p>That’s the kind of collaboration we value. Ask a clear question, invite a second opinion and leave enough detail for the next engineer to repeat the test.</p>
-<a href="/bring-up-log">Explore a board bring-up example →</a>
+<div class="crumb"><a href="/">Home</a> / <a href="/careers">Careers</a> / Life at AiraSilicon</div>
+<h1 id="life-title">Life at AiraSilicon</h1>
+<p class="lead">Some of the best conversations start with two people looking at the same waveform and seeing different things.</p>
+<p>Our engineers work across digital design, verification, embedded firmware and the lab. When a board behaves differently from a simulation, each person brings a different piece of the story. We value the teammate who asks to see both.</p>
+<div class="actions"><a class="cta" href="/careers#careers">Explore open roles ↗</a><a href="#first-week">Your first week ↓</a></div>
 </div>
 <figure>
-<img src="careers-lab.webp" width="1200" height="1799" loading="lazy" alt="Two women engineers discussing a prototype at a laboratory workbench">
-<figcaption>Stock photo by <a href="https://www.pexels.com/photo/engineers-at-work-3861973/">ThisIsEngineering on Pexels</a></figcaption>
+<img src="careers-lab.webp" width="1200" height="1799" fetchpriority="high" alt="Two engineers discussing a prototype at a laboratory workbench">
+<figcaption>Stock photo · ThisIsEngineering / Pexels</figcaption>
 </figure>
 </section>
+<section id="bench">
+<div><small>Inside the lab</small><h2>Nine good starts. One silent board.</h2>
+<p>Imagine a prototype that boots nine times and stalls on the tenth. The firmware log ends before the first sensor reading. Where would you look next?</p>
+<p>In this illustrative example, the three engineers agree to compare the same two runs. Open each perspective to see how the investigation changes.</p></div>
+<div class="perspectives">
+<details open><summary>Firmware</summary><p>“Did we ask for data too early?”</p><p>Mark the first read in the firmware log. On both runs the driver waits the same amount of time after reset. The missing detail is whether the sensor was ready when that wait ended.</p></details>
+<details><summary>Validation</summary><p>“What happened before the first read?”</p><p>Trigger the scope on reset release and capture the ready signal alongside the bus transaction. On the stalled run, the read begins just before the device signals that it is ready.</p></details>
+<details><summary>Design verification</summary><p>“Can we make that timing happen again?”</p><p>Vary the ready delay in simulation. Check that the controller waits for readiness and reports a timeout if the device stays silent. Save both cases so the next design change exercises them again.</p></details>
+<a href="/bring-up-log">See how to record a bench investigation →</a>
+</div>
+</section>
+<section id="relocation">
+<div><small>SheCare</small><h2>Supporting women in engineering</h2></div>
+<div><p>SheCare brings together optional relocation and housing support, health and wellness, professional learning and everyday workplace needs for eligible women at AiraSilicon.</p>
+<div class="actions"><a class="cta" href="/shecare">Explore SheCare →</a><a href="/womens-accommodation">Women’s accommodation →</a></div></div>
+</section>
+<section id="first-week">
+<div><small>Getting started</small><h2>Your first week</h2><p>Bring a question about the work you’re joining. Your host will walk you through a recent project and introduce you to the people behind it.</p><a href="https://hiring.airasilicon.in/joining">Read the joining guide ↗</a>@workshop</div>
+<ol class="week">
+<li><h3>Meet the people behind the design</h3><p>Start with your host and the team. Ask what the system needs to do, who uses it and which engineering decision is still open. There’s no presentation to prepare before you arrive.</p></li>
+<li><h3>Try a small part of the work</h3><p>Talk through your first assignment together. For example, you might rerun a test, trace one transaction or compare a measurement with the specification. Write down the first thing that doesn’t make sense.</p></li>
+<li><h3>Bring a draft to your check-in</h3><p>Share what you tried, where you got stuck and what you’d like to learn next. A rough timing sketch or a short test log can be enough to start the conversation.</p></li>
+</ol>
+</section>
+<section>
+<div><small>Learning together</small><h2>What would you like to work on?</h2><p>Choose a problem you enjoy solving. These guides show the kinds of questions you can bring to an interview.</p></div>
+<div>
+<a class="item" href="/prototype-plan"><div><h3>Get firmware running on a prototype</h3><p>Decide which interfaces need to work before you can run the first test.</p></div><i>↗</i></a>
+<a class="item" href="/coverage-review"><div><h3>Find a missing verification case</h3><p>Trace a requirement to a test and identify what the result leaves unanswered.</p></div><i>↗</i></a>
+<a class="item" href="/careers-graduate-silicon-verification"><div><h3>Start as a graduate trainee</h3><p>Explore how a counter exercise develops into a SystemVerilog verification review.</p></div><i>↗</i></a>
+<div class="actions"><a class="cta" href="/careers#careers">View all openings →</a><a href="https://hiring.airasilicon.in/apply">How to apply ↗</a></div>
+</div>
+</section>
+</article>
 <section id="careers">
 <div>
 <small>Careers</small>
@@ -193,22 +227,83 @@
 </div>
 <div>
 <p>Our engineers work across digital design, embedded software and the lab. We look for people who can follow a problem from a line of code to a signal on a board and explain what they found to the rest of the team.</p>
-<details id="">
+<details id="fpga-verification">
 <summary>FPGA Verification Engineer</summary>
-<p>Solid background in Verilog/SystemVerilog, digital synthesis, timing closure, and hands-on laboratory debugging on Xilinx or Intel FPGA suites.</p>
-<a href="mailto:careers@airasilicon.in?subject=FPGA%20Verification%20Engineer">Apply by email ↗</a>
+<p>Verify FPGA designs from the first simulation through a working prototype on the bench. You’ll work with RTL designers, firmware engineers and lab engineers to determine whether the hardware behaves as specified, where it fails and what evidence would justify releasing a build for integration.</p>
+<div class="job-description">
+<h3>How you’ll plan verification</h3>
+<p>Start with an interface specification or a block diagram. Identify the transactions the design must support, the conditions under which it can stall and the state it should enter after reset. Turn these requirements into a verification plan that connects each behavior to a stimulus, a check and a way to measure coverage. Flag ambiguous requirements before they become assumptions in the testbench.</p>
+<h3>What you’ll build and debug</h3>
+<p>Develop self-checking Verilog or SystemVerilog testbenches. Create directed tests for boundary conditions and use constrained random stimulus where combinations of events are difficult to enumerate. Write monitors, reference models and scoreboards that can distinguish a missing transaction from one that simply arrived later than expected.</p>
+<p>Review synthesis and implementation reports alongside simulation results. Check clock definitions, timing exceptions and paths that miss their timing targets. Work with the design engineer to decide whether a failure points to an RTL change, a constraint error or a problem in the verification environment. On a prototype, select internal signals and trigger conditions that let you compare a failing board capture with a simulation trace.</p>
+<h3>Example investigation</h3>
+<p>Imagine a streaming block that passes a continuous data test but drops a word when the receiver pauses. You might vary the length and position of each pause, track accepted transfers and check that the source holds data stable while waiting. Once you isolate the first disagreement, reduce it to a short sequence, share the waveform with the designer and add a regression test that would catch the same defect in a later build.</p>
+<h3>Experience that will help</h3>
+<p>You should be comfortable reading RTL, reasoning about synchronous logic and following a transaction across several clock cycles. Practical experience with an FPGA toolchain such as AMD Vivado or Intel Quartus, timing reports and on-chip logic analyzers will help you move between simulation and hardware. Familiarity with scripting for repeatable builds or regression runs is useful.</p>
+<h3>What to share when applying</h3>
+<p>Describe a design you verified and one failure you investigated personally. Explain how you chose the test, which signal first contradicted your expectation and how you checked the correction. A small public testbench, annotated waveform or timing analysis can illustrate your contribution. Keep proprietary RTL, customer names and internal reports out of your submission.</p>
+</div>
+<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=0">Apply online ↗</a>
+<a href="mailto:careers@airasilicon.in?subject=FPGA%20Verification%20Engineer">Apply by email ↗</a></div>
 </details>
-<details id="">
+<details id="post-silicon-validation">
 <summary>Post-Silicon Validation Engineer</summary>
-<p>Experienced in electronic bench instruments (oscilloscopes, logic analyzers), board bring-up diagnostics, Python test automation, and failure mode analysis.</p>
-<a href="mailto:careers@airasilicon.in?subject=Post-Silicon%20Validation%20Engineer">Apply by email ↗</a>
+<p>Bring up silicon on the bench and establish how reliably it operates across real boards, firmware builds and operating conditions. You’ll work with hardware, design and firmware engineers to turn an unexpected measurement into a reproducible experiment and a clear recommendation for the next engineering decision.</p>
+<div class="job-description">
+<h3>From first power-on to functional checks</h3>
+<p>Read schematics, device specifications and register maps to plan the order of bring-up. Identify power rails, reference clocks, reset dependencies and the earliest signs that the device is executing as expected. Document the board revision, jumper settings, firmware image and instrument configuration so another engineer can reproduce the setup.</p>
+<p>Once basic operation is established, exercise interfaces and peripherals with known inputs. Compare observed behavior with the specification, paying attention to startup sequences, state transitions and error recovery. Define what counts as a pass, what requires a repeat measurement and what should be escalated to the design team.</p>
+<h3>Measurements and automation</h3>
+<p>Use oscilloscopes, logic analyzers and bench instruments to capture electrical and digital behavior. Choose probe points, bandwidth and trigger settings that suit the event under investigation. Check whether probe loading, fixture differences or an instrument setting could explain a surprising result. Use Python to automate repeated runs, collect readings and associate every result with its configuration.</p>
+<h3>Example investigation</h3>
+<p>Consider a board that occasionally fails to boot after power has been removed but always starts after a warm reset. You might capture supply ramp, clock availability and reset release on a common time base. Compare passing and failing runs, repeat the experiment with a second board and change one variable at a time. Your report should identify what the evidence supports, which explanations remain plausible and the next measurement that would separate them.</p>
+<h3>Experience that will help</h3>
+<p>You should be able to read a schematic, interpret timing diagrams and explain how you would verify a measurement. Experience bringing up a board, debugging a peripheral or automating a bench test is directly relevant. You should also be comfortable discussing variation between runs, measurement uncertainty and the limits of conclusions drawn from a small sample.</p>
+<h3>What to share when applying</h3>
+<p>Choose a lab investigation you can discuss publicly. Describe the symptom, the equipment you used, the control experiment and the outcome. Include a short script, chart or annotated trace if it helps explain a decision you made. Tell us what you ruled out and what you would investigate next if the failure returned.</p>
+</div>
+<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=1">Apply online ↗</a>
+<a href="mailto:careers@airasilicon.in?subject=Post-Silicon%20Validation%20Engineer">Apply by email ↗</a></div>
 </details>
-<details id="">
+<details id="embedded-firmware-test">
 <summary>Embedded Firmware & Test Engineer</summary>
-<p>Focused on bare-metal drivers, board support packages (BSPs), interface protocols (I2C, SPI, UART, PCIe), and automated system regression suites.</p>
-<a href="mailto:careers@airasilicon.in?subject=Embedded%20Firmware%20%26%20Test%20Engineer">Apply by email ↗</a>
+<p>Develop the low-level software that makes a board usable and the automated tests that show whether it keeps working as hardware and firmware change. You’ll collaborate with board designers and validation engineers on startup code, peripheral drivers and repeatable system tests that can run on a physical target.</p>
+<div class="job-description">
+<h3>Firmware responsibilities</h3>
+<p>Work from a processor reference manual, board schematic and peripheral register map to understand how a device should initialize. Configure clocks, pin functions, reset sequencing and interrupts in the board support package. Build small bring-up programs that establish basic communication before integrating a driver into a larger application.</p>
+<p>Develop and maintain embedded C code for interfaces such as I²C, SPI and UART. Depending on the platform, you may also investigate host communication over PCIe. Define how a driver reports a timeout, handles partial transfers and returns a device to a known state after an error. Pay attention to buffer ownership, interrupt timing and shared state when a fault appears only under load.</p>
+<h3>How you’ll test a change</h3>
+<p>Write host-side scripts to configure the target, send known inputs, collect serial logs and compare results against expected behavior. Include cases such as a missing peripheral, a delayed response, a full buffer and repeated power cycles. Record firmware revision, board configuration and the first useful failure message so a regression can be reproduced without reconstructing the original bench session.</p>
+<h3>Example investigation</h3>
+<p>Imagine a sensor that responds correctly after startup but occasionally stops returning data after sleep. You might compare a successful wake sequence with a failing one, line up firmware timestamps with a logic analyzer capture and check when the peripheral clock becomes available. After testing a fix, add a repeated sleep-and-wake test that verifies both valid readings and bounded recovery if the sensor stays silent.</p>
+<h3>Experience that will help</h3>
+<p>You should be comfortable with C, pointers, bit manipulation, memory-mapped registers and interrupt-driven execution. Experience using a debugger, reading a bus trace or building a Python test harness is valuable. We’re interested in how you reason about faults that could originate in the code, the board or the test fixture.</p>
+<h3>What to share when applying</h3>
+<p>Walk us through a driver or embedded test you built. Explain the interface, a failure you could reproduce and how you verified your change on hardware. A small code sample, public repository or test report is welcome. If the work is confidential, use a simplified example and identify the parts you implemented yourself.</p>
+</div>
+<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=2">Apply online ↗</a>
+<a href="mailto:careers@airasilicon.in?subject=Embedded%20Firmware%20%26%20Test%20Engineer">Apply by email ↗</a></div>
 </details>
-<p>Submit your resume, GitHub/portfolio links, and a concise summary of hardware projects you have debugged to <a href="mailto:careers@airasilicon.in">careers@airasilicon.in</a>.</p>
+<details id="graduate-silicon-verification">
+<summary>Graduate Engineer Trainee in Silicon Verification</summary>
+<p>Start your verification career by learning how to turn a digital design specification into a working testbench. You’ll practise reading RTL, predicting how a circuit should behave and using simulation evidence to explain why an observed result differs from your prediction. The training moves from small logic blocks to a verification review where you present your own findings.</p>
+<div class="job-description">
+<h3>How the training develops</h3>
+<p>Early exercises focus on digital logic and SystemVerilog. You might model a synchronous counter, draw the expected waveform and check what happens when reset and enable change near the same clock edge. You’ll learn to write down your assumptions, run a simulation and identify the first cycle where the output differs from what you expected.</p>
+<p>As you progress, you’ll create stimulus, observe transactions and use a scoreboard to compare expected and actual results. You’ll write assertions for rules that must hold across clock cycles and build functional coverage models to track which scenarios you have exercised. You’ll also learn how the driver, monitor and sequencer in a Universal Verification Methodology (UVM) environment work together.</p>
+<h3>Example assignment</h3>
+<p>Suppose a small FIFO passes a test that alternates one write with one read. Your next task might be to fill it, attempt an additional write and then read back the stored data. Before running the test, decide what the specification says should happen to the full flag, the write pointer and the stored values. If the checker reports an error, use a waveform to determine whether the issue is in the design or in your expected result.</p>
+<h3>What you’ll bring to a review</h3>
+<p>For a failing regression, record the test configuration and random seed, reproduce the failure and reduce it to a case a teammate can follow. Present the relevant waveform, explain your working hypothesis and identify a test that could disprove it. As your work develops, you’ll document coverage gaps, proposed fixes and remaining risks for review with the verification lead.</p>
+<h3>What helps you get started</h3>
+<p>A foundation in Boolean logic, binary arithmetic, registers, counters and finite state machines will help you follow the exercises. Some exposure to Verilog, SystemVerilog or a digital logic simulator is useful. The training covers UVM and regression analysis, so a well-explained coursework project can show how you approach problems at this stage.</p>
+<h3>What to share when applying</h3>
+<p>Choose a lab exercise, academic project or personal design. Tell us what the circuit was meant to do, how you checked it and what you learned from a result that surprised you. You can include a simple timing diagram, a public repository or a short description of a test case you would add next.</p>
+</div>
+<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=3">Apply online ↗</a>
+<a href="mailto:careers@airasilicon.in?subject=Graduate%20Engineer%20Trainee%20in%20Silicon%20Verification">Apply by email ↗</a></div>
+</details>
+<p>For help with an application, email <a href="mailto:careers@airasilicon.in">careers@airasilicon.in</a> and include the role title.</p>
 <a class="linkedin" href="@linkedin" target="_blank" rel="noopener noreferrer">Follow AiraSilicon on LinkedIn <span aria-hidden="true">↗</span></a>
 </div>
 </section>

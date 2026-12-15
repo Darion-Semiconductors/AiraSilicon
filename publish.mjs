@@ -7,8 +7,10 @@ const files = [
   'space-grotesk.woff2', 'inter.woff2', 'jetbrains-mono.woff2',
   'inter-LICENSE.txt', 'jetbrains-mono-LICENSE.txt',
   'chip.avif', 'chip-480.avif', 'chip-760.avif', 'chip.webp',
-  'chip-480.webp', 'chip-800.webp', 'careers-lab.webp',
+  'chip-480.webp', 'chip-800.webp', 'careers-lab.webp', 'photos/accommodation.webp',
+  'photos/shecare-priority-card.webp', 'photos/shecare-priority-card-768.webp',
   'prototype-plan.csv', 'coverage-review.csv', 'bring-up-log.csv',
+  ...['careers','teams','workshop','capabilities'].flatMap(name => [`photos/${name}.webp`, `photos/${name}-600.webp`]),
   'brand/desktop.png', 'brand/mobile.png', 'brand/logo.svg',
   ...[128,256,512,1024].map(n => `brand/mark-${n}.png`),
   ...readdirSync('brand/icons').filter(f => /\.(png|svg|ico|webmanifest)$/.test(f))

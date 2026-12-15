@@ -21,6 +21,8 @@ def check(path):
             body = response.read().decode()
         if path in routes:
             local = Path((path or 'index')+'.html').read_text()
+            if body != local:
+                problems.append("HTML differs from build")
             for pattern in ('<title>.*?</title>', '<link rel="canonical".*?>', '<meta name="description".*?>',
                             '<script type="application/ld[+]json">.*?</script>'):
                 if re.findall(pattern,body,re.S) != re.findall(pattern,local,re.S):
@@ -36,5 +38,5 @@ def check(path):
 
 if __name__ == '__main__':
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results = list(pool.map(check, routes + ['robots.txt','sitemap.xml']))
+        results = list(pool.map(check, routes + ['robots.txt','sitemap.xml','site.css','site.js']))
     raise SystemExit(0 if all(results) else 1)

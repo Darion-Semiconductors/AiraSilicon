@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 import json
-from html import escape
+from html import escape, unescape
 
 linkedin = 'https://www.linkedin.com/company/airasilicon/'
 template = Path('source/home.tpl').read_text().replace(' id=""','').replace('@linkedin', linkedin)
@@ -28,7 +28,8 @@ navigation = {
         ('about#leadership','Technical leadership','Explore engineering responsibilities.'),
         ('about#ip','Intellectual property','Review confidentiality and ownership.')]),
     'Careers': ('Explore engineering careers', [
-        ('careers#life','Life at AiraSilicon','Learn how engineers work together.'),
+        ('life-at-airasilicon','Life at AiraSilicon','Learn how engineers work together.'),
+        ('shecare','SheCare','Explore support for women in engineering.'),
         ('careers#careers','Open roles','Find a position and apply by email.'),
         ('careers#application','Application guidance','Choose a project to share with us.')]),
     'Contact': ('Contact AiraSilicon', [
@@ -134,11 +135,26 @@ def artwork(index):
         paths.append(f'<path d="{d}H480" opacity="{1-row*.12}"/>')
     return '<svg class="signal" aria-hidden="true" viewBox="0 0 480 240" fill="none" stroke="currentColor" stroke-width="2">'+''.join(paths)+'</svg>'
 
-def hero(label,title,desc,action='',parent=''):
+photos={
+    'teams':('engineers-using-simulator-3862149',1649,'Engineers working side by side at simulation workstations'),
+    'careers':('photo-of-female-engineer-working-on-her-workspace-3862632',734,'Engineer using a computer beside laboratory equipment'),
+    'workshop':('engineers-in-workshop-3912369',734,'Two engineers reviewing a project at a workshop bench'),
+    'capabilities':('blue-and-silver-circuit-board-6636476',733,'Close-up of a chip and surrounding components on a blue circuit board')
+}
+def stock_photo(key):
+    _,height,alt=photos[key]
+    credit='Sergei Starostin' if key=='capabilities' else 'ThisIsEngineering'
+    priority='loading="lazy"' if key=='workshop' else 'fetchpriority="high"'
+    return (f'<figure class="stock stock-{key}"><img src="photos/{key}.webp" width="1100" height="{height}" '
+            f'srcset="photos/{key}-600.webp 600w, photos/{key}.webp 1100w" sizes="(max-width:800px) 88vw, 36vw" '
+            f'{priority} alt="{alt}"><figcaption>Stock photo · '
+            f'{credit} / Pexels</figcaption></figure>')
+
+def hero(label,title,desc,action='',parent='',photo=None):
     crumb='<a href="/">Home</a> / '
     if parent:
         crumb+=f'<a href="/{parent.lower()}">{parent}</a> / '
-    return f'<div class="banner"><div><div class="crumb">{crumb}{label}</div><h1>{title}</h1><p>{desc}</p>{action}</div>{artwork(len(pages))}</div>'
+    return f'<div class="banner"><div><div class="crumb">{crumb}{label}</div><h1>{title}</h1><p>{desc}</p>{action}</div>{stock_photo(photo) if photo else artwork(len(pages))}</div>'
 
 def cta(i=4):
     return f'<a class="cta" href="/contact?scope={i}">Discuss your project <i>→</i></a>'
@@ -217,14 +233,14 @@ home+= '<div id="capabilities">'+split('How we support your engineering team',ca
 home+=split('Engineering insights',library,'Field guides')+split('Work with us',item('solutions','Plan an engagement','Compare milestone delivery and dedicated teams.')+item('about','About AiraSilicon','See how our hardware and firmware engineers work together.')+item('careers','Careers','Explore open engineering roles.'))
 page('index','AiraSilicon',company,home)
 def landing(slug,title,desc,content):
-    page(slug,title,desc,hero(slug.title(),title,desc)+content)
+    page(slug,title,desc,hero(slug.title(),title,desc,photo=slug if slug in photos else None)+content)
 landing('capabilities','Semiconductor engineering services','Compare FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams by scope and deliverables.',split('Our services',catalog)+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
 landing('insights','FPGA, RTL and board bring-up guides','Download CSV templates for FPGA prototype tests, RTL coverage reviews and board bring-up. Each guide includes a filled example and explains how to read it.',split('Field guides',library)+split('Which worksheet should I use?',
     '<p>Before hardware is available, use the <a href="/prototype-plan#worksheet">prototype plan</a> to define what a driver must read. During simulation, record unobserved behavior in the <a href="/coverage-review#worksheet">coverage worksheet</a>. Once the board boots, compare runs in the <a href="/bring-up-log#worksheet">bring-up log</a>.</p>'))
 for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     source=block('details',f' id="{slug}"')
     output=source.split('Deliverables: ')[1].split('</p>')[0]
-    body=hero('Service',title,desc,cta(i),'Capabilities')
+    body=hero('Service',title,desc,cta(i),'Capabilities',photo=slug if slug=='teams' else None)
     body+=split(question,f'<p>{example}</p>','Illustrative scenario')
     body+=split('Scope of work',re.search('<ul>.*?</ul>',source,re.S)[0]+f'<h3>What you receive</h3><p>{output}</p>')
     body+=split('Start a conversation',f'<p>Include these details in your inquiry.</p><p>{inputs}</p>'+cta(i))
@@ -247,13 +263,43 @@ split('Kickoff and review','<ol><li>Describe the next engineering decision and i
 about=block('section',' id="about"')
 landing('about','About AiraSilicon','Based in India, AiraSilicon works with product teams from the first digital designs through firmware integration and testing on physical hardware.',about+split('How we work',item('solutions','Client partnerships','See how we organize a project and define ownership.')+item('careers','Join the team','Explore engineering roles.')))
 jobs=block('section',' id="careers"').replace('Build Real Hardware With Us.','Open engineering roles')
+# Keep the original fragment IDs for previously shared links.
+def role_page(match):
+    anchor,name,intro,body,apply,email=match.groups()
+    slug='careers-'+anchor
+    parts=re.findall(r'<h3>(.*?)</h3>(.*?)(?=<h3>|$)',body,re.S)
+    assert len(parts)>=5
+    menu=[]
+    copy=[]
+    for n,(heading,paragraphs) in enumerate(parts,1):
+        key='part-'+str(n)
+        menu.append(f'<a href="#{key}"><span>{n:02}</span>{heading}</a>')
+        style=' class="example"' if heading.startswith('Example') else ''
+        copy.append(f'<div id="{key}"{style}><h2>{heading}</h2>{paragraphs}</div>')
+    actions=(f'<div class="actions"><a class="cta" href="{apply}">Apply for this role <i>↗</i></a>'
+             f'<a href="{email}">Apply by email</a></div>')
+    mast=hero('Open role',name,intro,actions,'Careers')
+    article=(f'<div class="role-layout"><aside><small>On this page</small>'
+             f'<nav aria-label="Job description">{"".join(menu)}</nav>'
+             f'<a href="/careers#careers">← All openings</a></aside>'
+             f'<article>{"".join(copy)}<div class="role-end">{actions}'
+             '<p>Sign in with your email to apply and track your application. You can attach a PDF résumé up to 2 MB.</p>'
+             '</div></article></div>')
+    page(slug,unescape(name),unescape(intro.split('. ')[0])+'.',mast+article,'careers')
+    return (f'<div class="opening" id="{anchor}"><h3><a href="/{slug}">{name} ↗</a></h3>'
+            f'<p>{intro}</p><a href="/{slug}">View job description →</a></div>')
+jobs,n_roles=re.subn(r'<details id="([^"]+)">\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*<div class="job-description">(.*?)</div>\s*<div class="actions"><a class="cta" href="([^"]+)">Apply online ↗</a>\s*<a href="([^"]+)">Apply by email ↗</a></div>\s*</details>',role_page,jobs,flags=re.S)
+assert n_roles==4
 careers_title = 'Hardware and embedded engineering careers'
-careers_intro = 'Explore life at AiraSilicon and find open roles in FPGA verification, post-silicon validation and embedded firmware.'
-careers_nav = '<div class="actions"><a class="cta" href="#careers">View open roles ↓</a><a href="#life">Life at AiraSilicon ↓</a></div>'
-careers_body = hero('Careers',careers_title,careers_intro,careers_nav)+block('section',' id="life" aria-labelledby="life-title"')+jobs
+careers_intro = 'Explore our graduate trainee role in silicon verification and openings in FPGA verification, post-silicon validation and embedded firmware.'
+careers_nav = '<div class="actions"><a class="cta" href="#careers">View open roles ↓</a><a id="life" href="/life-at-airasilicon">Life at AiraSilicon →</a></div>'
+careers_body = hero('Careers',careers_title,careers_intro,careers_nav,photo='careers')+jobs
 page('careers',careers_title,careers_intro,careers_body+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
 contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form id="project"><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
 landing('contact','Contact AiraSilicon','Contact our engineering team in Hyderabad about a project, find billing details or get directions to T-Works. The inquiry form opens a draft in your email app.',contact)
+page('life-at-airasilicon','Life at AiraSilicon','See how AiraSilicon engineers investigate a board fault together, what to expect in your first week and where to start as a graduate trainee.',block('article',' class="life-story"').replace('@workshop',stock_photo('workshop')),'careers')
+page('womens-accommodation','Women’s Accommodation in Hyderabad','Learn about optional women’s accommodation in Hyderabad, including housing choices, rent subsidies, refundable deposit advances and relocation support.',Path('source/accommodation.tpl').read_text(),'careers')
+page('shecare','SheCare Support for Women in Engineering','Discover how AiraSilicon’s SheCare programme supports eligible women through housing, relocation, health, professional learning and daily travel.',Path('source/shecare.tpl').read_text(),'careers')
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}</loc></url>\n' for url in pages)+'</urlset>')
 
 Path('robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
