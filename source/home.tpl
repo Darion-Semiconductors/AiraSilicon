@@ -229,7 +229,7 @@
 <p>Our engineers work across digital design, embedded software and the lab. We look for people who can follow a problem from a line of code to a signal on a board and explain what they found to the rest of the team.</p>
 <details id="fpga-verification">
 <summary>FPGA Verification Engineer</summary>
-<p>Verify FPGA designs from the first simulation through a working prototype on the bench. You’ll work with RTL designers, firmware engineers and lab engineers to determine whether the hardware behaves as specified, where it fails and what evidence would justify releasing a build for integration.</p>
+<p>Verify FPGA designs in SystemVerilog, debug timing and reset failures, and test the prototype on the bench with firmware engineers. You’ll work with RTL designers, firmware engineers and lab engineers to determine whether the hardware behaves as specified, where it fails and what evidence would justify releasing a build for integration.</p>
 <div class="job-description">
 <h3>How you’ll plan verification</h3>
 <p>Start with an interface specification or a block diagram. Identify the transactions the design must support, the conditions under which it can stall and the state it should enter after reset. Turn these requirements into a verification plan that connects each behavior to a stimulus, a check and a way to measure coverage. Flag ambiguous requirements before they become assumptions in the testbench.</p>
