@@ -49,6 +49,10 @@ mobile.addEventListener('change', () => toggle(false))
 const scope = document.querySelector('#scope')
 if (scope) {
   const selected = new URLSearchParams(location.search).get("scope")
+  if (selected === 'firmware') {
+    const project = scope.form.elements.namedItem('Project')
+    if (!project.value.trim()) project.value = 'Embedded firmware development — '
+  }
   scope.selectedIndex = /^[0-3]$/.test(selected) ? Number(selected) : 4
 }
 document.addEventListener('click', e => {

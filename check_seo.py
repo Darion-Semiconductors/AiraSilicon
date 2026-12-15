@@ -134,3 +134,8 @@ study = Path('ready-valid-stalls.html').read_text()
 assert 'id="monitor-study"' in study
 assert unescape(study.split('<pre tabindex="0" aria-label="Python experiment source"><code>')[1].split('</code>')[0]) == Path('source/handshake.py').read_text()
 assert '<td>1</td><td>255</td>' in study and '<td>9</td><td>247</td>' in study
+
+for slug in ('index', 'capabilities', 'prototype-plan', 'boot-time-measurement'):
+    main = Path(slug+'.html').read_text().split('<main id="content">')[1].split('</main>')[0]
+    assert 'href="/firmware"' in main, slug
+assert 'href="/contact?scope=firmware"' in Path('firmware.html').read_text()

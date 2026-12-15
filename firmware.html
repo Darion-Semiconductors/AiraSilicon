@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embedded Firmware Development &amp; Driver Testing | AiraSilicon</title>
+<meta name="description" content="AiraSilicon develops low-level drivers and startup code for embedded systems. We test register access, interrupts and error recovery on prototypes and boards.">
+<link rel="canonical" href="https://www.airasilicon.in/firmware">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Embedded Firmware Development &amp; Driver Testing | AiraSilicon">
+<meta property="og:description" content="AiraSilicon develops low-level drivers and startup code for embedded systems. We test register access, interrupts and error recovery on prototypes and boards.">
+<meta property="og:url" content="https://www.airasilicon.in/firmware">
+<meta property="og:site_name" content="AiraSilicon">
+<meta property="og:image" content="https://www.airasilicon.in/chip.webp">
+<meta property="og:image:alt" content="Illustration of a silicon die mounted on a circuit board">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="robots" content="max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/brand/icons/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/brand/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/brand/icons/site.webmanifest">
+<link rel="preload" as="font" type="font/woff2" href="space-grotesk.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="inter.woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.airasilicon.in/#organization", "logo": "https://www.airasilicon.in/logo.svg", "description": "AiraSilicon is a semiconductor and systems engineering company in Hyderabad, India. We design digital circuits, develop firmware and test hardware.", "sameAs": ["https://www.linkedin.com/company/airasilicon/"], "name": "AiraSilicon", "url": "https://www.airasilicon.in/", "address": {"@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "streetAddress": "T-Works, Plots 1/D, 1/E, 1/F, Survey No. 83/1, Raidurgam, Ranga Reddy District", "postalCode": "500081", "addressCountry": "IN"}}, {"@type": "WebSite", "@id": "https://www.airasilicon.in/#website", "name": "AiraSilicon", "url": "https://www.airasilicon.in/", "publisher": {"@id": "https://www.airasilicon.in/#organization"}}, {"@type": "WebPage", "@id": "https://www.airasilicon.in/firmware#page", "url": "https://www.airasilicon.in/firmware", "name": "Embedded Firmware Development & Driver Testing | AiraSilicon", "description": "AiraSilicon develops low-level drivers and startup code for embedded systems. We test register access, interrupts and error recovery on prototypes and boards.", "isPartOf": {"@id": "https://www.airasilicon.in/#website"}, "inLanguage": "en", "mainEntity": {"@type": "Service", "name": "Embedded firmware development", "description": "AiraSilicon develops low-level drivers and startup code for embedded systems. We test register access, interrupts and error recovery on prototypes and boards.", "provider": {"@id": "https://www.airasilicon.in/#organization"}}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.airasilicon.in/"}, {"@type": "ListItem", "position": 2, "name": "Capabilities", "item": "https://www.airasilicon.in/capabilities"}, {"@type": "ListItem", "position": 3, "name": "Embedded firmware development", "item": "https://www.airasilicon.in/firmware"}]}}]}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to main content</a>
+<header>
+<a class="logo" href="/">
+<svg width="42" height="40" viewBox="0 0 42 40" fill="currentColor">
+<path d="M0 36 18 3h7L7 36zm11 0L27 7l4 7-12 22zm11 0 11-19 9 19h-8l-2-5-3 5z"/>
+</svg>AiraSilicon</a>
+<nav id="links" aria-label="Main"><details name="primary" class="group"><summary>Capabilities</summary><div class="panel"><a href="/capabilities" aria-current="location">Engineering capabilities <i aria-hidden="true">→</i></a><div class="destinations"><a href="/fpga">FPGA prototyping<span>Run firmware before silicon arrives.</span></a><a href="/rtl">RTL verification<span>Check design behavior and coverage.</span></a><a href="/lab">Post-silicon validation<span>Investigate faults on the bench.</span></a><a href="/firmware" aria-current="page">Embedded firmware<span>Bring up drivers and test error recovery.</span></a><a href="/teams">Dedicated teams<span>Add specialists to your team.</span></a></div></div></details><details name="primary" class="group"><summary>Solutions</summary><div class="panel"><a href="/solutions">Compare engagement models <i aria-hidden="true">→</i></a><div class="destinations"><a href="/solutions#milestones">Milestone delivery<span>Agree on a defined result and acceptance tests.</span></a><a href="/solutions#dedicated">Dedicated team<span>Plan ongoing work across releases.</span></a><a href="/solutions#kickoff">Project kickoff<span>Set priorities and review the first results.</span></a></div></div></details><details name="primary" class="group"><summary>Insights</summary><div class="panel"><a href="/insights">Engineering insights <i aria-hidden="true">→</i></a><div class="destinations"><a href="/prototype-plan">FPGA readiness<span>Assess the driver integration path.</span></a><a href="/coverage-review">RTL coverage review<span>Track gaps and verification decisions.</span></a><a href="/bring-up-log">Board bring-up<span>Investigate cold-start failures.</span></a></div></div></details><details name="primary" class="group"><summary>About</summary><div class="panel"><a href="/about">About AiraSilicon <i aria-hidden="true">→</i></a><div class="destinations"><a href="/about#about">Our mission<span>See how hardware and firmware teams collaborate.</span></a><a href="/about#leadership">Technical leadership<span>Explore engineering responsibilities.</span></a><a href="/about#ip">Intellectual property<span>Review confidentiality and ownership.</span></a></div></div></details><details name="primary" class="group"><summary>Careers</summary><div class="panel"><a href="/careers">Careers at AiraSilicon <i aria-hidden="true">→</i></a><div class="destinations"><a href="/life-at-airasilicon">Life at AiraSilicon<span>Learn how engineers work together.</span></a><a href="/shecare">SheCare<span>Explore support for women in engineering.</span></a><a href="/careers#careers">Open roles<span>Review roles and apply online or by email.</span></a><a href="/careers#application">Application guidance<span>Choose a project to share with us.</span></a></div></div></details><details name="primary" class="group"><summary>Contact</summary><div class="panel"><a href="/contact">Contact AiraSilicon <i aria-hidden="true">→</i></a><div class="destinations"><a href="/contact#project">Project inquiries<span>Describe your goals and timeline.</span></a><a href="/contact#billing">Billing and purchasing<span>Get help with invoices or purchase orders.</span></a><a href="/contact#location">T-Works, Hyderabad<span>Find the address and get directions.</span></a><a href="/careers#careers">Recruitment<span>Contact the team about an opening.</span></a></div></div></details></nav>
+<a class="cta" href="/contact">Partner With Us <i>↗</i>
+</a>
+<button aria-label="Menu" aria-controls="links" aria-expanded="false" id="menu">☰</button>
+</header>
+<main id="content"><div class="banner"><div><div class="crumb"><a href="/">Home</a> / <a href="/capabilities">Capabilities</a> / Service</div><h1>Embedded firmware development</h1><p>AiraSilicon develops low-level drivers and startup code for embedded systems. We test register access, interrupts and error recovery on prototypes and boards.</p><a class="cta" href="/contact?scope=firmware">Discuss your project <i>→</i></a></div><svg class="signal" aria-hidden="true" viewBox="0 0 480 240" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 55H8v-22h28v22H56v-22h28v22H152v-22h28v22H200v-22h28v22H296v-22h28v22H344v-22h28v22H392v-22h28v22H480" opacity="1.0"/><path d="M0 93H8v-22h28v22H104v-22h28v22H152v-22h28v22H200v-22h28v22H296v-22h28v22H344v-22h28v22H440v-22h28v22H480" opacity="0.88"/><path d="M0 131H56v-22h28v22H104v-22h28v22H152v-22h28v22H200v-22h28v22H392v-22h28v22H440v-22h28v22H480" opacity="0.76"/><path d="M0 169H8v-22h28v22H200v-22h28v22H248v-22h28v22H296v-22h28v22H344v-22h28v22H480" opacity="0.64"/><path d="M0 207H56v-22h28v22H104v-22h28v22H200v-22h28v22H248v-22h28v22H296v-22h28v22H392v-22h28v22H440v-22h28v22H480" opacity="0.52"/></svg></div><section><div><small>Illustrative scenario</small><h2>Why does a driver read the device ID but miss a transfer?</h2></div><div><p>A device ID read exercises the register bus. A transfer also depends on descriptor setup, completion status and interrupt delivery. If the driver times out, we compare the peripheral status with the interrupt observed by the processor before changing the timeout.</p></div></section><section><div><h2>Scope of work</h2></div><div><ul>
+<li>Define the startup sequence from reset through the first peripheral access.</li>
+<li>Implement register access, interrupt handling and bounded waits in the driver.</li>
+<li>Automate normal transfers, delayed completions and recovery tests on the available target.</li>
+</ul><h3>What you receive</h3><p>Driver source, build instructions and a repeatable test procedure. The test record links each result to a firmware version and identifies checks that still require target silicon.</p></div></section><section><div><small>Illustrative deliverable</small><h2>Driver acceptance test</h2></div><div><p>Submit two transfers with distinct payloads. Check that each completion reaches the correct buffer exactly once. Then suppress one completion in the test model. The driver must report a timeout within the agreed limit and complete the next transfer after recovery. Record the firmware commit, board revision and event trace for each run.</p><a href="/prototype-plan">Examine the engineering example →</a></div></section><section><div><h2>Start a conversation</h2></div><div><p>Include these details in your inquiry.</p><p>Target processor, peripheral interface, board or FPGA availability and the first operation your driver must complete. Keep proprietary files out of the initial inquiry.</p><a class="cta" href="/contact?scope=firmware">Discuss your project <i>→</i></a></div></section><section><div><h2>Explore further</h2></div><div><a class="item" href="/insights"><div><h3>Engineering articles</h3><p>See examples of technical decisions across disciplines.</p></div><i>↗</i></a><a class="item" href="/lab"><div><h3>Post-silicon validation</h3><p>Our post-silicon validation team brings up boards, investigates intermittent boot failures and measures performance across voltage and temperature ranges.</p></div><i>↗</i></a></div></section></main>
+<footer>
+<a class="logo" href="/">
+<svg width="42" height="40" viewBox="0 0 42 40" fill="currentColor">
+<path d="M0 36 18 3h7L7 36zm11 0L27 7l4 7-12 22zm11 0 11-19 9 19h-8l-2-5-3 5z"/>
+</svg>AiraSilicon</a>
+<div class="company-overview">
+<p>AiraSilicon helps semiconductor companies design and verify digital circuits, develop embedded firmware and test how hardware and software work together.</p>
+<p>Based in Hyderabad, India, our engineers can help your team bring up a new board, investigate a design issue or support development across multiple product releases.</p>
+</div>
+<div class="footer-contact">
+<a class="location-link" href="/contact#location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>T-Works, Hyderabad, India</a>
+<a class="linkedin" href="https://www.linkedin.com/company/airasilicon/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+</div>
+<nav aria-label="Footer"><a href="/capabilities">Capabilities</a><a href="/solutions">Solutions</a><a href="/insights">Insights</a><a href="/about">About</a><a href="/careers">Careers</a><a href="/contact">Contact</a></nav><details id="msa">
+<summary>Master Services Agreement</summary>
+<div class="footer-info">
+<div><h3>Working terms</h3>
+<p>A master services agreement sets the terms for working together across projects. Review payment schedules, confidentiality, intellectual property and how either team can end the engagement.</p></div>
+<div><h3>Project scope</h3>
+<p>Use a statement of work to name the deliverables, owners and review dates. For a prototype, specify the target board, firmware version and tests the build must pass.</p></div>
+<div><h3>Changes and acceptance</h3>
+<p>Agree on who can approve a scope change and how to record its effect on cost and timing. The signed documents govern each engagement.</p>
+<a href="/solutions">Compare engagement models →</a></div>
+</div>
+</details>
+<details id="ip">
+<summary>IP &amp; Clean-Room Governance</summary>
+<div class="footer-info">
+<div><h3>Before sharing files</h3>
+<p>Start with a high-level description of the engineering problem. Keep source code, schematics and customer data out of initial inquiries until confidentiality terms and a transfer channel are in place.</p></div>
+<div><h3>Access and isolation</h3>
+<p>Identify who needs access, which tools they can use and where files may be stored. If your project requires an isolated or air-gapped workspace, confirm those requirements before work begins.</p></div>
+<div><h3>Ownership and handover</h3>
+<p>Distinguish existing tools and third-party components from new project work. Document ownership of code, test suites and reports, along with how to return files and revoke access at closeout.</p>
+<a href="/solutions#kickoff">Review project kickoff steps →</a></div>
+</div>
+</details>
+<details id="privacy">
+<summary>Privacy Policy</summary>
+<div class="footer-info">
+<div><h3>Website visits</h3>
+<p>This site uses locally hosted fonts and images. The pages contain no advertising pixels or analytics scripts. Our hosting provider, Vercel, receives browser requests to deliver the site.</p></div>
+<div><h3>Project inquiries</h3>
+<p>Send inquiry uses Vercel and Mailjet to email your details to our engineering inbox. We keep temporary request counts using a hashed network identifier to limit spam. Creating a draft passes your name, email address, selected service and any company or project details you enter to your email app. Your inquiry is not saved in the application database. Copy inquiry puts the same details on your device’s clipboard. Review the message before sending it.</p></div>
+<div><h3>Job applications</h3>
+<p>You can apply online or by email. The hiring portal uses email verification and stores application records. Hiring staff can also register applications received by email. Leave out confidential project material.</p>
+<p><a href="https://hiring.airasilicon.in/privacy">Read the applicant privacy notice →</a></p>
+<a href="/careers#application">Read application guidance →</a></div>
+</div>
+</details>
+<p>© 2026 AiraSilicon. All rights reserved.</p>
+</footer>
+<script src="site.js"></script></body></html>

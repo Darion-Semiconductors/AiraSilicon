@@ -126,6 +126,15 @@
 <p>Deliverables: Bring-up checklists, raw waveform and protocol logs, thermal characterization charts, and errata/yield analysis documentation.</p>
 <a href="#contact" data-scope="2">Discuss this capability →</a>
 </details>
+<details id="firmware">
+<summary>Embedded firmware development</summary>
+<ul>
+<li>Define the startup sequence from reset through the first peripheral access.</li>
+<li>Implement register access, interrupt handling and bounded waits in the driver.</li>
+<li>Automate normal transfers, delayed completions and recovery tests on the available target.</li>
+</ul>
+<p>Deliverables: Driver source, build instructions and a repeatable test procedure. The test record links each result to a firmware version and identifies checks that still require target silicon.</p>
+</details>
 <details id="teams">
 <summary>Dedicated Engineering & Workforce Operations</summary>
 <p>Scale semiconductor execution capacity without long-tail hiring overhead. We construct managed engineering squads dedicated entirely to your pipeline under structured Master Services Agreements (MSAs).</p>

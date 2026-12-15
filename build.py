@@ -1,5 +1,6 @@
 """Run python3 build.py to regenerate the static site."""
 from pathlib import Path
+from datetime import date
 import re
 from shutil import copyfile
 
@@ -18,6 +19,7 @@ navigation = {
         ('fpga','FPGA prototyping','Run firmware before silicon arrives.'),
         ('rtl','RTL verification','Check design behavior and coverage.'),
         ('lab','Post-silicon validation','Investigate faults on the bench.'),
+        ('firmware','Embedded firmware','Bring up drivers and test error recovery.'),
         ('teams','Dedicated teams','Add specialists to your team.')]),
     'Solutions': ('Compare engagement models', [
         ('solutions#milestones','Milestone delivery','Agree on a defined result and acceptance tests.'),
@@ -66,6 +68,7 @@ topics = {
     'careers':'Careers in Hardware & Embedded Engineering',
     'contact':'Contact AiraSilicon in Hyderabad, India',
     'teams':'Dedicated VLSI Engineering Teams',
+    'firmware':'Embedded Firmware Development & Driver Testing',
     'fpga':'FPGA Prototyping & Emulation for ASIC Designs',
     'rtl':'RTL Design & UVM Verification Services',
     'lab':'Post-Silicon Validation & Board Bring-Up',
@@ -96,7 +99,7 @@ def metadata(slug,title,description,url,group):
         current['mainEntity']={'@type':'TechArticle','headline':title,'description':description,'publisher':{'@id':org['@id']},'url':url}
         current['mainEntity']['mainEntityOfPage']={'@id':current['@id']}
         current['mainEntity']['author']={'@id':org['@id']}
-        current['mainEntity']['dateModified']=article_update
+        current['mainEntity']['dateModified']=article_dates[slug]
     if slug!='index':
         trail=[('Home',base)]
         if group:
@@ -183,7 +186,10 @@ services=[
 'Board revision, target operating conditions, observed symptoms and available instruments.'),
 ('teams','Dedicated engineering teams','Add dedicated VLSI engineers in India to your team for RTL verification, firmware development or laboratory testing.',
 'Who owns each handoff?','For a shared validation effort, your design lead may own the acceptance criteria while our engineers own test execution and evidence collection. A named reviewer decides whether each issue is closed or needs another run.',
-'Skills required, collaboration hours, expected duration and the first work package.')]
+'Skills required, collaboration hours, expected duration and the first work package.'),
+('firmware','Embedded firmware development','AiraSilicon develops low-level drivers and startup code for embedded systems. We test register access, interrupts and error recovery on prototypes and boards.',
+'Why does a driver read the device ID but miss a transfer?', 'A device ID read exercises the register bus. A transfer also depends on descriptor setup, completion status and interrupt delivery. If the driver times out, we compare the peripheral status with the interrupt observed by the processor before changing the timeout.',
+'Target processor, peripheral interface, board or FPGA availability and the first operation your driver must complete. Keep proprietary files out of the initial inquiry.')]
 articles = [
     ('prototype-plan', 'FPGA readiness for driver integration',
      'A driver can read a device ID while the interrupt path is still disconnected. Which parts of the SoC must an FPGA prototype preserve for firmware integration?', 0, [
@@ -221,8 +227,15 @@ articles = [
         ('Release comparison', 'Keep cold starts and warm resets in separate populations. Report the build, board revision, network conditions, polling interval and number of attempts alongside the latency distribution. Include timeouts in the failure count so a build that fails on its slowest starts cannot appear faster simply because those runs disappeared.')])
 ]
 
-article_update = '2026-12-15'
+article_dates = {
+    'prototype-plan': '2026-12-15',
+    'coverage-review': '2026-12-15',
+    'bring-up-log': '2026-12-15',
+    'ready-valid-stalls': '2026-12-15',
+    'boot-time-measurement': '2026-12-15',
+}
 handoffs = {
+    'firmware': ('Driver acceptance test', 'Submit two transfers with distinct payloads. Check that each completion reaches the correct buffer exactly once. Then suppress one completion in the test model. The driver must report a timeout within the agreed limit and complete the next transfer after recovery. Record the firmware commit, board revision and event trace for each run.'),
     'fpga': ('Driver handoff note', 'The driver reads the device ID and receives a completion interrupt. The memory model responds immediately. Release this build for register and interrupt tests. Keep timeout testing open until the model can delay a response.'),
     'rtl': ('Coverage review decision', 'A test issues two reads, but the first response arrives before the second request is accepted. Leave the coverage gap open. Rerun with a delayed response and check that both reads are outstanding when the timeout occurs.'),
     'lab': ('Cold-start finding', 'Reset releases 4 ms after power good on a passing boot and 3 ms before it on a failed boot. Capture the individual supply rails before deciding whether to change the reset circuit.'),
@@ -247,29 +260,32 @@ def landing(slug,title,desc,content):
 service_choices = split('Where should we investigate a failed register write?',
     item('rtl','The write fails in simulation','Use RTL verification to check whether the controller accepts a write during reset and when the register should change.')+
     item('fpga','The driver needs a hardware target','Run the driver on an FPGA prototype and compare the bus transactions with the simulated sequence before silicon arrives.')+
+    item('firmware','The write succeeds but the driver times out','Trace the completion flag and interrupt handler, then test whether the driver recovers after a missed event.')+
     item('lab','Only the physical board fails','During board bring-up, capture the reset signal and clock alongside the first firmware access. Compare a passing boot with a failed one.'),
     'Illustrative example')
-landing('capabilities','Semiconductor engineering services','Compare FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams by scope and deliverables.',split('Our services',catalog)+service_choices+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
+landing('capabilities','Semiconductor engineering services','Compare embedded firmware development, FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams.',split('Our services',catalog)+service_choices+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
 landing('insights','Engineering insights','Technical articles from AiraSilicon on driver integration, RTL verification and system behavior during board bring-up.',split('Design and validation',library))
 for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     source=block('details',f' id="{slug}"')
     output=source.split('Deliverables: ')[1].split('</p>')[0]
-    body=hero('Service',title,desc,cta(i),'Capabilities',photo=slug if slug=='teams' else None)
+    inquiry_scope = 'firmware' if slug == 'firmware' else i
+    body=hero('Service',title,desc,cta(inquiry_scope),'Capabilities',photo=slug if slug=='teams' else None)
     body+=split(question,f'<p>{example}</p>','Illustrative scenario')
     body+=split('Scope of work',re.search('<ul>.*?</ul>',source,re.S)[0]+f'<h3>What you receive</h3><p>{output}</p>')
     heading,decision=handoffs[slug]
-    evidence=['prototype-plan','coverage-review','bring-up-log#trace','boot-time-measurement'][i]
+    evidence=['prototype-plan','coverage-review','bring-up-log#trace','boot-time-measurement','prototype-plan'][i]
     body+=split(heading,f'<p>{decision}</p><a href="/{evidence}">Examine the engineering example →</a>','Illustrative deliverable')
     if slug=='rtl':
         body+=split('Verification experiment',item('ready-valid-stalls#monitor-study','Compare two transaction monitors','Run a Python model across 256 backpressure patterns.'))
-    body+=split('Start a conversation',f'<p>Include these details in your inquiry.</p><p>{inputs}</p>'+cta(i))
-    related = [2,0,3,1][i]
+    body+=split('Start a conversation',f'<p>Include these details in your inquiry.</p><p>{inputs}</p>'+cta(inquiry_scope))
+    related = [4,0,4,1,2][i]
     resource = item('solutions','Engagement models','Plan responsibilities and delivery milestones.') if i<3 else item('insights','Engineering articles','See examples of technical decisions across disciplines.')
     body+=split('Explore further',resource+item(*services[related][:3]))
     page(slug,title,desc,body,'capabilities')
 def publish_article(slug,title,desc,i,sections):
     body=hero('Technical article',title,desc,parent='Insights')
-    body+=f'<p class="byline">By AiraSilicon · Updated <time datetime="{article_update}">15 December 2026</time></p>'
+    article_update=date.fromisoformat(article_dates[slug])
+    body+=f'<p class="byline">By AiraSilicon · Updated <time datetime="{article_update}">{article_update.day} {article_update:%B %Y}</time></p>'
     for heading,copy in sections:
         body+=split(heading,f'<p>{copy}</p>')
         if slug=='bring-up-log' and heading=='Reset releases before power-good':
@@ -280,6 +296,8 @@ def publish_article(slug,title,desc,i,sections):
     body+=split('Question for the review',f'<p>{article_checks[slug]}</p>')
     related = next(a for a in articles if a[3] == i and a[0] != slug) if i else articles[2]
     body+=split('Related reading',item(*services[i][:3])+item(*related[:3]))
+    if slug in ('prototype-plan','boot-time-measurement'):
+        body+=split('Firmware integration',item(*services[4][:3]))
     page(slug,title,desc,'<article>'+body+'</article>','insights')
 
 for article in articles[:3]:
