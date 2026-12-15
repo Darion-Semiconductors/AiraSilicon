@@ -9,7 +9,6 @@ const files = [
   'chip.avif', 'chip-480.avif', 'chip-760.avif', 'chip.webp',
   'chip-480.webp', 'chip-800.webp', 'careers-lab.webp', 'photos/accommodation.webp',
   'photos/shecare-priority-card.webp', 'photos/shecare-priority-card-768.webp',
-  'prototype-plan.csv', 'coverage-review.csv', 'bring-up-log.csv', 'ready-valid-stalls.csv', 'boot-time-measurement.csv',
   ...['careers','teams','workshop','capabilities'].flatMap(name => [`photos/${name}.webp`, `photos/${name}-600.webp`]),
   'brand/careers-desktop.png', 'brand/careers-mobile.png',
   'brand/desktop.png', 'brand/mobile.png', 'brand/logo.svg',

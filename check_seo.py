@@ -1,5 +1,4 @@
 """Offline regression checks for generated AiraSilicon pages."""
-import csv
 import json
 import re
 from html import unescape
@@ -64,8 +63,10 @@ for url, file in files.items():
         for entry in entries:
             assert entry['url'] in urls and f'href="{urlsplit(entry["url"]).path}"' in html.split('<main id="content">')[1].split('</main>')[0]
     if entity.get('@type')=='TechArticle':
-        download = one('<a class="download" href="([^"]+)" download>')
-        assert current['mainEntity']['associatedMedia']['contentUrl']==base+download
+        assert entity['headline'] == one('<h1>(.*?)</h1>'), file
+        assert entity['url'] == url and entity['description'] == desc, file
+        assert 'associatedMedia' not in entity and '#worksheet' not in html, file
+        assert '<article>' in html and 'By AiraSilicon' in html, file
     for asset in re.findall(r'(?:src|href)="([^"]+[.](?:woff2|css|js|svg|webp))"',html):
         assert Path(asset).is_file(), (file,asset)
     for srcset in re.findall('srcset="([^"]+)"',html):
@@ -82,11 +83,6 @@ for url, file in files.items():
             continue
         assert not dest.path.endswith('.html'), (file,href)
         target = base+dest.path.lstrip('/')
-        if dest.path.endswith('.csv'):
-            with Path(dest.path.lstrip('/')).open(newline='') as sheet:
-                fields, *rows = csv.reader(sheet)
-                assert fields and rows and all(len(row)==len(fields) for row in rows), href
-            continue
         assert target in urls, (file,href)
         if dest.fragment:
             assert f'id="{dest.fragment}"' in files[target].read_text(), (file,href)

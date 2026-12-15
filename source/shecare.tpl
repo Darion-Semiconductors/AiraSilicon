@@ -79,7 +79,7 @@
 <a href="/masters-sponsorship">Read the master’s sponsorship proposal →</a>
 <h3>Clarity before enrolment</h3>
 <p>Where company support is available, the written arrangement should make clear which costs are included, how the provider will be paid and whether any separate commitment applies. A subscription for reference material and an extended sponsored qualification can carry different terms. Questions about an individual arrangement belong with HR before enrolment.</p>
-<a href="/insights">Read AiraSilicon’s engineering field guides →</a>
+<a href="/insights">Read AiraSilicon’s engineering articles →</a>
 </div>
 <div id="workplace">
 <h2>Daily travel and the working environment</h2>

@@ -198,7 +198,7 @@
 <details open><summary>Firmware</summary><p>“Did we ask for data too early?”</p><p>Mark the first read in the firmware log. On both runs the driver waits the same amount of time after reset. The missing detail is whether the sensor was ready when that wait ended.</p></details>
 <details><summary>Validation</summary><p>“What happened before the first read?”</p><p>Trigger the scope on reset release and capture the ready signal alongside the bus transaction. On the stalled run, the read begins just before the device signals that it is ready.</p></details>
 <details><summary>Design verification</summary><p>“Can we make that timing happen again?”</p><p>Vary the ready delay in simulation. Check that the controller waits for readiness and reports a timeout if the device stays silent. Save both cases so the next design change exercises them again.</p></details>
-<a href="/bring-up-log">Compare two cold starts in the board bring-up log →</a>
+<a href="/bring-up-log">Investigating cold-start failures during board bring-up →</a>
 </div>
 </section>
 <section id="relocation">
@@ -220,9 +220,9 @@
 </ol>
 </section>
 <section>
-<div><small>Learning together</small><h2>What would you like to work on?</h2><p>Choose a problem you enjoy solving. These guides show the kinds of questions you can bring to an interview.</p></div>
+<div><small>Learning together</small><h2>What would you like to work on?</h2><p>Choose a problem you enjoy solving. These articles show the kinds of questions you can bring to an interview.</p></div>
 <div>
-<a class="item" href="/prototype-plan"><div><h3>Get firmware running on a prototype</h3><p>Decide which interfaces need to work before you can run the first test.</p></div><i>↗</i></a>
+<a class="item" href="/prototype-plan"><div><h3>Assess FPGA readiness for driver integration</h3><p>Identify which driver paths a memory model leaves untested.</p></div><i>↗</i></a>
 <a class="item" href="/coverage-review"><div><h3>Find a missing verification case</h3><p>Trace a requirement to a test and identify what the result leaves unanswered.</p></div><i>↗</i></a>
 <a class="item" href="/careers-graduate-silicon-verification"><div><h3>Start as a graduate trainee</h3><p>Explore how a counter exercise develops into a SystemVerilog verification review.</p></div><i>↗</i></a>
 <div class="actions"><a class="cta" href="/careers#careers">View all openings →</a><a href="https://hiring.airasilicon.in/apply">How to apply ↗</a></div>

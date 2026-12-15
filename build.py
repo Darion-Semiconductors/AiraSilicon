@@ -24,9 +24,9 @@ navigation = {
         ('solutions#dedicated','Dedicated team','Plan ongoing work across releases.'),
         ('solutions#kickoff','Project kickoff','Set priorities and review the first results.')]),
     'Insights': ('Engineering insights', [
-        ('prototype-plan','FPGA test plan','Define a repeatable firmware test.'),
+        ('prototype-plan','FPGA readiness','Assess the driver integration path.'),
         ('coverage-review','RTL coverage review','Track gaps and verification decisions.'),
-        ('bring-up-log','Board bring-up log','Compare successful and failed boots.')]),
+        ('bring-up-log','Board bring-up','Investigate cold-start failures.')]),
     'About': ('About AiraSilicon', [
         ('about#about','Our mission','See how hardware and firmware teams collaborate.'),
         ('about#leadership','Technical leadership','Explore engineering responsibilities.'),
@@ -65,14 +65,11 @@ topics = {
     'about':'About AiraSilicon | Semiconductor Engineering in India',
     'careers':'Careers in Hardware & Embedded Engineering',
     'contact':'Contact AiraSilicon in Hyderabad, India',
-    'prototype-plan':'FPGA Prototype Test Plan and CSV Template',
-    'coverage-review':'RTL Coverage Review Guide and Worksheet',
-    'bring-up-log':'Board Bring-Up Log Template and Example',
     'teams':'Dedicated VLSI Engineering Teams',
     'fpga':'FPGA Prototyping & Emulation for ASIC Designs',
     'rtl':'RTL Design & UVM Verification Services',
     'lab':'Post-Silicon Validation & Board Bring-Up',
-    'insights':'Engineering Insights and Field Guides',
+    'insights':'Semiconductor and Systems Engineering Insights',
 }
 company = 'AiraSilicon is a semiconductor and systems engineering company in India supporting digital design, embedded firmware, prototyping and hardware testing.'
 def metadata(slug,title,description,url,group):
@@ -89,7 +86,7 @@ def metadata(slug,title,description,url,group):
     if slug == 'about':
         current['mainEntity'] = {'@id': org['@id']}
     if slug in ('capabilities','insights'):
-        entries = services if slug=='capabilities' else guides
+        entries = services if slug=='capabilities' else articles
         current['mainEntity']={'@type':'ItemList','itemListElement':[
             {'@type':'ListItem','position':i,'name':entry[1],'url':base+entry[0]}
             for i,entry in enumerate(entries,1)]}
@@ -101,7 +98,6 @@ def metadata(slug,title,description,url,group):
         current['mainEntity']={'@type':'TechArticle','headline':title,'description':description,'publisher':{'@id':org['@id']},'url':url}
         current['mainEntity']['mainEntityOfPage']={'@id':current['@id']}
         current['mainEntity']['author']={'@id':org['@id']}
-        current['mainEntity']['associatedMedia']={'@type':'MediaObject','encodingFormat':'text/csv','contentUrl':base+slug+'.csv'}
     if slug!='index':
         trail=[('Home',base)]
         if group:
@@ -189,87 +185,53 @@ services=[
 ('teams','Dedicated engineering teams','Add dedicated VLSI engineers in India to your team for RTL verification, firmware development or laboratory testing.',
 'Who owns each handoff?','For a shared validation effort, your design lead may own the acceptance criteria while our engineers own test execution and evidence collection. A named reviewer decides whether each issue is closed or needs another run.',
 'Skills required, collaboration hours, expected duration and the first work package.')]
-guides=[
-('prototype-plan','Planning your first FPGA prototype','Plan an FPGA prototype by choosing a measurable firmware milestone, defining the RTL boundary and documenting a repeatable board test.',0,[
-('Choose one observable outcome','“Boot the software” leaves too much open. A sharper first target is to run a driver that reads a known device ID through the intended bus. Write down the expected value and the point where you will capture the transaction.'),
-('Set the prototype boundary','List the blocks on that path, from the processor interface to the register file. Mark each as mapped RTL, board hardware or a model. If a peripheral is modeled, record which timing assumptions the model leaves untested.'),
-('Make the run repeatable','Bundle the bitstream identifier, board revision, clock settings, firmware commit and expected console output. Ask another engineer to repeat the test from a powered-off board using only those notes.')]),
-('coverage-review','Reviewing RTL coverage gaps','Review RTL coverage gaps by tracing each bin to a requirement, checking stimulus and sampling, and recording a test or waiver decision.',1,[
-('Trace a gap to a requirement','Suppose the coverage report shows no stalled reads during a burst. Check whether the interface specification allows that combination and whether the monitor samples the stall before or after the transfer completes.'),
-('Separate stimulus from observation','Look for a matching transaction in a waveform. If the transaction occurred, inspect sampling conditions. If it never occurred, review constraints and sequences before adding more random seeds.'),
-('Document the decision','Record the requirement, coverage point, seed, waveform and owner. For an unreachable case, attach the rationale and reviewer approval. For a missing test, keep the case open until a regression confirms it.')]),
-('bring-up-log','How to log an intermittent boot failure','Use a board bring-up log to compare power, reset and UART timing across cold starts. The CSV template includes a passing run and a failed run.',2,[
-('Define a passing boot','Pick a milestone you can observe at the bench. In this illustrative test, the bootloader must send the first byte of its banner within 500 ms of reset release. A pass confirms that the board reached this checkpoint. The operating system and peripherals need separate checks.'),
-('Record the bench setup','Give each power cycle a run ID. Record the board revision and serial number, silicon stepping, boot source and firmware build. Include the supply voltage, current limit, attached probes and debugger state. For cold starts, record the power-off interval and check that the relevant rails discharge before reapplying power. Log warm resets separately.'),
-('Capture the sequence before reset','Trigger the oscilloscope on the rising input supply at the same threshold for both runs. In this example, time zero is the 5 V input crossing 2.5 V. Capture power-good (PGOOD), active-low reset (RESET_N) and UART TX on the same timebase. Save the waveform and serial log under the run ID. Use the waveform to time the first byte. A host terminal can buffer incoming data.'),
-('Compare the two cold starts','In run B01, PGOOD rises at 8 ms and RESET_N rises at 12 ms. The first banner byte appears at 54 ms, 42 ms after reset release. In B02, reset still releases at 12 ms, but PGOOD rises at 15 ms. UART TX stays idle for the full 500 ms after reset release.'),
-('Check the reset margin','Subtract the PGOOD timestamp from the reset release timestamp. The margin changes from +4 ms to −3 ms. On B02, reset releases while PGOOD is still low. Check the board schematic and device timing requirements to see which rails PGOOD covers and when reset may release. The two captures alone cannot establish why the boot failed.'),
-('Plan the next capture','Probe the monitored rail alongside PGOOD and RESET_N. Repeat the cold start with the same supply settings and off-time. Record when the rail enters its specified range and when PGOOD asserts. This separates a slow voltage ramp from a delay in the power-good signal. Keep every run and report the failure count against the total attempts.')])]
-guides.extend([
-    ('ready-valid-stalls', 'How to check ready/valid stalls in RTL',
-     'Trace a stalled transaction cycle by cycle. Use a CSV worksheet to distinguish a changing payload from a monitor that counts the same transfer twice.', 1, [
-        ('Write the transfer rule', 'For this illustrative interface, the receiver accepts a word on a rising clock edge when ready and valid are both high. Once the sender asserts valid, it must hold valid and the payload until acceptance. Check your interface specification before applying these rules.'),
-        ('Follow one word', 'At edge 10, valid is high, ready is low and the payload is 0x35. At edge 11 the receiver is still busy. At edge 12 ready rises with 0x35 still present. A monitor that records every valid edge reports three words. The receiver accepted one.'),
-        ('Separate a duplicate from lost data', 'If the payload changes to 0x36 at edge 11, the sender has broken the hold rule even if the final word count looks right. Compare the stalled payload at each subsequent edge, including the acceptance edge. Record the first mismatch separately from the scoreboard count.'),
-        ('Test consecutive transfers', 'Keep both signals high at edge 13 and present 0x35 again. The receiver has now accepted two identical words. A monitor that removes duplicates by value will miss the second transfer. Check both order and count against the input sequence.')]),
-    ('boot-time-measurement', 'How to measure board boot time',
-     'Compare cold boots using reset release, the first serial byte and application readiness. Download a CSV to isolate where startup time changed.', 2, [
-        ('Choose an observable finish', 'A boot banner tells you when logging began. To measure when a board can do useful work, choose a repeatable operation such as returning a valid response to a status request. Record the polling interval because it limits how precisely you can locate readiness.'),
-        ('Use a common clock', 'In this illustrative test, one logic analyzer captures reset release and both serial directions. Set reset release to zero. Record the start of the first transmitted byte and the end of the first complete valid status response. This interval excludes time spent powering up before reset release.'),
-        ('Compare the intervals', 'Build A emits its first byte at 40 ms and responds at 180 ms. Build B emits at 42 ms and responds at 262 ms. The total increased by 82 ms. The interval after the first byte grew from 140 to 220 ms, accounting for 80 ms of the change.'),
-        ('Narrow the next measurement', 'Add a timestamp around one initialization step between the banner and the response. Repeat both builds on the same board with the same power cycle and polling interval. Keep timeouts as separate outcomes. Two example runs can locate an interval to investigate but cannot establish a typical delay.')]),
-])
-worksheets = {
-    'ready-valid-stalls': (
-        'Ready/valid trace worksheet',
-        'Sample each row on the rising edge. Count accepted words even when adjacent payloads match.',
-        'Edge,Valid,Ready,Payload,Accepted,Running count',
-        '10,1,0,0x35,No,0\n11,1,0,0x35,No,0\n12,1,1,0x35,Yes,1\n13,1,1,0x35,Yes,2'),
-    'boot-time-measurement': (
-        'Boot timing worksheet',
-        'Use milliseconds relative to reset release. Subtract the first byte time from the response time for each run.',
-        'Build,Board,Boot mode,Poll interval ms,First byte ms,Valid response ms,Interval ms',
-        'A,Unit 1,Cold,2,40,180,140\nB,Unit 1,Cold,2,42,262,220'),
-    'prototype-plan': (
-        'FPGA prototype test plan',
-        'Use one row per firmware milestone. Replace the sample register value with the value in your specification. Keep the modeled blocks visible when reviewing what the test proves.',
-        'Test ID,Milestone,Mapped logic,Modeled blocks,Board,Bitstream,Firmware,Expected result,Observed result,Evidence,Status',
-        'P01,Read device ID,Control bus and ID register,External memory,Rev A,build-04,fw-12,ID 0x1234,ID 0x1234,trace-P01,Pass'),
-    'coverage-review': (
-        'RTL coverage review worksheet',
-        'Use one row per coverage gap. In this example the waveform shows a stall but the coverage monitor misses it. Keep the item open until a rerun confirms the fix.',
-        'Requirement,Coverage point,Seed,Evidence,Finding,Next action,Owner,Reviewer,Status',
-        'BUS-07,Read stall during burst,173,wave-173,Monitor missed stall,Check sampling event,Verification lead,Design lead,Open'),
-    'bring-up-log': (
-        'Board bring-up log template',
-        'Use one row per power cycle. All event times are in milliseconds from the input trigger. Replace the illustrative values with your measurements. If an edge never appears, record the observation window instead of entering zero.',
-        'Run ID,Board,Silicon,Firmware,Boot source,Start,Supply,Debugger,Trigger,Probes,PGOOD rise (ms),RESET_N rise (ms),Reset margin (ms),First banner byte (ms),Pass criterion,Outcome,Scope capture,Serial log,Next check',
-        'B01,Rev A SN002,A1,fw-12,QSPI,Cold after 10 s off,5 V / 2 A limit,Detached,VIN rising through 2.5 V,VIN / PGOOD / RESET_N / UART TX,8,12,4,54,Banner starts within 500 ms of reset release,Pass,B01.wfm,B01.log,Repeat cold start with same setup\n'
-        'B02,Rev A SN002,A1,fw-12,QSPI,Cold after 10 s off,5 V / 2 A limit,Detached,VIN rising through 2.5 V,VIN / PGOOD / RESET_N / UART TX,15,12,-3,TX idle through 512 ms,Banner starts within 500 ms of reset release,Fail,B02.wfm,B02.log,Capture monitored rail alongside PGOOD and RESET_N')
-}
-
-def worksheet(slug):
-    name, instructions, columns, rows = worksheets[slug]
-    Path(slug+'.csv').write_text(columns+'\n'+rows+'\n')
-    records = []
-    for row in rows.splitlines():
-        pairs = zip(columns.split(','),row.split(','),strict=True)
-        fields = ''.join(f'<div><dt>{escape(key)}</dt><dd>{escape(value)}</dd></div>' for key,value in pairs)
-        records.append(f'<dl class="record">{fields}</dl>')
-    return split(name, f'<p>{instructions}</p>{"".join(records)}'
-                 f'<a class="download" href="{slug}.csv" download>Download {name} (CSV) ↓</a>', 'Illustrative example')
+articles = [
+    ('prototype-plan', 'FPGA readiness for driver integration',
+     'A driver can read a device ID while the interrupt path is still disconnected. Which parts of the SoC must an FPGA prototype preserve for firmware integration?', 0, [
+        ('The first register read', 'A valid device ID establishes that one read reached a responding address. A driver that submits work and sleeps until an interrupt depends on a longer path. The command must reach the peripheral, the peripheral must signal completion, and the interrupt controller must route that event to the processor.'),
+        ('Where the model ends', 'Consider an illustrative DMA prototype. The FPGA implements the register bank and interrupt controller, but a memory model returns every request immediately. The driver can exercise descriptor setup and completion handling. The same build leaves queue pressure and delayed write responses largely untested.'),
+        ('A race at completion', 'Suppose the driver clears an interrupt and submits a second descriptor. If the first clear reaches the peripheral after the second completion, the driver may wait indefinitely. Whether that sequence is legal depends on the ordering rules for the bus and the register semantics. A console trace alone cannot resolve the order at the peripheral.'),
+        ('Evidence for firmware handoff', 'Capture the clear write, descriptor acceptance, completion status and processor interrupt on the same timeline. A useful handoff pairs that trace with the bitstream, register map revision and driver commit. It names the transactions the model can delay and identifies any remaining tests that require a different memory system or target silicon.')]),
+    ('coverage-review', 'RTL coverage closure and sign-off risk',
+     'An empty coverage bin can point to missing stimulus, a sampling error or an unreachable state. Each finding calls for a different sign-off decision.', 1, [
+        ('What did the regression exercise?', 'A passing regression says little about an error path that no test entered. For a requirement that a controller recover after a timeout, the review needs evidence of the timeout, the recovery sequence and a successful subsequent transaction. A counter that records entry into the timeout state covers only the first event.'),
+        ('When a coverage bin stays empty', 'In an illustrative review, the missing cross is a read timeout with two requests outstanding. The test sequence issues two reads, but the bus trace shows the first response arriving before the second request is accepted. The sequence generated two requests without creating the overlap the requirement calls for.'),
+        ('Stimulus or sampling?', 'Delaying the first response can create the overlap if the interface permits it. If the trace already shows two outstanding reads at timeout, inspect the sampling event instead. A monitor that decrements the count before sampling may report only one. Changing the stimulus again would leave that discrepancy unresolved.'),
+        ('The basis for an exclusion', 'A single-entry configuration may make the same cross unreachable. An exclusion should cite the depth parameter, the applicable build and the design constraint that prevents a second acceptance. Carrying that exclusion into a deeper configuration would hide a valid scenario.'),
+        ('What belongs in sign-off', 'For each open requirement, the review record links the configuration and test seed to a waveform and a checker result. A reviewer can then distinguish a demonstrated recovery from a coverage model correction and identify any residual risk that still needs an owner.')]),
+    ('bring-up-log', 'Board bring-up and cold-start failures',
+     'A board boots after a warm reset but intermittently fails from power-off. Power sequencing, reset timing and boot traffic can narrow the fault before firmware logs begin.', 2, [
+        ('What changes on a warm reset?', 'A warm reset may leave supply rails regulated, oscillators running and external devices configured. Which state survives depends on the reset tree. The schematic and reset-domain definitions establish which parts of the cold-start sequence a successful retry bypasses.'),
+        ('The first observable difference', 'Consider an illustrative board with a shared power-good signal (PGOOD) and an active-low processor reset (RESET_N). Both captures start when the input supply crosses 2.5 V. On the passing boot, PGOOD rises at 8 ms and reset releases at 12 ms. The first UART byte follows at 54 ms.'),
+        ('Reset releases before power-good', 'On the failed boot, reset releases at the same 12 ms point. PGOOD rises at 15 ms and UART TX remains idle for another 500 ms. The order of the two edges has reversed. The first measured difference is already present before the expected console output.'),
+        ('Which rail matters?', 'An aggregate PGOOD signal can include a peripheral supply that the processor does not need at reset. The relevant comparison is between the processor’s documented supply and clock requirements and the signals at its pins. Probing the rail alongside its supervisor output separates a late voltage ramp from a delayed indication.'),
+        ('Where the boot path diverges', 'If the required rails and clock meet specification, boot-source traffic becomes the next useful observation. On a board configured for external flash, a chip-select pulse followed by repeated reads points to a different investigation from a bus that never leaves idle. A decode of the command and address helps locate the last transaction shared by both runs.'),
+        ('Evidence for a board change', 'Before changing the reset circuit, repeat the cold starts with a controlled reset delay and the same power-off interval. Record failures per attempt for each setting, board revision and firmware build. A delay that improves boot reliability narrows the timing window. A design change still needs a measured margin against the device limits across the intended operating conditions.')]),
+    ('ready-valid-stalls', 'Data integrity under backpressure',
+     'When an RTL scoreboard reports a duplicate word during a stall, the fault may lie in the sender or the monitor. The acceptance edge separates the two cases.', 1, [
+        ('The transaction boundary', 'For a synchronous ready/valid channel with a stable payload requirement, a transfer occurs on each rising edge where both signals are high. Once valid is asserted, the sender holds the word and its associated control fields until acceptance. A checker needs to observe stalled cycles even though the scoreboard receives no new transaction.'),
+        ('One word, three samples', 'In an illustrative trace, the sender presents 0x35 with valid high on edges 10, 11 and 12. Ready is low for the first two edges and high on the third. A monitor that publishes a word whenever valid is high queues three entries. The receiver accepts one.'),
+        ('A defect the word count misses', 'Now suppose the payload changes to 0x36 on edge 12. The transfer count is still one. A stability assertion that checks only cycles with ready low misses the change at acceptance. The obligation from edge 11 extends through edge 12 and includes sideband fields such as byte enables and the end-of-packet flag.'),
+        ('Regression coverage', 'The complementary case is a continuous stream with ready and valid high. Two identical words on consecutive edges are two transfers. A monitor that suppresses repeated values would lose data. A regression covering both patterns can check the monitor against accepted edges while a separate assertion checks the sender throughout each stall.')]),
+    ('boot-time-measurement', 'Boot latency from power-on to service readiness',
+     'A faster boot banner can conceal a slower product start. Measuring the first successful service request shows where startup time goes and what the user experiences.', 2, [
+        ('The product milestone', 'For a networked controller, the first useful event may be a valid response to a status request. The UART banner measures an earlier point in firmware execution. Power application, reset release and the first response belong on one timeline so a change in the reset circuit remains visible in the product measurement.'),
+        ('A gain that disappears at startup', 'In an illustrative comparison, two builds run on the same board. The first prints its banner at 180 ms and answers a request at 900 ms. The second prints at 120 ms and answers at 940 ms. Both measurements start at the same input voltage threshold. The banner advances by 60 ms while the first response slips by 40 ms.'),
+        ('Where the extra time went', 'The interval from banner to response grew from 720 to 820 ms. Link negotiation, address acquisition and application initialization can overlap. Correlating a firmware marker with link status and packet timestamps shows which prerequisite finished last. Adding the duration of every task would count overlapping work twice.'),
+        ('Resolution of the measurement', 'A client that polls every 100 ms can miss the instant a service becomes available by almost a full polling interval. A 40 ms difference in first response deserves a closer look at request timing. A device-side marker and a packet capture can separate service initialization from the wait for the next request.'),
+        ('Release comparison', 'Keep cold starts and warm resets in separate populations. Report the build, board revision, network conditions, polling interval and number of attempts alongside the latency distribution. Include timeouts in the failure count so a build that fails on its slowest starts cannot appear faster simply because those runs disappeared.')])
+]
 
 catalog=''.join(item(*s[:3]) for s in services)
-library=''.join(item(*g[:3]) for g in guides)
+library=''.join(item(*g[:3]) for g in articles)
 home=template.split('<main>')[1].split('<section id="capabilities">')[0]
 home+= '<div id="capabilities">'+split('How we support your engineering team',catalog,'Capabilities')+'</div>'
-home+=split('Engineering insights',library,'Field guides')+split('Work with us',item('solutions','Plan an engagement','Compare milestone delivery and dedicated teams.')+item('about','About AiraSilicon','See how our hardware and firmware engineers work together.')+item('careers','Careers','Explore open engineering roles.'))
+home+=split('Engineering insights',library,'Technical articles')+split('Work with us',item('solutions','Plan an engagement','Compare milestone delivery and dedicated teams.')+item('about','About AiraSilicon','See how our hardware and firmware engineers work together.')+item('careers','Careers','Explore open engineering roles.'))
 page('index','AiraSilicon',company,home)
 def landing(slug,title,desc,content):
     page(slug,title,desc,hero(slug.title(),title,desc,photo=slug if slug in photos else None)+content)
 landing('capabilities','Semiconductor engineering services','Compare FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams by scope and deliverables.',split('Our services',catalog)+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
-landing('insights','FPGA, RTL and board bring-up guides','Download CSV templates for FPGA prototype tests, RTL coverage reviews and board bring-up. Each guide includes a filled example and explains how to read it.',split('Field guides',library)+split('Which worksheet should I use?',
-    '<p>Before hardware is available, use the <a href="/prototype-plan#worksheet">prototype plan</a> to define what a driver must read. During simulation, record unobserved behavior in the <a href="/coverage-review#worksheet">coverage worksheet</a>. Once the board boots, compare runs in the <a href="/bring-up-log#worksheet">bring-up log</a>.</p>'))
+landing('insights','Engineering insights','Technical articles from AiraSilicon on driver integration, RTL verification and system behavior during board bring-up.',split('Design and validation',library))
 for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     source=block('details',f' id="{slug}"')
     output=source.split('Deliverables: ')[1].split('</p>')[0]
@@ -278,22 +240,20 @@ for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     body+=split('Scope of work',re.search('<ul>.*?</ul>',source,re.S)[0]+f'<h3>What you receive</h3><p>{output}</p>')
     body+=split('Start a conversation',f'<p>Include these details in your inquiry.</p><p>{inputs}</p>'+cta(i))
     related = [2,0,3,1][i]
-    resource = item(*guides[i][:3]) if i<3 else item('solutions','Engagement models','Plan responsibilities and delivery milestones.')
+    resource = item(*articles[i][:3]) if i<3 else item('solutions','Engagement models','Plan responsibilities and delivery milestones.')
     body+=split('Explore further',resource+item(*services[related][:3]))
     page(slug,title,desc,body,'capabilities')
-def publish_guide(slug,title,desc,i,steps):
-    body=hero('Field guide',title,desc,'<a href="#worksheet">Jump to the CSV template ↓</a>',parent='Insights')
+def publish_article(slug,title,desc,i,sections):
+    body=hero('Technical article',title,desc,parent='Insights')
     body+='<p class="byline">By AiraSilicon</p>'
-    for n,(heading,copy) in enumerate(steps,1):
-        body+=split(heading,f'<p>{copy}</p>',f'0{n}')
-    body+='<div id="worksheet">'+worksheet(slug)+'</div>'
-    related = guides[(i+1)%len(guides)]
-    if slug == 'bring-up-log':
-        related = next(g for g in guides if g[0] == 'boot-time-measurement')
+    for heading,copy in sections:
+        body+=split(heading,f'<p>{copy}</p>')
+    related = next(a for a in articles if a[3] == i and a[0] != slug) if i else articles[2]
     body+=split('Related reading',item(*services[i][:3])+item(*related[:3]))
     page(slug,title,desc,'<article>'+body+'</article>','insights')
-for guide in guides[:3]:
-    publish_guide(*guide)
+
+for article in articles[:3]:
+    publish_article(*article)
 landing('solutions','Engagement models','Choose a defined milestone or a dedicated engineering team based on how often your priorities change.',
 split('Milestone delivery','<p>Choose this model when you can define a testable result, such as a working FPGA image or a validation report for a board revision. We agree on the inputs, acceptance tests and review dates in a statement of work.</p>'+item('capabilities','Explore services','Compare technical deliverables.'))+
 split('Dedicated team','<p>Choose this model when multiple releases share a changing backlog. Your technical lead sets priorities and our engineers track progress, blockers and test results in your team’s tools.</p>'+item(*services[3][:3]))+
@@ -335,14 +295,14 @@ careers_body = hero('Open positions',careers_title,careers_intro,careers_nav,pho
 careers_body += split('Learning and support',
     item('masters-sponsorship','Proposed master’s sponsorship','See how full-time engineers could combine work with postgraduate study.')+
     item('shecare#learning','Professional development through SheCare','Explore course support for eligible women and the proposed additional study benefits.'))
-page('careers',careers_title,careers_intro,careers_body+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
+page('careers',careers_title,careers_intro,careers_body+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our engineering articles','Explore the kinds of problems we work on.')))
 contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form id="project"><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
 landing('contact','Contact AiraSilicon','Contact our engineering team in Hyderabad about a project, find billing details or get directions to T-Works. The inquiry form opens a draft in your email app.',contact)
 page('life-at-airasilicon','Life at AiraSilicon','Explore your first week at AiraSilicon, see how engineers investigate a board fault and learn about proposed master’s sponsorship.',block('article',' class="life-story"').replace('@workshop',stock_photo('workshop')),'careers')
 page('womens-accommodation','Women’s Accommodation in Hyderabad','Learn about optional women’s accommodation in Hyderabad, including housing choices, rent subsidies, refundable deposit advances and relocation support.',Path('source/accommodation.tpl').read_text(),'careers')
 page('shecare','SheCare Support for Women in Engineering','Discover how AiraSilicon’s SheCare programme supports eligible women through housing, relocation, health, professional learning and daily travel.',Path('source/shecare.tpl').read_text(),'careers')
-for guide in guides[3:]:
-    publish_guide(*guide)
+for article in articles[3:]:
+    publish_article(*article)
 page('masters-sponsorship','Master’s Sponsorship for Working Engineers','Explore AiraSilicon’s proposed master’s sponsorship for full-time engineers, including tuition, study leave, mentoring and how to prepare.',Path('source/masters.tpl').read_text().replace('@workshop',stock_photo('workshop')),'careers')
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}</loc></url>\n' for url in pages)+'</urlset>')
 
