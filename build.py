@@ -63,18 +63,18 @@ pages = []
 page_hashes = {}
 base = 'https://www.airasilicon.in/'
 topics = {
-    'index':'Semiconductor & Systems Engineering in India',
-    'capabilities':'Semiconductor Engineering Services',
+    'index':'AiraSilicon – Semiconductor & Systems Engineering',
+    'capabilities':'Engineering Capabilities',
     'solutions':'VLSI Engineering Engagement Models',
-    'about':'About AiraSilicon | Semiconductor Engineering in India',
-    'careers':'Careers in Hardware & Embedded Engineering',
-    'contact':'Contact AiraSilicon in Hyderabad, India',
+    'about':'About AiraSilicon',
+    'careers':'Careers at AiraSilicon',
+    'contact':'Contact Us',
     'teams':'Dedicated VLSI Engineering Teams',
     'firmware':'Embedded Firmware Development & Driver Testing',
     'fpga':'FPGA Prototyping & Emulation for ASIC Designs',
     'rtl':'RTL Design & UVM Verification Services',
     'lab':'Post-Silicon Validation & Board Bring-Up',
-    'insights':'Semiconductor and Systems Engineering Insights',
+    'insights':'Engineering Insights',
 }
 company = 'AiraSilicon is a semiconductor and systems engineering company in Hyderabad, India. We design digital circuits, develop firmware and test hardware.'
 def metadata(slug,title,description,url,group):
@@ -259,7 +259,7 @@ home=template.split('<main>')[1].split('<section id="capabilities">')[0]
 home+= '<div id="capabilities">'+split('How we support your engineering team',catalog,'Capabilities')+'</div>'
 home+=split('Why did one board boot and the other stall?',item('bring-up-log#trace','Compare two cold-start traces','See how the order of reset and power good changes the next measurement.'),'Illustrative lab report')
 home+=split('Engineering insights',library,'Technical articles')+split('Work with us',item('solutions','Plan an engagement','Compare milestone delivery and dedicated teams.')+item('about','About AiraSilicon','See how our hardware and firmware engineers work together.')+item('careers','Careers','Explore open engineering roles.'))
-page('index','AiraSilicon',company,home)
+page('index','AiraSilicon','Explore AiraSilicon’s semiconductor and systems engineering services in Hyderabad, India, from RTL verification and FPGA prototyping to firmware and silicon validation.',home)
 def landing(slug,title,desc,content):
     page(slug,title,desc,hero(slug.title(),title,desc,photo=slug if slug in photos else None)+content)
 service_choices = split('Where should we investigate a failed register write?',
@@ -268,7 +268,7 @@ service_choices = split('Where should we investigate a failed register write?',
     item('firmware','The write succeeds but the driver times out','Trace the completion flag and interrupt handler, then test whether the driver recovers after a missed event.')+
     item('lab','Only the physical board fails','During board bring-up, capture the reset signal and clock alongside the first firmware access. Compare a passing boot with a failed one.'),
     'Illustrative example')
-landing('capabilities','Semiconductor engineering services','Compare embedded firmware development, FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams.',split('Our services',catalog)+service_choices+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
+landing('capabilities','Engineering capabilities','Compare embedded firmware development, FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams.',split('Our services',catalog)+service_choices+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
 landing('insights','Engineering insights','Technical articles from AiraSilicon on driver integration, RTL verification and system behavior during board bring-up.',split('Design and validation',library))
 for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     source=block('details',f' id="{slug}"')

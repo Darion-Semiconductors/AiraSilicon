@@ -128,8 +128,14 @@ print('Approved logo and wordmark checks passed.')
 # Keep core destinations visible outside the collapsible navigation.
 homepage = Path('index.html').read_text().split('<main id="content">')[1]
 intro = homepage.split('<div id="capabilities">')[0]
-for destination in ('capabilities', 'insights', 'careers', 'about', 'contact'):
-    assert f'href="/{destination}"' in intro, destination
+assert '<title>AiraSilicon – Semiconductor &amp; Systems Engineering</title>' in files[base].read_text()
+for destination, label in {
+    'capabilities': 'Engineering Capabilities', 'insights': 'Engineering Insights',
+    'careers': 'Careers at AiraSilicon', 'about': 'About AiraSilicon', 'contact': 'Contact Us',
+}.items():
+    anchor = re.search(f'<a [^>]*href="/{destination}"[^>]*>(.*?)</a>', intro, re.S)
+    assert anchor and label in re.sub('<[^>]+>', '', anchor[1]), destination
+    assert f'<title>{label}' in files[base + destination].read_text(), destination
 
 assert compare() == (256,255,247), 'Recheck the transaction monitor results'
 study = Path('ready-valid-stalls.html').read_text()

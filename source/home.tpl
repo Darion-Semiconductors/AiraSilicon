@@ -84,7 +84,7 @@
 <a href="/careers">
 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
 <path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M16 3a4 4 0 0 1 0 8m1 2a6 6 0 0 1 5 6v2"/>
-</svg>Careers<i aria-hidden="true">↗</i>
+</svg>Careers at AiraSilicon<i aria-hidden="true">↗</i>
 </a>
 </nav>
 <section id="capabilities">
