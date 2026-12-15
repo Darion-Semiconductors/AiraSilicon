@@ -1,6 +1,7 @@
 """Run python3 build.py to regenerate the static site."""
 from pathlib import Path
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 import re
 from shutil import copyfile
 
@@ -388,12 +389,13 @@ for article in articles[3:]:
     publish_article(*article)
 page('masters-sponsorship','Master’s Sponsorship for Working Engineers','Explore AiraSilicon’s proposed master’s sponsorship for full-time engineers, including tuition, study leave, mentoring and how to prepare.',Path('source/masters.tpl').read_text().replace('@workshop',stock_photo('workshop')),'careers')
 
+site_date = datetime.now(ZoneInfo('Asia/Kolkata')).date()
 history = Path('source/page-revisions.json')
 previous = json.loads(history.read_text()) if history.exists() else {}
 revisions = {}
 for url, digest in page_hashes.items():
     old = previous.get(url, {})
-    modified = old['lastmod'] if old.get('hash') == digest else date.today().isoformat()
+    modified = old['lastmod'] if old.get('hash') == digest else site_date.isoformat()
     revisions[url] = {'hash': digest, 'lastmod': modified}
 history.write_text(json.dumps(revisions, indent=2) + '\n')
 entries = ''.join(f'<url><loc>{url}</loc><lastmod>{revisions[url]["lastmod"]}</lastmod></url>\n' for url in pages)

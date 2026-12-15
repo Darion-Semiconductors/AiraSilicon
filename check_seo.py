@@ -1,6 +1,7 @@
 """Offline regression checks for generated AiraSilicon pages."""
 import json
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 import re
 from source.handshake import compare
 from html import unescape
@@ -9,6 +10,7 @@ from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
+site_date = datetime.now(ZoneInfo('Asia/Kolkata')).date()
 base = 'https://www.airasilicon.in/'
 robots = RobotFileParser()
 robots.parse(Path('robots.txt').read_text().splitlines())
@@ -72,7 +74,7 @@ for url, file in files.items():
         assert entity['jobLocation']['address']['addressCountry']=='IN', file
         assert entity['employmentType']=='FULL_TIME' and 'Full-time' in html, file
         posted = entity['datePosted']
-        assert date.fromisoformat(posted)<=date.today() and f'datetime="{posted}"' in html, file
+        assert date.fromisoformat(posted)<=site_date and f'datetime="{posted}"' in html, file
         visible = html.split('<main id="content">')[1].split('</main>')[0]
         paragraphs = re.findall('<p>(.*?)</p>',entity['description'],re.S)
         assert len(paragraphs)>=5 and all(p in visible for p in paragraphs), file
@@ -168,7 +170,7 @@ for entry in ElementTree.parse('sitemap.xml').getroot():
     url = entry.findtext('{*}loc')
     modified = entry.findtext('{*}lastmod')
     assert modified == revisions[url]['lastmod'], url
-    assert date.fromisoformat(modified) <= date.today(), url
+    assert date.fromisoformat(modified) <= site_date, url
 for guide in ('llms.txt', 'home.md'):
     text = Path(guide).read_text()
     assert 'mailto:contact@airasilicon.in' in text
