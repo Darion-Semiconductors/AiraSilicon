@@ -6,3 +6,11 @@
 .vercel/
 __pycache__/
 dist/
+
+# Private portal, working documents and editorial drafts
+/hiring/
+/GOOGLE-*.md
+/MASTERS-*.md
+/SEO-*.md
+/SEO-*.csv
+/brand/tsmc-nov26.*

@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><title>AiraSilicon GitHub preview</title>
+<style>
+@font-face{font-family:S;src:url(../space-grotesk.woff2)}
+body{margin:0;background:linear-gradient(112deg,white 37%,#eef4ff);overflow:hidden;color:#102043;font:600 56px/1.09 S;letter-spacing:-2.8px}
+main{position:absolute;left:76px;top:116px}
+img{width:416px;display:block;margin-bottom:58px}
+footer{margin-top:62px;font:600 25px S;letter-spacing:-.7px;color:#1d4ed8}
+canvas{position:absolute;left:640px;top:-44px;transform:rotate(-19deg) scaleX(.88);filter:drop-shadow(-12px 22px 17px #13327938)}
+</style>
+<canvas width="1440" height="1440" style="width:720px;height:720px"></canvas>
+<main><img src="desktop.png">Semiconductor and<br>Systems Engineering<footer>www.airasilicon.in</footer></main>
+<script>
+let c=document.querySelector('canvas').getContext('2d');c.scale(2,2);c.translate(360,360)
+function circle(r,color,y=0){c.beginPath();c.arc(0,y,r,0,7);c.fillStyle=color;c.fill()}
+circle(327,'#213361',5);circle(327,'#a2baf7',2);circle(326,'#fbfdff');circle(324,'#334579');circle(321,'#87aeee');c.clip()
+for(let x=-342;x<330;x+=38)for(let y=-336;y<330;y+=32){
+let h=225+16*Math.sin(x/68+y/120),l=29+11*Math.cos(y/83+x/60)
+c.fillStyle='hsl('+h+',78%,'+l+'%)';c.fillRect(x,y,37,31)
+for(let i=0;i<5;i++)for(let j=0;j<4;j++){
+c.fillStyle='hsla('+(h-15)+',90%,75%,'+(.1+.28*(i*j%3))+')';c.fillRect(x+2+i*5,y+2+j*7,4,6)}
+c.fillStyle='#c6efff77';c.fillRect(x+28,y+2,1,26);for(let j=0;j<12;j++)c.fillRect(x+30,y+2+j*2.3,5,1)
+}
+let g=c.createLinearGradient(-290,-120,290,120);['#10265f99','#269cff55','#70fdff99','#658eff44','#2930b033','#d19bff88','#87ebff99','#365bee44','#121a6144'].forEach((v,i)=>g.addColorStop(i/8,v));c.fillStyle=g;c.fillRect(-330,-330,660,660)
+</script>
