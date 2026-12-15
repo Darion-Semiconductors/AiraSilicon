@@ -32,6 +32,9 @@ for url, file in files.items():
     image = one('<meta property="og:image" content="(.*?)">')
     assert image.startswith(base) and Path(image[len(base):]).is_file(), file
     one('<meta property="og:image:alt" content="(.*?)">')
+    for icon in ('/favicon.ico', '/brand/icons/favicon-48.png', '/brand/icons/icon-192.png',
+                 '/brand/icons/apple-touch-icon.png', '/brand/icons/site.webmanifest'):
+        assert f'href="{icon}"' in html and Path(icon[1:]).is_file(), (file, icon)
     assert one('<link rel="canonical" href="(.*?)">') == url
     one('<h1.*?>(.*?)</h1>')
     title = one('<title>(.*?)</title>')
@@ -106,7 +109,11 @@ path_data = ElementTree.fromstring(mark)[0].get('d')
 for file in files.values():
     content = file.read_text()
     assert content.count(f'<path d="{path_data}"/>\n</svg>AiraSilicon</a>') == 2, file
-    assert 'href="logo.svg"' in content
+    assert '<link rel="icon" href="/brand/icons/icon-192.png" type="image/png" sizes="192x192">' in content
+assert Path('favicon.ico').read_bytes() == Path('brand/icons/favicon.ico').read_bytes()
+icons = Path('brand/icons')
+for icon in json.loads((icons/'site.webmanifest').read_text())['icons']:
+    assert (icons/icon['src']).is_file(), icon
 css = Path('site.css').read_text()
 for rule in ('--blue:#1d4ed8', '.logo{font:700 28px Space;letter-spacing:-1.6px;gap:7px}',
              '.logo{font-size:22px}', '.logo svg{width:32px}'):

@@ -17,7 +17,11 @@
 <meta property="og:image:height" content="1254">
 <meta name="robots" content="max-image-preview:large">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/brand/icons/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/brand/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/brand/icons/site.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="space-grotesk.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="inter.woff2" crossorigin>
 <script type="application/ld+json">{schema}</script>

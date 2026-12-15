@@ -3,7 +3,7 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const files = [
-  'robots.txt', 'sitemap.xml', 'site.css', 'site.js', 'logo.svg',
+  'favicon.ico', 'robots.txt', 'sitemap.xml', 'site.css', 'site.js', 'logo.svg',
   'space-grotesk.woff2', 'inter.woff2', 'jetbrains-mono.woff2',
   'inter-LICENSE.txt', 'jetbrains-mono-LICENSE.txt',
   'chip.avif', 'chip-480.avif', 'chip-760.avif', 'chip.webp',

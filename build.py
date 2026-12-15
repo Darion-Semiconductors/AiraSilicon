@@ -1,8 +1,12 @@
 """Run python3 build.py to regenerate the static site."""
 from pathlib import Path
 import re
+from shutil import copyfile
+
 import json
 from html import escape, unescape
+
+copyfile('brand/icons/favicon.ico', 'favicon.ico')
 
 linkedin = 'https://www.linkedin.com/company/airasilicon/'
 template = Path('source/home.tpl').read_text().replace(' id=""','').replace('@linkedin', linkedin)
@@ -82,6 +86,8 @@ def metadata(slug,title,description,url,group):
     kind = {'about':'AboutPage','contact':'ContactPage','insights':'CollectionPage','capabilities':'CollectionPage'}.get(slug,'WebPage')
     current = {'@type':kind,'@id':url+'#page','url':url,'name':headline,'description':description,'isPartOf':{'@id':site['@id']}}
     current['inLanguage']='en'
+    if slug == 'about':
+        current['mainEntity'] = {'@id': org['@id']}
     if slug in ('capabilities','insights'):
         entries = services if slug=='capabilities' else guides
         current['mainEntity']={'@type':'ItemList','itemListElement':[

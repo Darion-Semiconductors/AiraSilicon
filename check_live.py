@@ -9,6 +9,10 @@ from xml.etree import ElementTree
 base = 'https://www.airasilicon.in/'
 routes = [loc.text.removeprefix(base) for loc in ElementTree.parse('sitemap.xml').findall('.//{*}loc')]
 
+icons = ['favicon.ico'] + ['brand/icons/'+name for name in (
+    'favicon-48.png', 'icon-192.png', 'apple-touch-icon.png',
+    'icon-512.png', 'maskable-512.png', 'site.webmanifest')]
+
 def check(path):
     url = base + path
     problems = []
@@ -18,7 +22,10 @@ def check(path):
                 problems.append(f'{response.status} at {response.url}')
             if 'noindex' in response.headers.get('X-Robots-Tag','').lower():
                 problems.append('noindex header')
-            body = response.read().decode()
+            raw = response.read()
+            if path in icons and raw != Path(path).read_bytes():
+                problems.append('different icon or manifest')
+            body = '' if path in icons else raw.decode()
         if path in routes:
             local = Path((path or 'index')+'.html').read_text()
             if body != local:
@@ -29,7 +36,7 @@ def check(path):
                     problems.append('different '+pattern.split('>')[0])
             if re.search(r'<meta[^>]*noindex',body,re.I):
                 problems.append('noindex tag')
-        elif body.strip() != Path(path).read_text().strip():
+        elif path not in icons and body.strip() != Path(path).read_text().strip():
             problems.append('different public file')
     except (URLError, TimeoutError, UnicodeError) as error:
         problems.append(str(error))
@@ -38,5 +45,5 @@ def check(path):
 
 if __name__ == '__main__':
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results = list(pool.map(check, routes + ['robots.txt','sitemap.xml','site.css','site.js']))
+        results = list(pool.map(check, routes + icons + ['robots.txt','sitemap.xml','site.css','site.js']))
     raise SystemExit(0 if all(results) else 1)
