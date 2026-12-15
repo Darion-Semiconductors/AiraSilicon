@@ -326,7 +326,7 @@ careers_intro = 'Explore our graduate trainee role in silicon verification and o
 careers_nav = '<div class="actions"><a class="cta" href="#careers">View open roles ↓</a><a id="life" href="/life-at-airasilicon">Life at AiraSilicon →</a></div>'
 careers_body = hero('Open positions',careers_title,careers_intro,careers_nav,photo='careers')+jobs
 careers_body += split('Learning and support',
-    item('life-at-airasilicon#masters','Proposed master’s sponsorship','See how full-time engineers could combine work with postgraduate study.')+
+    item('masters-sponsorship','Proposed master’s sponsorship','See how full-time engineers could combine work with postgraduate study.')+
     item('shecare#learning','Professional development through SheCare','Explore course support for eligible women and the proposed additional study benefits.'))
 page('careers',careers_title,careers_intro,careers_body+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
 contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form id="project"><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
@@ -336,6 +336,7 @@ page('womens-accommodation','Women’s Accommodation in Hyderabad','Learn about 
 page('shecare','SheCare Support for Women in Engineering','Discover how AiraSilicon’s SheCare programme supports eligible women through housing, relocation, health, professional learning and daily travel.',Path('source/shecare.tpl').read_text(),'careers')
 for guide in guides[3:]:
     publish_guide(*guide)
+page('masters-sponsorship','Master’s Sponsorship for Working Engineers','Explore AiraSilicon’s proposed master’s sponsorship for full-time engineers, including tuition, study leave, mentoring and how to prepare.',Path('source/masters.tpl').read_text().replace('@workshop',stock_photo('workshop')),'careers')
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}</loc></url>\n' for url in pages)+'</urlset>')
 
 Path('robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
