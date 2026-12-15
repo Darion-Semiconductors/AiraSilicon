@@ -58,7 +58,7 @@
 <h1>From chip<br> design to<br> <span>working systems.</span></h1>
 <p>AiraSilicon is a semiconductor and systems engineering company in India. We design digital circuits, develop embedded firmware and test how they work together on hardware.</p>
 <div class="actions">
-<a class="cta" href="#contact">Start a Conversation <i>→</i>
+<a class="cta" href="/contact">Contact Us <i>→</i>
 </a>
 <a href="#capabilities">Explore Capabilities <i>↓</i>
 </a>
@@ -67,24 +67,24 @@
 </div>
 <nav class="quick" aria-label="Quick links">
 <a href="/capabilities">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
 <path d="M5 5h14v14H5z M9 9h6v6H9z M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3"/>
-</svg>Our Capabilities<i>↗</i>
+</svg>Engineering Capabilities<i aria-hidden="true">↗</i>
 </a>
 <a href="/insights">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
 <path d="M1 12h5l3-9 5 18 3-9h6"/>
-</svg>Engineering Insights<i>↗</i>
+</svg>Engineering Insights<i aria-hidden="true">↗</i>
 </a>
-<a href="#ip">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
-<path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6"/>
-</svg>IP-First Governance<i>↗</i>
+<a href="/about">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+<path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M10 11h2v6m-2 0h4M12 7v1"/>
+</svg>About AiraSilicon<i aria-hidden="true">↗</i>
 </a>
-<a href="#teams">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+<a href="/careers">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
 <path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M16 3a4 4 0 0 1 0 8m1 2a6 6 0 0 1 5 6v2"/>
-</svg>Dedicated Teams<i>↗</i>
+</svg>Careers<i aria-hidden="true">↗</i>
 </a>
 </nav>
 <section id="capabilities">

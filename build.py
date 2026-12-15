@@ -14,7 +14,7 @@ def block(tag, key=''):
     return re.search(f'<{tag}{key}>.*?</{tag}>', template, re.S)[0]
 
 navigation = {
-    'Capabilities': ('Explore our engineering services', [
+    'Capabilities': ('Engineering capabilities', [
         ('fpga','FPGA prototyping','Run firmware before silicon arrives.'),
         ('rtl','RTL verification','Check design behavior and coverage.'),
         ('lab','Post-silicon validation','Investigate faults on the bench.'),
@@ -23,18 +23,18 @@ navigation = {
         ('solutions#milestones','Milestone delivery','Agree on a defined result and acceptance tests.'),
         ('solutions#dedicated','Dedicated team','Plan ongoing work across releases.'),
         ('solutions#kickoff','Project kickoff','Set priorities and review the first results.')]),
-    'Insights': ('Browse guides and worksheets', [
+    'Insights': ('Engineering insights', [
         ('prototype-plan','FPGA test plan','Define a repeatable firmware test.'),
         ('coverage-review','RTL coverage review','Track gaps and verification decisions.'),
         ('bring-up-log','Board bring-up log','Compare successful and failed boots.')]),
-    'About': ('Get to know AiraSilicon', [
+    'About': ('About AiraSilicon', [
         ('about#about','Our mission','See how hardware and firmware teams collaborate.'),
         ('about#leadership','Technical leadership','Explore engineering responsibilities.'),
         ('about#ip','Intellectual property','Review confidentiality and ownership.')]),
-    'Careers': ('Explore engineering careers', [
+    'Careers': ('Careers at AiraSilicon', [
         ('life-at-airasilicon','Life at AiraSilicon','Learn how engineers work together.'),
         ('shecare','SheCare','Explore support for women in engineering.'),
-        ('careers#careers','Open roles','Find a position and apply by email.'),
+        ('careers#careers','Open roles','Review roles and apply online or by email.'),
         ('careers#application','Application guidance','Choose a project to share with us.')]),
     'Contact': ('Contact AiraSilicon', [
         ('contact#project','Project inquiries','Describe your goals and timeline.'),
@@ -62,8 +62,8 @@ topics = {
     'index':'Semiconductor & Systems Engineering in India',
     'capabilities':'Semiconductor Engineering Services',
     'solutions':'VLSI Engineering Engagement Models',
-    'about':'Semiconductor Engineering Team in India',
-    'careers':'Hardware and Embedded Engineering Careers',
+    'about':'About AiraSilicon | Semiconductor Engineering in India',
+    'careers':'Careers in Hardware & Embedded Engineering',
     'contact':'Contact AiraSilicon in Hyderabad, India',
     'prototype-plan':'FPGA Prototype Test Plan and CSV Template',
     'coverage-review':'RTL Coverage Review Guide and Worksheet',
@@ -72,7 +72,7 @@ topics = {
     'fpga':'FPGA Prototyping & Emulation for ASIC Designs',
     'rtl':'RTL Design & UVM Verification Services',
     'lab':'Post-Silicon Validation & Board Bring-Up',
-    'insights':'FPGA, RTL & Board Bring-Up Guides',
+    'insights':'Engineering Insights and Field Guides',
 }
 company = 'AiraSilicon is a semiconductor and systems engineering company in India supporting digital design, embedded firmware, prototyping and hardware testing.'
 def metadata(slug,title,description,url,group):
@@ -234,8 +234,6 @@ def worksheet(slug):
 catalog=''.join(item(*s[:3]) for s in services)
 library=''.join(item(*g[:3]) for g in guides)
 home=template.split('<main>')[1].split('<section id="capabilities">')[0]
-for name in ['teams','contact']:
-    home=home.replace('#'+name,'/'+name)
 home+= '<div id="capabilities">'+split('How we support your engineering team',catalog,'Capabilities')+'</div>'
 home+=split('Engineering insights',library,'Field guides')+split('Work with us',item('solutions','Plan an engagement','Compare milestone delivery and dedicated teams.')+item('about','About AiraSilicon','See how our hardware and firmware engineers work together.')+item('careers','Careers','Explore open engineering roles.'))
 page('index','AiraSilicon',company,home)
@@ -297,10 +295,10 @@ def role_page(match):
             f'<p>{intro}</p><a href="/{slug}">View job description →</a></div>')
 jobs,n_roles=re.subn(r'<details id="([^"]+)">\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*<div class="job-description">(.*?)</div>\s*<div class="actions"><a class="cta" href="([^"]+)">Apply online ↗</a>\s*<a href="([^"]+)">Apply by email ↗</a></div>\s*</details>',role_page,jobs,flags=re.S)
 assert n_roles==4
-careers_title = 'Hardware and embedded engineering careers'
+careers_title = 'Careers at AiraSilicon'
 careers_intro = 'Explore our graduate trainee role in silicon verification and openings in FPGA verification, post-silicon validation and embedded firmware.'
 careers_nav = '<div class="actions"><a class="cta" href="#careers">View open roles ↓</a><a id="life" href="/life-at-airasilicon">Life at AiraSilicon →</a></div>'
-careers_body = hero('Careers',careers_title,careers_intro,careers_nav,photo='careers')+jobs
+careers_body = hero('Open positions',careers_title,careers_intro,careers_nav,photo='careers')+jobs
 page('careers',careers_title,careers_intro,careers_body+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
 contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form id="project"><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
 landing('contact','Contact AiraSilicon','Contact our engineering team in Hyderabad about a project, find billing details or get directions to T-Works. The inquiry form opens a draft in your email app.',contact)

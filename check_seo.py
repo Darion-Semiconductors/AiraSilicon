@@ -119,3 +119,9 @@ for rule in ('--blue:#1d4ed8', '.logo{font:700 28px Space;letter-spacing:-1.6px;
              '.logo{font-size:22px}', '.logo svg{width:32px}'):
     assert rule in css, rule
 print('Approved logo and wordmark checks passed.')
+
+# Keep core destinations visible outside the collapsible navigation.
+homepage = Path('index.html').read_text().split('<main id="content">')[1]
+intro = homepage.split('<div id="capabilities">')[0]
+for destination in ('capabilities', 'insights', 'careers', 'about', 'contact'):
+    assert f'href="/{destination}"' in intro, destination
