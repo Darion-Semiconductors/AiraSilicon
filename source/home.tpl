@@ -359,6 +359,7 @@ Telangana 500081, India</p>
 <option>Post-Silicon Validation & Benchtop Bring-Up</option>
 <option>Dedicated Engineering Pod / Long-Term Staffing</option>
 <option>General Partnership Inquiry</option>
+<option data-api-area="General Partnership Inquiry">Embedded Firmware Development</option>
 </select>
 </label>
 <label>Project details (optional)<textarea rows="4" maxlength="4000" name="Project" placeholder="Project goals, current challenges and target timeline">

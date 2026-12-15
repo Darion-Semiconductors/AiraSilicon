@@ -5,6 +5,17 @@
 <h3>Test conditions</h3>
 <p>Valid stays high. The sender repeats the sequence 0x35, 0x35, 0x36 and advances only when ready is high. The reference records the word on each accepted edge. A mismatch means the recorded sequence differs in value or length.</p>
 <table class="trace">
+<caption>Illustrative trace with valid high on every edge</caption>
+<thead><tr><th scope="col">Rising edge</th><th scope="col">Ready</th><th scope="col">Word</th><th scope="col">Record?</th></tr></thead>
+<tbody>
+<tr><th scope="row">10</th><td>0</td><td>0x35</td><td>No</td></tr>
+<tr><th scope="row">11</th><td>0</td><td>0x35</td><td>No</td></tr>
+<tr><th scope="row">12</th><td>1</td><td>0x35</td><td>Yes</td></tr>
+<tr><th scope="row">13</th><td>1</td><td>0x35</td><td>Yes</td></tr>
+</tbody>
+</table>
+<p>Edge 12 completes the stalled transfer. Edge 13 accepts a second word with the same value. A monitor that samples every valid edge reports four words. A monitor that removes duplicate values reports one. The receiver accepted two.</p>
+<table class="trace">
 <caption>Results across 256 ready sequences</caption>
 <thead><tr><th scope="col">Counting rule</th><th scope="col">Matches</th><th scope="col">Mismatches</th></tr></thead>
 <tbody>

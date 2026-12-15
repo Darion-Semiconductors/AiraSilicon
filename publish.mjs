@@ -26,8 +26,17 @@ for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 if (!files.includes('index.html')) throw Error('Missing homepage');
 // Both homepage variants must go through the ordered Accept rewrites.
 rmSync('dist/index.html', {force: true});
+const approved = new Set();
 for (const file of files) {
   const target = join('dist', file === 'index.html' ? 'home.html' : file);
+  approved.add(target);
   mkdirSync(dirname(target), {recursive: true});
   copyFileSync(file, target);
+}
+
+// Refuse to publish leftover files from earlier builds.
+for (const entry of readdirSync('dist', {recursive: true, withFileTypes: true})) {
+  if (entry.isDirectory()) continue;
+  const path = join(entry.parentPath, entry.name);
+  if (!approved.has(path)) throw Error('Unexpected publish file: ' + path);
 }

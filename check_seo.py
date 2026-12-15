@@ -143,13 +143,20 @@ for slug in ('index', 'capabilities', 'prototype-plan', 'boot-time-measurement')
 assert 'href="/contact?scope=firmware"' in Path('firmware.html').read_text()
 
 assert 'Content-Signal: search=yes, ai-train=no' in Path('robots.txt').read_text().splitlines()
+revisions = json.loads(Path('source/page-revisions.json').read_text())
+assert revisions.keys() == urls
 for entry in ElementTree.parse('sitemap.xml').getroot():
-    date.fromisoformat(entry.findtext('{*}lastmod'))
+    url = entry.findtext('{*}loc')
+    modified = entry.findtext('{*}lastmod')
+    assert modified == revisions[url]['lastmod'], url
+    assert date.fromisoformat(modified) <= date.today(), url
 for guide in ('llms.txt', 'home.md'):
     text = Path(guide).read_text()
     assert 'mailto:contact@airasilicon.in' in text
-    for link in re.findall(r'\]\((https://[^)]+)\)', text):
-        assert link in urls, link
+    destinations = set(re.findall(r'\]\((https://[^)]+)\)', text))
+    assert destinations <= urls, destinations - urls
+    for slug in ('capabilities', 'insights', 'contact', 'careers'):
+        assert base + slug in destinations, (guide, slug)
 card = json.loads(Path('.well-known/mcp/server-card.json').read_text())
 assert card == json.loads(Path('.well-known/mcp.json').read_text())
 assert card['transport']['endpoint'] == base+'api/mcp'

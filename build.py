@@ -236,7 +236,7 @@ article_dates = {
     'prototype-plan': '2026-12-15',
     'coverage-review': '2026-12-15',
     'bring-up-log': '2026-12-15',
-    'ready-valid-stalls': '2026-12-15',
+    'ready-valid-stalls': '2026-12-16',
     'boot-time-measurement': '2026-12-15',
 }
 handoffs = {
@@ -390,18 +390,16 @@ guide = f"""# AiraSilicon
 - [Contact the engineering team]({base}contact) or email [contact@airasilicon.in](mailto:contact@airasilicon.in).
 - [Careers and current openings]({base}careers)
 
-## Engineering services
+## [Engineering capabilities]({base}capabilities)
 
 {markdown_links(services)}
 
-## Technical articles
+## [Engineering insights]({base}insights)
 
 {markdown_links(articles)}
 """
 Path('llms.txt').write_text(guide)
-Path('home.md').write_text(guide.replace('# AiraSilicon\n', '# AiraSilicon — Semiconductor and systems engineering\n').replace(
-    '## Engineering services', f'## [Engineering capabilities]({base}capabilities)').replace(
-    '## Technical articles', f'## [Engineering insights]({base}insights)'))
+Path('home.md').write_text(guide.replace('# AiraSilicon\n', '# AiraSilicon — Semiconductor and systems engineering\n'))
 card = {
     'version':'1.0', 'protocolVersion':'2025-06-18',
     'serverInfo':{'name':'airasilicon','title':'AiraSilicon Engineering','version':'1.0.0'},

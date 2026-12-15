@@ -49,11 +49,19 @@ mobile.addEventListener('change', () => toggle(false))
 const scope = document.querySelector('#scope')
 if (scope) {
   const selected = new URLSearchParams(location.search).get("scope")
-  if (selected === 'firmware') {
-    const project = scope.form.elements.namedItem('Project')
-    if (!project.value.trim()) project.value = 'Embedded firmware development — '
-  }
   scope.selectedIndex = /^[0-3]$/.test(selected) ? Number(selected) : 4
+  if (selected === 'firmware') scope.value = 'Embedded Firmware Development'
+  // The separate inquiry service accepts only the original five categories.
+  const project = scope.form.elements.namedItem('Project')
+  const limit = project.maxLength
+  const updateLimit = () => {
+    project.maxLength = scope.selectedOptions[0].dataset.apiArea ? limit - scope.value.length - 1 : limit
+    project.setCustomValidity(project.value.length > project.maxLength
+      ? 'Shorten your project details to ' + project.maxLength + ' characters.' : '')
+  }
+  scope.addEventListener('change', updateLimit)
+  project.addEventListener('input', updateLimit)
+  updateLimit()
 }
 document.addEventListener('click', e => {
   const link = e.target.closest('a[href^="#"]')
@@ -90,6 +98,11 @@ if (inquiry && scope) {
     if (sending || send.disabled) return
     const payload = {name:value('Full Name'), email:value('Email'), company:value('Company / Entity'),
       area:scope.value, project:value('Project')}
+    const apiArea = scope.selectedOptions[0].dataset.apiArea
+    if (apiArea) {
+      payload.project = [scope.value, payload.project].filter(Boolean).join('\n')
+      payload.area = apiArea
+    }
     if (!payload.name) return
     sending = true
     const fields = [...inquiry.elements]
