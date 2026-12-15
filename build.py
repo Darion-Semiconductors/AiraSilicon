@@ -4,6 +4,7 @@ from datetime import date
 import re
 from shutil import copyfile
 
+import hashlib
 import json
 from html import escape, unescape
 
@@ -59,6 +60,7 @@ header = re.sub('<nav.*?</nav>',f'<nav id="links" aria-label="Main">{groups}</na
 header = header.replace('#top','/').replace('#contact','/contact')
 footer = block('footer').replace('#top','/').replace('<details id="msa">',f'<nav aria-label="Footer">{links}</nav><details id="msa">')
 pages = []
+page_hashes = {}
 base = 'https://www.airasilicon.in/'
 topics = {
     'index':'Semiconductor & Systems Engineering in India',
@@ -79,6 +81,7 @@ def metadata(slug,title,description,url,group):
     topic = topics.get(slug,title)
     headline = topic if 'AiraSilicon' in topic else topic+' | AiraSilicon'
     org = {'@type':'Organization','@id':base+'#organization','logo':base+'logo.svg','description':company,'sameAs':[linkedin],'name':'AiraSilicon','url':base}
+    org['email']='contact@airasilicon.in'
     org['address']={'@type':'PostalAddress','addressLocality':'Hyderabad','addressRegion':'Telangana',
                     'streetAddress':'T-Works, Plots 1/D, 1/E, 1/F, Survey No. 83/1, Raidurgam, Ranga Reddy District',
                     'postalCode':'500081','addressCountry':'IN'}
@@ -117,6 +120,8 @@ def page(slug, title, description, body, group=None):
     url = base + (slug if slug!='index' else '')
     pages.append(url)
     head = metadata(slug,title,description,url,group)
+    # Track substantive content and metadata, independent of deployment time.
+    page_hashes[url] = hashlib.sha256((head + body).encode()).hexdigest()
     if slug == 'index':
         head = head.replace('</head>', '<meta name="google-site-verification" content="p7xaVb0dS2TG4RLPkVjEVs760-naXO0N5voAUX-_k0Q">\n</head>')
         head = head.replace("</head>", '<meta name="ahrefs-site-verification" content="b85d7cb65118af41a6f061c893b61d71757ca9e681fd916caa2d1ef5b6668cdb">\n</head>')
@@ -357,6 +362,55 @@ page('shecare','SheCare Support for Women in Engineering','Discover how AiraSili
 for article in articles[3:]:
     publish_article(*article)
 page('masters-sponsorship','Master’s Sponsorship for Working Engineers','Explore AiraSilicon’s proposed master’s sponsorship for full-time engineers, including tuition, study leave, mentoring and how to prepare.',Path('source/masters.tpl').read_text().replace('@workshop',stock_photo('workshop')),'careers')
-Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}</loc></url>\n' for url in pages)+'</urlset>')
 
-Path('robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
+history = Path('source/page-revisions.json')
+previous = json.loads(history.read_text()) if history.exists() else {}
+revisions = {}
+for url, digest in page_hashes.items():
+    old = previous.get(url, {})
+    modified = old['lastmod'] if old.get('hash') == digest else date.today().isoformat()
+    revisions[url] = {'hash': digest, 'lastmod': modified}
+history.write_text(json.dumps(revisions, indent=2) + '\n')
+entries = ''.join(f'<url><loc>{url}</loc><lastmod>{revisions[url]["lastmod"]}</lastmod></url>\n' for url in pages)
+Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+entries+'</urlset>\n')
+Path('robots.txt').write_text(f'User-agent: *\nContent-Signal: search=yes, ai-train=no\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
+
+def markdown_links(items):
+    return '\n'.join(f'- [{title}]({base}{slug}) — {desc}' for slug,title,desc,*_ in items)
+
+guide = f"""# AiraSilicon
+
+> {company}
+
+## Company
+
+- [Homepage]({base})
+- [About AiraSilicon]({base}about)
+- [Engagement models]({base}solutions)
+- [Contact the engineering team]({base}contact) or email [contact@airasilicon.in](mailto:contact@airasilicon.in).
+- [Careers and current openings]({base}careers)
+
+## Engineering services
+
+{markdown_links(services)}
+
+## Technical articles
+
+{markdown_links(articles)}
+"""
+Path('llms.txt').write_text(guide)
+Path('home.md').write_text(guide.replace('# AiraSilicon\n', '# AiraSilicon — Semiconductor and systems engineering\n').replace(
+    '## Engineering services', f'## [Engineering capabilities]({base}capabilities)').replace(
+    '## Technical articles', f'## [Engineering insights]({base}insights)'))
+card = {
+    'version':'1.0', 'protocolVersion':'2025-06-18',
+    'serverInfo':{'name':'airasilicon','title':'AiraSilicon Engineering','version':'1.0.0'},
+    'description':'Read public AiraSilicon engineering services, articles and contact information.',
+    'transport':{'type':'streamable-http','endpoint':base+'api/mcp'},
+    'capabilities':{'resources':{'subscribe':False,'listChanged':False}},
+    'authentication':{'required':False},
+    'resources':[{'uri':base+'llms.txt','name':'AiraSilicon public guide','mimeType':'text/markdown'}]
+}
+for path in (Path('.well-known/mcp/server-card.json'), Path('.well-known/mcp.json')):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(card,indent=2)+'\n')

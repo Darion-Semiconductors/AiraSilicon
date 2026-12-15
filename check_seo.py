@@ -1,5 +1,6 @@
 """Offline regression checks for generated AiraSilicon pages."""
 import json
+from datetime import date
 import re
 from source.handshake import compare
 from html import unescape
@@ -47,6 +48,7 @@ for url, file in files.items():
     graph = json.loads(one('<script type="application/ld[+]json">(.*?)</script>'))['@graph']
     profile = 'https://www.linkedin.com/company/airasilicon/'
     org = next(node for node in graph if node['@type']=='Organization')
+    assert org['email'] == 'contact@airasilicon.in', file
     assert profile in org['sameAs'], file
     assert f'href="{profile}"' in html.split('<footer>')[1], file
     if file.stem.startswith('careers-'):
@@ -139,3 +141,16 @@ for slug in ('index', 'capabilities', 'prototype-plan', 'boot-time-measurement')
     main = Path(slug+'.html').read_text().split('<main id="content">')[1].split('</main>')[0]
     assert 'href="/firmware"' in main, slug
 assert 'href="/contact?scope=firmware"' in Path('firmware.html').read_text()
+
+assert 'Content-Signal: search=yes, ai-train=no' in Path('robots.txt').read_text().splitlines()
+for entry in ElementTree.parse('sitemap.xml').getroot():
+    date.fromisoformat(entry.findtext('{*}lastmod'))
+for guide in ('llms.txt', 'home.md'):
+    text = Path(guide).read_text()
+    assert 'mailto:contact@airasilicon.in' in text
+    for link in re.findall(r'\]\((https://[^)]+)\)', text):
+        assert link in urls, link
+card = json.loads(Path('.well-known/mcp/server-card.json').read_text())
+assert card == json.loads(Path('.well-known/mcp.json').read_text())
+assert card['transport']['endpoint'] == base+'api/mcp'
+assert card['resources'][0]['uri'] == base+'llms.txt'

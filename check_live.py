@@ -45,5 +45,5 @@ def check(path):
 
 if __name__ == '__main__':
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results = list(pool.map(check, routes + icons + ['robots.txt','sitemap.xml','site.css','site.js']))
+        results = list(pool.map(check, routes + icons + ['robots.txt','sitemap.xml','site.css','site.js','llms.txt','home.md','.well-known/mcp.json','.well-known/mcp/server-card.json']))
     raise SystemExit(0 if all(results) else 1)

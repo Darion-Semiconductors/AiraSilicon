@@ -12,3 +12,6 @@ brand/*.html
 dist/
 
 hiring/
+
+!home.md
+airasilicon.in-audit/

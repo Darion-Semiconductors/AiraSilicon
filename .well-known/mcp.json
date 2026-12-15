@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "airasilicon",
+    "title": "AiraSilicon Engineering",
+    "version": "1.0.0"
+  },
+  "description": "Read public AiraSilicon engineering services, articles and contact information.",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://www.airasilicon.in/api/mcp"
+  },
+  "capabilities": {
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false
+  },
+  "resources": [
+    {
+      "uri": "https://www.airasilicon.in/llms.txt",
+      "name": "AiraSilicon public guide",
+      "mimeType": "text/markdown"
+    }
+  ]
+}
