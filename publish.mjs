@@ -1,5 +1,5 @@
 // Publish only sitemap pages and reviewed assets. Never serve the repository root.
-import { copyFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, rmSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const files = [
@@ -24,8 +24,10 @@ for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   files.push((pathname.slice(1) || 'index') + '.html');
 }
 if (!files.includes('index.html')) throw Error('Missing homepage');
+// Both homepage variants must go through the ordered Accept rewrites.
+rmSync('dist/index.html', {force: true});
 for (const file of files) {
-  const target = join('dist', file);
+  const target = join('dist', file === 'index.html' ? 'home.html' : file);
   mkdirSync(dirname(target), {recursive: true});
   copyFileSync(file, target);
 }

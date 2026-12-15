@@ -7,17 +7,36 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "airasilicon.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "airasilicon.vercel.app"
+        }
+      ],
       "destination": "https://www.airasilicon.in/",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "airasilicon.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "airasilicon.vercel.app"
+        }
+      ],
       "destination": "https://www.airasilicon.in/:path*",
       "permanent": true
     },
-    { "source": "/index", "destination": "/", "permanent": true }
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    }
   ],
   "functions": {
     "api/mcp.js": {
@@ -59,10 +78,14 @@
         {
           "type": "header",
           "key": "accept",
-          "value": ".*text/markdown.*"
+          "value": "(?:[^,]*,\\s*)*text/markdown\\s*(?:;\\s*q=(?:1(?:\\.0*)?|0\\.\\d*[1-9]\\d*))?(?:,.*)?"
         }
       ],
       "destination": "/home.md"
+    },
+    {
+      "source": "/",
+      "destination": "/home"
     }
   ]
 }

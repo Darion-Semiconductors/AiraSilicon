@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import re
 from urllib.error import URLError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
 base = 'https://www.airasilicon.in/'
@@ -20,7 +20,7 @@ def check(path):
         with urlopen(url, timeout=15) as response:
             if response.status != 200 or response.url != url:
                 problems.append(f'{response.status} at {response.url}')
-            if 'noindex' in response.headers.get('X-Robots-Tag','').lower():
+            if path in routes and 'noindex' in response.headers.get('X-Robots-Tag','').lower():
                 problems.append('noindex header')
             raw = response.read()
             if path in icons and raw != Path(path).read_bytes():
@@ -46,4 +46,10 @@ def check(path):
 if __name__ == '__main__':
     with ThreadPoolExecutor(max_workers=3) as pool:
         results = list(pool.map(check, routes + icons + ['robots.txt','sitemap.xml','site.css','site.js','llms.txt','home.md','.well-known/mcp.json','.well-known/mcp/server-card.json']))
+    with urlopen(Request(base, headers={'Accept':'text/markdown'}), timeout=15) as response:
+        assert response.headers.get_content_type() == 'text/markdown', response.headers
+        assert response.read() == Path('home.md').read_bytes()
+        assert 'llms.txt' in response.headers.get('Link', '')
+        assert 'accept' in response.headers.get('Vary', '').lower()
+    print('Homepage Markdown and discovery headers OK')
     raise SystemExit(0 if all(results) else 1)
