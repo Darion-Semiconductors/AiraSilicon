@@ -206,6 +206,13 @@
 <div><p>SheCare brings together optional relocation and housing support, health and wellness, professional learning and everyday workplace needs for eligible women at AiraSilicon.</p>
 <div class="actions"><a class="cta" href="/shecare">Explore SheCare →</a><a href="/womens-accommodation">Women’s accommodation →</a></div></div>
 </section>
+<section id="masters">
+<div><small>Proposed programme</small><h2>Can I earn a master’s while working at AiraSilicon?</h2></div>
+<div><p>AiraSilicon is exploring tuition sponsorship and paid study leave for full-time engineers pursuing a master’s in VLSI design, microelectronics or embedded systems. Applications have not opened. Funding and eligibility are still under review.</p>
+<p>Under the proposal, you would keep your role and salary. Before each term, you and your manager would plan around exams and arrange cover for lab work. A mentor would help you choose a project you can share with your university.</p>
+<p><strong>Illustrative project.</strong> Why does the same board sometimes take longer to start? Using a development board and public firmware, you could time each stage of startup across repeated runs and identify where the delay occurs.</p>
+<a href="/shecare#learning">Explore study support for women through SheCare →</a></div>
+</section>
 <section id="first-week">
 <div><small>Getting started</small><h2>Your first week</h2><p>Bring a question about the work you’re joining. Your host will walk you through a recent project and introduce you to the people behind it.</p><a href="https://hiring.airasilicon.in/joining">Read the joining guide ↗</a>@workshop</div>
 <ol class="week">

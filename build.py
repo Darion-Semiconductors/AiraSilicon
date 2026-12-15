@@ -325,10 +325,13 @@ careers_title = 'Careers at AiraSilicon'
 careers_intro = 'Explore our graduate trainee role in silicon verification and openings in FPGA verification, post-silicon validation and embedded firmware.'
 careers_nav = '<div class="actions"><a class="cta" href="#careers">View open roles ↓</a><a id="life" href="/life-at-airasilicon">Life at AiraSilicon →</a></div>'
 careers_body = hero('Open positions',careers_title,careers_intro,careers_nav,photo='careers')+jobs
+careers_body += split('Learning and support',
+    item('life-at-airasilicon#masters','Proposed master’s sponsorship','See how full-time engineers could combine work with postgraduate study.')+
+    item('shecare#learning','Professional development through SheCare','Explore course support for eligible women and the proposed additional study benefits.'))
 page('careers',careers_title,careers_intro,careers_body+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our field guides','Explore the kinds of problems we work on.')))
 contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form id="project"><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
 landing('contact','Contact AiraSilicon','Contact our engineering team in Hyderabad about a project, find billing details or get directions to T-Works. The inquiry form opens a draft in your email app.',contact)
-page('life-at-airasilicon','Life at AiraSilicon','See how AiraSilicon engineers investigate a board fault together, what to expect in your first week and where to start as a graduate trainee.',block('article',' class="life-story"').replace('@workshop',stock_photo('workshop')),'careers')
+page('life-at-airasilicon','Life at AiraSilicon','Explore your first week at AiraSilicon, see how engineers investigate a board fault and learn about proposed master’s sponsorship.',block('article',' class="life-story"').replace('@workshop',stock_photo('workshop')),'careers')
 page('womens-accommodation','Women’s Accommodation in Hyderabad','Learn about optional women’s accommodation in Hyderabad, including housing choices, rent subsidies, refundable deposit advances and relocation support.',Path('source/accommodation.tpl').read_text(),'careers')
 page('shecare','SheCare Support for Women in Engineering','Discover how AiraSilicon’s SheCare programme supports eligible women through housing, relocation, health, professional learning and daily travel.',Path('source/shecare.tpl').read_text(),'careers')
 for guide in guides[3:]:
