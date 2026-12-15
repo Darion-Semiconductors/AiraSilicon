@@ -3,6 +3,7 @@ import { copyFileSync, mkdirSync, rmSync, readFileSync, readdirSync } from 'node
 import { dirname, join } from 'node:path';
 
 const files = [
+  '1c62d9ede4d2418799e9a415a5661c49.txt',
   'llms.txt', 'home.md', '.well-known/mcp.json', '.well-known/mcp/server-card.json',
   'favicon.ico', 'robots.txt', 'sitemap.xml', 'site.css', 'site.js', 'logo.svg',
   'space-grotesk.woff2', 'inter.woff2', 'jetbrains-mono.woff2',

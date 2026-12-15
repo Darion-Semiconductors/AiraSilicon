@@ -65,6 +65,19 @@ for url, file in files.items():
     if url != base:
         assert current['breadcrumb']['itemListElement'][-1]['item']==url
     entity = current.get('mainEntity',{})
+    if file.stem.startswith('careers-'):
+        assert entity['@type']=='JobPosting' and entity['url']==url, file
+        assert entity['title']==one('<h1>(.*?)</h1>'), file
+        assert entity['hiringOrganization']['@id']==org['@id'], file
+        assert entity['jobLocation']['address']['addressCountry']=='IN', file
+        assert entity['employmentType']=='FULL_TIME' and 'Full-time' in html, file
+        posted = entity['datePosted']
+        assert date.fromisoformat(posted)<=date.today() and f'datetime="{posted}"' in html, file
+        visible = html.split('<main id="content">')[1].split('</main>')[0]
+        paragraphs = re.findall('<p>(.*?)</p>',entity['description'],re.S)
+        assert len(paragraphs)>=5 and all(p in visible for p in paragraphs), file
+    else:
+        assert 'JobPosting' not in html, file
     if entity.get('@type')=='ItemList':
         entries = entity['itemListElement']
         assert [e['position'] for e in entries]==list(range(1,len(entries)+1))

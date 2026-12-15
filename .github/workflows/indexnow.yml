@@ -1,0 +1,26 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['source/page-revisions.json']
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check generated pages
+        run: |
+          python3 build.py
+          python3 check_seo.py
+          git diff --exit-code
+          node publish.mjs
+      - name: Verify deployment and notify IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 indexnow.py "$BEFORE" --submit

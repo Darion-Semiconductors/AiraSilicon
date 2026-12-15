@@ -77,7 +77,7 @@ topics = {
     'insights':'Engineering Insights',
 }
 company = 'AiraSilicon is a semiconductor and systems engineering company in Hyderabad, India. We design digital circuits, develop firmware and test hardware.'
-def metadata(slug,title,description,url,group):
+def metadata(slug,title,description,url,group,job=None):
     topic = topics.get(slug,title)
     headline = topic if 'AiraSilicon' in topic else topic+' | AiraSilicon'
     org = {'@type':'Organization','@id':base+'#organization','logo':base+'logo.svg','description':company,'sameAs':[linkedin],'name':'AiraSilicon','url':base}
@@ -103,6 +103,16 @@ def metadata(slug,title,description,url,group):
         current['mainEntity']['mainEntityOfPage']={'@id':current['@id']}
         current['mainEntity']['author']={'@id':org['@id']}
         current['mainEntity']['dateModified']=article_dates[slug]
+    if job:
+        current['mainEntity'] = {
+            '@type':'JobPosting', '@id':url+'#job', 'url':url, 'title':title,
+            'hiringOrganization':{'@id':org['@id']},
+            'employmentType':'FULL_TIME',
+            'jobLocation':{'@type':'Place','address':{
+                '@type':'PostalAddress','addressLocality':'Hyderabad',
+                'addressRegion':'Telangana','addressCountry':'IN'}},
+            **job,
+        }
     if slug!='index':
         trail=[('Home',base)]
         if group:
@@ -116,10 +126,10 @@ def metadata(slug,title,description,url,group):
         url=url,kind='article' if group=='insights' else 'website',schema=data,
         )
 
-def page(slug, title, description, body, group=None):
+def page(slug, title, description, body, group=None, job=None):
     url = base + (slug if slug!='index' else '')
     pages.append(url)
-    head = metadata(slug,title,description,url,group)
+    head = metadata(slug,title,description,url,group,job)
     # Track substantive content and metadata, independent of deployment time.
     page_hashes[url] = hashlib.sha256((head + body).encode()).hexdigest()
     if slug == 'index':
@@ -314,6 +324,14 @@ split('Kickoff and review','<ol><li>Describe the next engineering decision and i
 about=block('section',' id="about"')
 landing('about','About AiraSilicon','Learn how AiraSilicon’s engineering team in Hyderabad, India reviews designs, tests hardware and handles confidentiality and intellectual property.',about+split('What goes into a technical review?', '<p>For a startup failure, a validation engineer records the board revision, firmware build and measured signals. A design reviewer checks the sequence against the device requirements. The handoff identifies the next measurement and who will make the release decision.</p>'+item('bring-up-log#trace','Read an illustrative lab report','Compare the evidence from a passing and a failed cold start.'))+split('How we work',item('capabilities','Semiconductor engineering services','Compare RTL verification, FPGA prototyping and post-silicon validation.')+item('solutions','Client partnerships','See how we organize a project and define ownership.')+item('careers','Join the team','Explore engineering roles.')))
 jobs=block('section',' id="careers"').replace('Build Real Hardware With Us.','Open engineering roles')
+# Earliest public website postings, including the original combined careers page.
+# Remove a closed role from both this mapping and the template's open vacancies.
+posted_dates = {
+    'fpga-verification': '2026-12-14',
+    'post-silicon-validation': '2026-12-14',
+    'embedded-firmware-test': '2026-12-14',
+    'graduate-silicon-verification': '2026-12-15',
+}
 # Keep the original fragment IDs for previously shared links.
 def role_page(match):
     anchor,name,intro,body,apply,email=match.groups()
@@ -330,7 +348,14 @@ def role_page(match):
         copy.append(f'<div id="{key}"{style}><h2>{heading}</h2>{paragraphs}</div>')
     actions=(f'<div class="actions"><a class="cta" href="{apply}">Apply for this role <i>↗</i></a>'
              f'<a href="{email}">Apply by email</a></div>')
-    mast=hero('Open role',name,intro,actions,'Careers')
+    posted = date.fromisoformat(posted_dates[anchor])
+    details = 'Hyderabad, Telangana, India · Full-time, permanent'
+    if anchor != 'graduate-silicon-verification':
+        details += ' · On-site · 4–8 years of experience'
+    facts = f'<p>{details}</p><p>Posted <time datetime="{posted}">{posted:%d %B %Y}</time></p>'
+    mast=hero('Open role',name,intro,facts+actions,'Careers')
+    job = {'datePosted':posted.isoformat(),
+           'description':f'<p>{intro}</p><p>{details}</p>'+body.strip()}
     article=(f'<div class="role-layout"><aside><small>On this page</small>'
              f'<nav aria-label="Job description">{"".join(menu)}</nav>'
              f'<a href="/careers#careers">← All openings</a></aside>'
@@ -339,11 +364,11 @@ def role_page(match):
              '</div></article></div>')
     page(slug,unescape(name),unescape(intro.split('. ')[0])+'.',mast+article+split('Explore the engineering work',
         item('about','About AiraSilicon','Learn how design, firmware and lab engineers review a hardware issue together.')+
-        item('capabilities','Engineering services','Follow a register write from simulation to a physical board.')),'careers')
+        item('capabilities','Engineering services','Follow a register write from simulation to a physical board.')),'careers',job=job)
     return (f'<div class="opening" id="{anchor}"><h3><a href="/{slug}">{name} ↗</a></h3>'
             f'<p>{intro}</p><a href="/{slug}">View job description →</a></div>')
 jobs,n_roles=re.subn(r'<details id="([^"]+)">\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*<div class="job-description">(.*?)</div>\s*<div class="actions"><a class="cta" href="([^"]+)">Apply online ↗</a>\s*<a href="([^"]+)">Apply by email ↗</a></div>\s*</details>',role_page,jobs,flags=re.S)
-assert n_roles==4
+assert n_roles == len(posted_dates)
 careers_title = 'Careers at AiraSilicon'
 careers_intro = 'Explore our graduate trainee role in silicon verification and openings in FPGA verification, post-silicon validation and embedded firmware.'
 careers_nav = '<div class="actions"><a class="cta" href="#careers">View open roles ↓</a><a href="https://hiring.airasilicon.in/track">My applications ↗</a><a id="life" href="/life-at-airasilicon">Life at AiraSilicon →</a></div>'
