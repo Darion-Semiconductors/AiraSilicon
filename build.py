@@ -198,10 +198,13 @@ guides=[
 ('Trace a gap to a requirement','Suppose the coverage report shows no stalled reads during a burst. Check whether the interface specification allows that combination and whether the monitor samples the stall before or after the transfer completes.'),
 ('Separate stimulus from observation','Look for a matching transaction in a waveform. If the transaction occurred, inspect sampling conditions. If it never occurred, review constraints and sequences before adding more random seeds.'),
 ('Document the decision','Record the requirement, coverage point, seed, waveform and owner. For an unreachable case, attach the rationale and reviewer approval. For a missing test, keep the case open until a regression confirms it.')]),
-('bring-up-log','What belongs in a board bring-up log?','A board bring-up log records hardware and firmware revisions, test conditions, time-aligned traces and the first difference between passing and failing runs.',2,[
-('Identify the setup','Record the board serial number and revision, silicon stepping, firmware build, boot source and connected peripherals. Distinguish a cold start from a reset with power still applied.'),
-('Align the evidence','Choose a shared event such as reset release. Save the scope capture and serial log against the same run ID. Label each trace with its signal name, units and time reference.'),
-('Compare a pass and a failure','Keep both records. If the first difference is a missing clock before firmware starts, flag that observation separately from any proposed cause. Change one condition per repeat and log the result.')])]
+('bring-up-log','How to log an intermittent boot failure','Use a board bring-up log to compare power, reset and UART timing across cold starts. The CSV template includes a passing run and a failed run.',2,[
+('Define a passing boot','Pick a milestone you can observe at the bench. In this illustrative test, the bootloader must send the first byte of its banner within 500 ms of reset release. A pass confirms that the board reached this checkpoint. The operating system and peripherals need separate checks.'),
+('Record the bench setup','Give each power cycle a run ID. Record the board revision and serial number, silicon stepping, boot source and firmware build. Include the supply voltage, current limit, attached probes and debugger state. For cold starts, record the power-off interval and check that the relevant rails discharge before reapplying power. Log warm resets separately.'),
+('Capture the sequence before reset','Trigger the oscilloscope on the rising input supply at the same threshold for both runs. In this example, time zero is the 5 V input crossing 2.5 V. Capture power-good (PGOOD), active-low reset (RESET_N) and UART TX on the same timebase. Save the waveform and serial log under the run ID. Use the waveform to time the first byte. A host terminal can buffer incoming data.'),
+('Compare the two cold starts','In run B01, PGOOD rises at 8 ms and RESET_N rises at 12 ms. The first banner byte appears at 54 ms, 42 ms after reset release. In B02, reset still releases at 12 ms, but PGOOD rises at 15 ms. UART TX stays idle for the full 500 ms after reset release.'),
+('Check the reset margin','Subtract the PGOOD timestamp from the reset release timestamp. The margin changes from +4 ms to −3 ms. On B02, reset releases while PGOOD is still low. Check the board schematic and device timing requirements to see which rails PGOOD covers and when reset may release. The two captures alone cannot establish why the boot failed.'),
+('Plan the next capture','Probe the monitored rail alongside PGOOD and RESET_N. Repeat the cold start with the same supply settings and off-time. Record when the rail enters its specified range and when PGOOD asserts. This separates a slow voltage ramp from a delay in the power-good signal. Keep every run and report the failure count against the total attempts.')])]
 guides.extend([
     ('ready-valid-stalls', 'How to check ready/valid stalls in RTL',
      'Trace a stalled transaction cycle by cycle. Use a CSV worksheet to distinguish a changing payload from a monitor that counts the same transfer twice.', 1, [
@@ -239,9 +242,10 @@ worksheets = {
         'BUS-07,Read stall during burst,173,wave-173,Monitor missed stall,Check sampling event,Verification lead,Design lead,Open'),
     'bring-up-log': (
         'Board bring-up log template',
-        'Log each boot separately. These two example runs share a setup and time reference. The missing serial message narrows the investigation but does not establish the cause.',
-        'Run ID,Board,Silicon,Firmware,Boot mode,Time reference,Scope capture,Serial log,Observation,Outcome',
-        'B01,Rev A unit 2,A1,fw-12,Cold,Reset release,B01.wfm,B01.log,Boot message at 42 ms,Pass\nB02,Rev A unit 2,A1,fw-12,Cold,Reset release,B02.wfm,B02.log,No message within 500 ms,Fail')
+        'Use one row per power cycle. All event times are in milliseconds from the input trigger. Replace the illustrative values with your measurements. If an edge never appears, record the observation window instead of entering zero.',
+        'Run ID,Board,Silicon,Firmware,Boot source,Start,Supply,Debugger,Trigger,Probes,PGOOD rise (ms),RESET_N rise (ms),Reset margin (ms),First banner byte (ms),Pass criterion,Outcome,Scope capture,Serial log,Next check',
+        'B01,Rev A SN002,A1,fw-12,QSPI,Cold after 10 s off,5 V / 2 A limit,Detached,VIN rising through 2.5 V,VIN / PGOOD / RESET_N / UART TX,8,12,4,54,Banner starts within 500 ms of reset release,Pass,B01.wfm,B01.log,Repeat cold start with same setup\n'
+        'B02,Rev A SN002,A1,fw-12,QSPI,Cold after 10 s off,5 V / 2 A limit,Detached,VIN rising through 2.5 V,VIN / PGOOD / RESET_N / UART TX,15,12,-3,TX idle through 512 ms,Banner starts within 500 ms of reset release,Fail,B02.wfm,B02.log,Capture monitored rail alongside PGOOD and RESET_N')
 }
 
 def worksheet(slug):
@@ -283,7 +287,10 @@ def publish_guide(slug,title,desc,i,steps):
     for n,(heading,copy) in enumerate(steps,1):
         body+=split(heading,f'<p>{copy}</p>',f'0{n}')
     body+='<div id="worksheet">'+worksheet(slug)+'</div>'
-    body+=split('Related reading',item(*services[i][:3])+item(*guides[(i+1)%len(guides)][:3]))
+    related = guides[(i+1)%len(guides)]
+    if slug == 'bring-up-log':
+        related = next(g for g in guides if g[0] == 'boot-time-measurement')
+    body+=split('Related reading',item(*services[i][:3])+item(*related[:3]))
     page(slug,title,desc,'<article>'+body+'</article>','insights')
 for guide in guides[:3]:
     publish_guide(*guide)

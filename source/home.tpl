@@ -198,7 +198,7 @@
 <details open><summary>Firmware</summary><p>“Did we ask for data too early?”</p><p>Mark the first read in the firmware log. On both runs the driver waits the same amount of time after reset. The missing detail is whether the sensor was ready when that wait ended.</p></details>
 <details><summary>Validation</summary><p>“What happened before the first read?”</p><p>Trigger the scope on reset release and capture the ready signal alongside the bus transaction. On the stalled run, the read begins just before the device signals that it is ready.</p></details>
 <details><summary>Design verification</summary><p>“Can we make that timing happen again?”</p><p>Vary the ready delay in simulation. Check that the controller waits for readiness and reports a timeout if the device stays silent. Save both cases so the next design change exercises them again.</p></details>
-<a href="/bring-up-log">See how to record a bench investigation →</a>
+<a href="/bring-up-log">Compare two cold starts in the board bring-up log →</a>
 </div>
 </section>
 <section id="relocation">
