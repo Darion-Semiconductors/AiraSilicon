@@ -71,7 +71,7 @@ topics = {
     'lab':'Post-Silicon Validation & Board Bring-Up',
     'insights':'Semiconductor and Systems Engineering Insights',
 }
-company = 'AiraSilicon is a semiconductor and systems engineering company in India supporting digital design, embedded firmware, prototyping and hardware testing.'
+company = 'AiraSilicon is a semiconductor and systems engineering company in Hyderabad, India. We design digital circuits, develop firmware and test hardware.'
 def metadata(slug,title,description,url,group):
     topic = topics.get(slug,title)
     headline = topic if 'AiraSilicon' in topic else topic+' | AiraSilicon'
@@ -83,8 +83,6 @@ def metadata(slug,title,description,url,group):
     kind = {'about':'AboutPage','contact':'ContactPage','insights':'CollectionPage','capabilities':'CollectionPage'}.get(slug,'WebPage')
     current = {'@type':kind,'@id':url+'#page','url':url,'name':headline,'description':description,'isPartOf':{'@id':site['@id']}}
     current['inLanguage']='en'
-    if slug == 'about':
-        current['mainEntity'] = {'@id': org['@id']}
     if slug in ('capabilities','insights'):
         entries = services if slug=='capabilities' else articles
         current['mainEntity']={'@type':'ItemList','itemListElement':[
@@ -246,7 +244,12 @@ home+=split('Engineering insights',library,'Technical articles')+split('Work wit
 page('index','AiraSilicon',company,home)
 def landing(slug,title,desc,content):
     page(slug,title,desc,hero(slug.title(),title,desc,photo=slug if slug in photos else None)+content)
-landing('capabilities','Semiconductor engineering services','Compare FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams by scope and deliverables.',split('Our services',catalog)+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
+service_choices = split('Where should we investigate a failed register write?',
+    item('rtl','The write fails in simulation','Use RTL verification to check whether the controller accepts a write during reset and when the register should change.')+
+    item('fpga','The driver needs a hardware target','Run the driver on an FPGA prototype and compare the bus transactions with the simulated sequence before silicon arrives.')+
+    item('lab','Only the physical board fails','During board bring-up, capture the reset signal and clock alongside the first firmware access. Compare a passing boot with a failed one.'),
+    'Illustrative example')
+landing('capabilities','Semiconductor engineering services','Compare FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams by scope and deliverables.',split('Our services',catalog)+service_choices+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
 landing('insights','Engineering insights','Technical articles from AiraSilicon on driver integration, RTL verification and system behavior during board bring-up.',split('Design and validation',library))
 for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     source=block('details',f' id="{slug}"')
@@ -286,7 +289,7 @@ split('Milestone delivery','<p>Choose this model when you can define a testable 
 split('Dedicated team','<p>Choose this model when multiple releases share a changing backlog. Your technical lead sets priorities and our engineers track progress, blockers and test results in your team’s tools.</p>'+item(*services[3][:3]))+
 split('Kickoff and review','<ol><li>Describe the next engineering decision and its deadline.</li><li>Agree on confidentiality, access boundaries, deliverables and ownership before sharing design files.</li><li>Review the first test evidence together and agree on the next milestone.</li></ol>'+cta()))
 about=block('section',' id="about"')
-landing('about','About AiraSilicon','Based in India, AiraSilicon works with product teams from the first digital designs through firmware integration and testing on physical hardware.',about+split('What goes into a technical review?', '<p>For a startup failure, a validation engineer records the board revision, firmware build and measured signals. A design reviewer checks the sequence against the device requirements. The handoff identifies the next measurement and who will make the release decision.</p>'+item('bring-up-log#trace','Read an illustrative lab report','Compare the evidence from a passing and a failed cold start.'))+split('How we work',item('solutions','Client partnerships','See how we organize a project and define ownership.')+item('careers','Join the team','Explore engineering roles.')))
+landing('about','About AiraSilicon','Learn how AiraSilicon’s engineering team in Hyderabad, India reviews designs, tests hardware and handles confidentiality and intellectual property.',about+split('What goes into a technical review?', '<p>For a startup failure, a validation engineer records the board revision, firmware build and measured signals. A design reviewer checks the sequence against the device requirements. The handoff identifies the next measurement and who will make the release decision.</p>'+item('bring-up-log#trace','Read an illustrative lab report','Compare the evidence from a passing and a failed cold start.'))+split('How we work',item('capabilities','Semiconductor engineering services','Compare RTL verification, FPGA prototyping and post-silicon validation.')+item('solutions','Client partnerships','See how we organize a project and define ownership.')+item('careers','Join the team','Explore engineering roles.')))
 jobs=block('section',' id="careers"').replace('Build Real Hardware With Us.','Open engineering roles')
 # Keep the original fragment IDs for previously shared links.
 def role_page(match):
@@ -311,7 +314,9 @@ def role_page(match):
              f'<article>{"".join(copy)}<div class="role-end">{actions}'
              '<p>Sign in with your email to apply and track your application. You can attach a PDF résumé up to 2 MB.</p>'
              '</div></article></div>')
-    page(slug,unescape(name),unescape(intro.split('. ')[0])+'.',mast+article,'careers')
+    page(slug,unescape(name),unescape(intro.split('. ')[0])+'.',mast+article+split('Explore the engineering work',
+        item('about','About AiraSilicon','Learn how design, firmware and lab engineers review a hardware issue together.')+
+        item('capabilities','Engineering services','Follow a register write from simulation to a physical board.')),'careers')
     return (f'<div class="opening" id="{anchor}"><h3><a href="/{slug}">{name} ↗</a></h3>'
             f'<p>{intro}</p><a href="/{slug}">View job description →</a></div>')
 jobs,n_roles=re.subn(r'<details id="([^"]+)">\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*<div class="job-description">(.*?)</div>\s*<div class="actions"><a class="cta" href="([^"]+)">Apply online ↗</a>\s*<a href="([^"]+)">Apply by email ↗</a></div>\s*</details>',role_page,jobs,flags=re.S)

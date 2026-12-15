@@ -56,7 +56,7 @@
 <div class="intro">
 <small>SEMICONDUCTOR &amp; SYSTEMS ENGINEERING</small>
 <h1>From chip<br> design to<br> <span>working systems.</span></h1>
-<p>AiraSilicon is a semiconductor and systems engineering company in India. We design digital circuits, develop embedded firmware and test how they work together on hardware.</p>
+<p>AiraSilicon is a semiconductor and systems engineering company in Hyderabad, India. We design and verify digital circuits, write embedded firmware and test both on hardware.</p>
 <div class="actions">
 <a class="cta" href="/contact">Contact Us <i>→</i>
 </a>
