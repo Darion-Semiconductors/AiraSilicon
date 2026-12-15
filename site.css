@@ -304,3 +304,8 @@ section p a[href*="#worksheet"]{display:inline;font:inherit;text-decoration:unde
 .trace th,.trace td{text-align:left;vertical-align:top;padding:12px 6px;border-bottom:var(--line);overflow-wrap:anywhere}
 .trace th:first-child{width:38%}
 .trace thead{color:var(--blue)}
+
+#monitor-study>div{min-width:0}
+#monitor-study pre{overflow:auto;background:#f1f5fb;padding:16px;font:13px/1.65 Mono,monospace}
+#monitor-study code{font-family:Mono,monospace}
+#project #draft-inquiry{text-decoration:underline;text-underline-offset:.18em}

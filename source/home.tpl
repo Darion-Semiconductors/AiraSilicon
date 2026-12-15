@@ -338,11 +338,11 @@ Telangana 500081, India</p>
 </div>
 </div>
 <form>
-<label>Full name<input required autocomplete="name" name="Full Name" type="text" pattern=".*\S.*">
+<label>Full name<input required maxlength="100" autocomplete="name" name="Full Name" type="text" pattern=".*\S.*">
 </label>
-<label>Email<input required name="Email" type="email" id="email" autocomplete="email" pattern=".+@.+[.].+">
+<label>Email<input required name="Email" type="email" id="email" maxlength="254" autocomplete="email" pattern=".+@.+[.].+">
 </label>
-<label>Company or organisation (optional)<input autocomplete="organization" name="Company / Entity" type="text" pattern=".*\S.*">
+<label>Company or organisation (optional)<input maxlength="150" autocomplete="organization" name="Company / Entity" type="text" pattern=".*\S.*">
 </label>
 <label>Project area<select name="Scope" id="scope">
 <option>FPGA Prototyping & Emulation</option>
@@ -352,14 +352,15 @@ Telangana 500081, India</p>
 <option>General Partnership Inquiry</option>
 </select>
 </label>
-<label>Project details (optional)<textarea rows="4" name="Project" placeholder="Project goals, current challenges and target timeline">
+<label>Project details (optional)<textarea rows="4" maxlength="4000" name="Project" placeholder="Project goals, current challenges and target timeline">
 </textarea>
 </label>
 <div class="actions">
-<button class="cta" type="submit" disabled>Create email draft <i>↗</i></button>
+<button class="cta" type="submit" disabled>Send inquiry <i>→</i></button>
+<button type="button" id="draft-inquiry" disabled>Create email draft</button>
 <button type="button" id="copy-inquiry" disabled>Copy inquiry</button>
 </div>
-<p role="status">Review and send the draft in your email app, or copy your inquiry into webmail.</p>
+<p role="status">Send directly to contact@airasilicon.in, or create a draft to review in your email app.</p>
 <label hidden id="manual-copy">Select and copy your inquiry<textarea rows="8" readonly></textarea></label>
 <noscript>Email your inquiry directly to contact@airasilicon.in.</noscript>
 </form>
@@ -408,7 +409,7 @@ Telangana 500081, India</p>
 <div><h3>Website visits</h3>
 <p>This site uses locally hosted fonts and images. The pages contain no advertising pixels or analytics scripts. Our hosting provider, Vercel, receives browser requests to deliver the site.</p></div>
 <div><h3>Project inquiries</h3>
-<p>Creating a draft passes your name, email address, selected service and any company or project details you enter to your email app. The website does not save these entries. Copy inquiry puts the same details on your device’s clipboard. Review the message before sending it.</p></div>
+<p>Send inquiry uses Vercel and Mailjet to email your details to our engineering inbox. We keep temporary request counts using a hashed network identifier to limit spam. Creating a draft passes your name, email address, selected service and any company or project details you enter to your email app. Your inquiry is not saved in the application database. Copy inquiry puts the same details on your device’s clipboard. Review the message before sending it.</p></div>
 <div><h3>Job applications</h3>
 <p>You can apply online or by email. The hiring portal uses email verification and stores application records. Hiring staff can also register applications received by email. Leave out confidential project material.</p>
 <p><a href="https://hiring.airasilicon.in/privacy">Read the applicant privacy notice →</a></p>

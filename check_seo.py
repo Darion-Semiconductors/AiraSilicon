@@ -1,6 +1,7 @@
 """Offline regression checks for generated AiraSilicon pages."""
 import json
 import re
+from source.handshake import compare
 from html import unescape
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -127,3 +128,9 @@ homepage = Path('index.html').read_text().split('<main id="content">')[1]
 intro = homepage.split('<div id="capabilities">')[0]
 for destination in ('capabilities', 'insights', 'careers', 'about', 'contact'):
     assert f'href="/{destination}"' in intro, destination
+
+assert compare() == (256,255,247), 'Recheck the transaction monitor results'
+study = Path('ready-valid-stalls.html').read_text()
+assert 'id="monitor-study"' in study
+assert unescape(study.split('<pre tabindex="0" aria-label="Python experiment source"><code>')[1].split('</code>')[0]) == Path('source/handshake.py').read_text()
+assert '<td>1</td><td>255</td>' in study and '<td>9</td><td>247</td>' in study

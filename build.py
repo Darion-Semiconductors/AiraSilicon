@@ -208,8 +208,8 @@ articles = [
         ('Which rail matters?', 'An aggregate PGOOD signal can include a peripheral supply that the processor does not need at reset. The relevant comparison is between the processor’s documented supply and clock requirements and the signals at its pins. Probing the rail alongside its supervisor output separates a late voltage ramp from a delayed indication.'),
         ('Where the boot path diverges', 'If the required rails and clock meet specification, boot-source traffic becomes the next useful observation. On a board configured for external flash, a chip-select pulse followed by repeated reads points to a different investigation from a bus that never leaves idle. A decode of the command and address helps locate the last transaction shared by both runs.'),
         ('Evidence for a board change', 'Before changing the reset circuit, repeat the cold starts with a controlled reset delay and the same power-off interval. Record failures per attempt for each setting, board revision and firmware build. A delay that improves boot reliability narrows the timing window. A design change still needs a measured margin against the device limits across the intended operating conditions.')]),
-    ('ready-valid-stalls', 'Data integrity under backpressure',
-     'When an RTL scoreboard reports a duplicate word during a stall, the fault may lie in the sender or the monitor. The acceptance edge separates the two cases.', 1, [
+    ('ready-valid-stalls', 'Ready/valid monitoring under backpressure',
+     'Run a Python experiment with 256 ready patterns to see when a transaction monitor duplicates transfers or drops identical words.', 1, [
         ('The transaction boundary', 'For a synchronous ready/valid channel with a stable payload requirement, a transfer occurs on each rising edge where both signals are high. Once valid is asserted, the sender holds the word and its associated control fields until acceptance. A checker needs to observe stalled cycles even though the scoreboard receives no new transaction.'),
         ('One word, three samples', 'In an illustrative trace, the sender presents 0x35 with valid high on edges 10, 11 and 12. Ready is low for the first two edges and high on the third. A monitor that publishes a word whenever valid is high queues three entries. The receiver accepts one.'),
         ('A defect the word count misses', 'Now suppose the payload changes to 0x36 on edge 12. The transfer count is still one. A stability assertion that checks only cycles with ready low misses the change at acceptance. The obligation from edge 11 extends through edge 12 and includes sideband fields such as byte enables and the end-of-packet flag.'),
@@ -257,6 +257,8 @@ for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     heading,decision=handoffs[slug]
     evidence=['prototype-plan','coverage-review','bring-up-log#trace','boot-time-measurement'][i]
     body+=split(heading,f'<p>{decision}</p><a href="/{evidence}">Examine the engineering example →</a>','Illustrative deliverable')
+    if slug=='rtl':
+        body+=split('Verification experiment',item('ready-valid-stalls#monitor-study','Compare two transaction monitors','Run a Python model across 256 backpressure patterns.'))
     body+=split('Start a conversation',f'<p>Include these details in your inquiry.</p><p>{inputs}</p>'+cta(i))
     related = [2,0,3,1][i]
     resource = item('solutions','Engagement models','Plan responsibilities and delivery milestones.') if i<3 else item('insights','Engineering articles','See examples of technical decisions across disciplines.')
@@ -269,6 +271,9 @@ def publish_article(slug,title,desc,i,sections):
         body+=split(heading,f'<p>{copy}</p>')
         if slug=='bring-up-log' and heading=='Reset releases before power-good':
             body+=Path('source/cold-start.tpl').read_text()
+    if slug=='ready-valid-stalls':
+        code=escape(Path('source/handshake.py').read_text())
+        body+=Path('source/monitor-study.tpl').read_text().replace('@source',code)
     body+=split('Question for the review',f'<p>{article_checks[slug]}</p>')
     related = next(a for a in articles if a[3] == i and a[0] != slug) if i else articles[2]
     body+=split('Related reading',item(*services[i][:3])+item(*related[:3]))
@@ -321,7 +326,7 @@ careers_body += split('Learning and support',
 page('careers',careers_title,careers_intro,careers_body+split('What to include','<p>Choose a hardware problem you can discuss publicly. Describe the symptom, the evidence you collected and how you verified your fix. Leave out proprietary designs and client data.</p>'+item('insights','Read our engineering articles','Explore the kinds of problems we work on.')))
 contact=block('section',' id="contact"').replace("Let's Build & Validate Together.",'Project inquiries').replace('<form>','<form id="project"><p>Please leave confidential design files and proprietary specifications out of your first message.</p>')
 contact_nav = '<div class="actions"><a class="cta" href="#project">Write an inquiry ↓</a><a href="#billing">Billing ↓</a><a href="/careers">Careers →</a></div>'
-contact_intro = 'Reach the engineering team in Hyderabad, ask about billing or find T-Works. Create an email draft or copy your project inquiry into webmail.'
+contact_intro = 'Reach the engineering team in Hyderabad, ask about billing or find T-Works. Send a project inquiry directly or prepare an email draft.'
 page('contact','Contact AiraSilicon',contact_intro,hero('Contact','Contact AiraSilicon',contact_intro,contact_nav)+contact)
 page('life-at-airasilicon','Life at AiraSilicon','Explore your first week at AiraSilicon, see how engineers investigate a board fault and learn about proposed master’s sponsorship.',block('article',' class="life-story"').replace('@workshop',stock_photo('workshop')),'careers')
 page('womens-accommodation','Women’s Accommodation in Hyderabad','Learn about optional women’s accommodation in Hyderabad, including housing choices, rent subsidies, refundable deposit advances and relocation support.',Path('source/accommodation.tpl').read_text(),'careers')

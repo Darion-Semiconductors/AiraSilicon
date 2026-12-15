@@ -76,8 +76,51 @@ if (inquiry && scope) {
     manual.querySelector('textarea').value = ''
     status.textContent = 'Review your inquiry before sending it.'
   })
-  inquiry.onsubmit = event => {
+  const send = inquiry.querySelector('button[type="submit"]')
+  const draft = inquiry.querySelector('#draft-inquiry')
+  const value = key => inquiry.elements.namedItem(key).value.trim()
+  let sending = false
+  inquiry.addEventListener('input', () => { if (!sending) send.disabled = false })
+  inquiry.onsubmit = async event => {
     event.preventDefault()
+    if (sending || send.disabled) return
+    const payload = {name:value('Full Name'), email:value('Email'), company:value('Company / Entity'),
+      area:scope.value, project:value('Project')}
+    if (!payload.name) return
+    sending = true
+    const fields = [...inquiry.elements]
+    fields.forEach(field => field.disabled = true)
+    status.textContent = 'Sending your inquiry…'
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 25000)
+    let accepted = false
+    try {
+      const response = await fetch('https://hiring.airasilicon.in/api/inquiry', {
+        method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit',
+        body:JSON.stringify(payload), signal:controller.signal
+      })
+      if (response.status === 429) {
+        status.textContent = 'Direct sending is temporarily limited. Use Create email draft or try again later.'
+      } else if (response.status === 400) {
+        status.textContent = 'Check your name and email address, or use Create email draft.'
+      } else {
+        if (!response.ok) throw Error()
+        const result = await response.json()
+        if (!result.accepted || !result.reference) throw Error()
+        accepted = true
+        status.textContent = 'Our email service accepted your inquiry for delivery. Reference ' + result.reference + '.'
+      }
+    } catch {
+      status.textContent = 'We couldn’t confirm delivery. Your details are still here. You can use Create email draft or Copy inquiry.'
+    } finally {
+      clearTimeout(timer)
+      fields.forEach(field => field.disabled = false)
+      send.disabled = accepted
+      sending = false
+    }
+  }
+  draft.onclick = () => {
+    if (!inquiry.reportValidity()) return
     const url = 'mailto:' + recipient + '?subject=' + encodeURIComponent(scope.value) + '&body=' + encodeURIComponent(body())
     if (url.length > 1900) {
       status.textContent = 'This draft may be too long for an email link. Use Copy inquiry and send it to ' + recipient + '.'
@@ -101,7 +144,7 @@ if (inquiry && scope) {
       status.textContent = 'Copy the selected text and send it to ' + recipient + '.'
     }
   }
-  inquiry.querySelector('button[type="submit"]').disabled = copy.disabled = false
+  send.disabled = draft.disabled = copy.disabled = false
 }
 
 // Preserve bookmarks from the original single-page site.
