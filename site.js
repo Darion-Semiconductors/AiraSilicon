@@ -64,13 +64,13 @@ function reveal() {
 }
 window.onhashchange = reveal
 reveal()
-const inquiry = document.querySelector('#project')
+const inquiry = document.querySelector('form#project')
 if (inquiry && scope) {
   const status = inquiry.querySelector('[role="status"]')
   const manual = inquiry.querySelector('#manual-copy')
   const copy = inquiry.querySelector('#copy-inquiry')
   const recipient = 'contact@airasilicon.in'
-  const body = () => Array.from(new FormData(inquiry), ([key, value]) => key + ': ' + value.trim()).join('\n')
+  const body = () => Array.from(new FormData(inquiry)).filter(([,value]) => value.trim()).map(([key, value]) => key + ': ' + value.trim()).join('\n')
   inquiry.addEventListener('input', () => {
     manual.hidden = true
     manual.querySelector('textarea').value = ''

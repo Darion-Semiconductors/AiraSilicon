@@ -171,8 +171,8 @@
 <p>We can take responsibility for a specific milestone or join your team across multiple releases. In either case, we document what we tested, what we learned and what still needs attention.</p>
 <details id="leadership">
 <summary>Technical Leadership Team</summary>
-<p>Managing Proprietor / Founder: Dedicated VLSI and hardware operations lead driving company strategy, commercial governance, and client engagements. Oversees lab asset acquisition, quality protocols, and contractual execution.</p>
-<p>Engineering & Verification Lead: Systems architect directing UVM testbench execution, FPGA mapping pipelines, and hardware laboratory safety. Ensures all delivered bitstreams and validation matrices meet customer acceptance criteria.</p>
+<p>The founder leads client discussions and agrees on project scope, equipment needs and delivery responsibilities.</p>
+<p>The engineering and verification lead reviews testbench results, FPGA builds and lab measurements against the agreed acceptance criteria. The review identifies any open issues and the evidence needed to close them.</p>
 </details>
 </div>
 </section>
@@ -338,13 +338,13 @@ Telangana 500081, India</p>
 </div>
 </div>
 <form>
-<label>Full Name<input required name="Full Name" type="text" pattern=".*\S.*">
+<label>Full name<input required autocomplete="name" name="Full Name" type="text" pattern=".*\S.*">
 </label>
 <label>Email<input required name="Email" type="email" id="email" autocomplete="email" pattern=".+@.+[.].+">
 </label>
-<label>Company / Entity<input required name="Company / Entity" type="text" pattern=".*\S.*">
+<label>Company or organisation (optional)<input autocomplete="organization" name="Company / Entity" type="text" pattern=".*\S.*">
 </label>
-<label>Scope of Engagement<select name="Scope" id="scope">
+<label>Project area<select name="Scope" id="scope">
 <option>FPGA Prototyping & Emulation</option>
 <option>RTL Design & UVM Verification</option>
 <option>Post-Silicon Validation & Benchtop Bring-Up</option>
@@ -352,7 +352,7 @@ Telangana 500081, India</p>
 <option>General Partnership Inquiry</option>
 </select>
 </label>
-<label>Project Specifications<textarea rows="4" name="Project" placeholder="Project goals, current challenges and target timeline">
+<label>Project details (optional)<textarea rows="4" name="Project" placeholder="Project goals, current challenges and target timeline">
 </textarea>
 </label>
 <div class="actions">
@@ -408,7 +408,7 @@ Telangana 500081, India</p>
 <div><h3>Website visits</h3>
 <p>This site uses locally hosted fonts and images. The pages contain no advertising pixels or analytics scripts. Our hosting provider, Vercel, receives browser requests to deliver the site.</p></div>
 <div><h3>Project inquiries</h3>
-<p>Creating a draft passes your name, email address, company, selected service and project notes to your email app. The website does not save these entries. Copy inquiry puts the same details on your device’s clipboard. Review the message before sending it.</p></div>
+<p>Creating a draft passes your name, email address, selected service and any company or project details you enter to your email app. The website does not save these entries. Copy inquiry puts the same details on your device’s clipboard. Review the message before sending it.</p></div>
 <div><h3>Job applications</h3>
 <p>You can apply online or by email. The hiring portal uses email verification and stores application records. Hiring staff can also register applications received by email. Leave out confidential project material.</p>
 <p><a href="https://hiring.airasilicon.in/privacy">Read the applicant privacy notice →</a></p>
