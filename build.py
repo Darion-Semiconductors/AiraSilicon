@@ -12,7 +12,8 @@ from html import escape, unescape
 copyfile('brand/icons/favicon.ico', 'favicon.ico')
 
 linkedin = 'https://www.linkedin.com/company/airasilicon/'
-template = Path('source/home.tpl').read_text().replace(' id=""','').replace('@linkedin', linkedin)
+github = 'https://github.com/AiraSilicon'
+template = Path('source/home.tpl').read_text().replace(' id=""','').replace('@linkedin', linkedin).replace('@github', github)
 def block(tag, key=''):
     return re.search(f'<{tag}{key}>.*?</{tag}>', template, re.S)[0]
 
@@ -81,7 +82,7 @@ company = 'AiraSilicon is a semiconductor and systems engineering company in Hyd
 def metadata(slug,title,description,url,group,job=None):
     topic = topics.get(slug,title)
     headline = topic if 'AiraSilicon' in topic else topic+' | AiraSilicon'
-    org = {'@type':'Organization','@id':base+'#organization','logo':base+'logo.svg','description':company,'sameAs':[linkedin],'name':'AiraSilicon','url':base}
+    org = {'@type':'Organization','@id':base+'#organization','logo':base+'logo.svg','description':company,'sameAs':[linkedin, github],'name':'AiraSilicon','url':base}
     org['email']='contact@airasilicon.in'
     org['address']={'@type':'PostalAddress','addressLocality':'Hyderabad','addressRegion':'Telangana',
                     'streetAddress':'T-Works, Plots 1/D, 1/E, 1/F, Survey No. 83/1, Raidurgam, Ranga Reddy District',
@@ -280,7 +281,17 @@ service_choices = split('Where should we investigate a failed register write?',
     item('lab','Only the physical board fails','During board bring-up, capture the reset signal and clock alongside the first firmware access. Compare a passing boot with a failed one.'),
     'Illustrative example')
 landing('capabilities','Engineering capabilities','Compare embedded firmware development, FPGA prototyping, RTL verification, post-silicon validation and dedicated engineering teams.',split('Our services',catalog)+service_choices+split('Choosing a starting point',item('solutions','Compare project options','Match a delivery model to your next milestone.')))
-landing('insights','Engineering insights','Technical articles from AiraSilicon on driver integration, RTL verification and system behavior during board bring-up.',split('Design and validation',library))
+examples = [
+    ('rtl-verification', 'Check a ready/valid monitor', 'Run SystemVerilog assertions across 256 backpressure patterns and compare two Python monitors.'),
+    ('fpga-prototyping', 'Trace an FPGA interrupt', 'Simulate an interrupt while masked and test what happens when a new event coincides with a clear.'),
+    ('embedded-firmware', 'Test a sensor driver in C', 'Use a simulated peripheral to check whether a sample arriving on the last allowed poll is accepted.'),
+    ('silicon-validation', 'Measure boot latency with Python', 'Compare synthetic boot captures and report timeouts separately from successful runs.'),
+]
+example_links = ''.join(
+    f'<a class="item" href="{github}/{repo}"><div><h3>{label}</h3><p>{summary}</p></div><i aria-hidden="true">↗</i></a>'
+    for repo,label,summary in examples)
+example_intro = f'<p>Each repository includes tests you can run without a board.</p><a class="resource-link" href="{github}">Browse AiraSilicon on GitHub ↗</a>'
+landing('insights','Engineering insights','Technical articles from AiraSilicon on driver integration, RTL verification and system behavior during board bring-up.',split('Design and validation',library)+split('Run the engineering examples',example_intro+example_links))
 for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     source=block('details',f' id="{slug}"')
     output=source.split('Deliverables: ')[1].split('</p>')[0]
@@ -308,7 +319,7 @@ def publish_article(slug,title,desc,i,sections):
             body+=Path('source/cold-start.tpl').read_text()
     if slug=='ready-valid-stalls':
         code=escape(Path('source/handshake.py').read_text())
-        body+=Path('source/monitor-study.tpl').read_text().replace('@source',code)
+        body+=Path('source/monitor-study.tpl').read_text().replace('@source',code).replace('@github',github)
     body+=split('Question for the review',f'<p>{article_checks[slug]}</p>')
     related = next(a for a in articles if a[3] == i and a[0] != slug) if i else articles[2]
     body+=split('Related reading',item(*services[i][:3])+item(*related[:3]))
@@ -405,6 +416,7 @@ Path('robots.txt').write_text(f'User-agent: *\nContent-Signal: search=yes, ai-tr
 def markdown_links(items):
     return '\n'.join(f'- [{title}]({base}{slug}) — {desc}' for slug,title,desc,*_ in items)
 
+example_guide = '\n'.join(f'- [{title}]({github}/{repo}) — {summary}' for repo,title,summary in examples)
 guide = f"""# AiraSilicon
 
 > {company}
@@ -413,6 +425,7 @@ guide = f"""# AiraSilicon
 
 - [Homepage]({base})
 - [About AiraSilicon]({base}about)
+- [AiraSilicon on GitHub]({github})
 - [Engagement models]({base}solutions)
 - [Contact the engineering team]({base}contact) or email [contact@airasilicon.in](mailto:contact@airasilicon.in).
 - [Careers and current openings]({base}careers)
@@ -424,6 +437,10 @@ guide = f"""# AiraSilicon
 ## [Engineering insights]({base}insights)
 
 {markdown_links(articles)}
+
+## Runnable engineering examples
+
+{example_guide}
 """
 Path('llms.txt').write_text(guide)
 Path('home.md').write_text(guide.replace('# AiraSilicon\n', '# AiraSilicon — Semiconductor and systems engineering\n'))

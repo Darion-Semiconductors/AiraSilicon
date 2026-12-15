@@ -20,6 +20,8 @@ urls = {node.text for node in locations}
 assert len(urls) == len(locations)
 files = {base+('' if f.name=='index.html' else f.stem):f for f in Path('.').glob('*.html')}
 assert urls == files.keys(), urls.symmetric_difference(files)
+github = 'https://github.com/AiraSilicon'
+repos = {github+'/'+name for name in ('rtl-verification','fpga-prototyping','embedded-firmware','silicon-validation')}
 titles, descriptions, links = set(), set(), {}
 for url, file in files.items():
     html = file.read_text()
@@ -51,7 +53,15 @@ for url, file in files.items():
     profile = 'https://www.linkedin.com/company/airasilicon/'
     org = next(node for node in graph if node['@type']=='Organization')
     assert org['email'] == 'contact@airasilicon.in', file
-    assert profile in org['sameAs'], file
+    assert {profile,github} <= set(org['sameAs']), file
+    assert f'href="{github}"' in html.split('<footer>')[1], file
+    main = html.split('<main id="content">')[1].split('</main>')[0]
+    if file.stem in ('about','insights'):
+        assert f'href="{github}"' in main, file
+    if file.stem=='insights':
+        assert all(f'href="{repo}"' in main for repo in repos), file
+    if file.stem=='ready-valid-stalls':
+        assert f'href="{github}/rtl-verification/blob/main/handshake.py"' in main, file
     assert f'href="{profile}"' in html.split('<footer>')[1], file
     if file.stem.startswith('careers-'):
         role=file.stem.removeprefix('careers-')
@@ -175,7 +185,7 @@ for guide in ('llms.txt', 'home.md'):
     text = Path(guide).read_text()
     assert 'mailto:contact@airasilicon.in' in text
     destinations = set(re.findall(r'\]\((https://[^)]+)\)', text))
-    assert destinations <= urls, destinations - urls
+    assert destinations - urls == repos | {github}, (guide, destinations - urls)
     for slug in ('capabilities', 'insights', 'contact', 'careers'):
         assert base + slug in destinations, (guide, slug)
 card = json.loads(Path('.well-known/mcp/server-card.json').read_text())

@@ -6,6 +6,7 @@
 
 - [Homepage](https://www.airasilicon.in/)
 - [About AiraSilicon](https://www.airasilicon.in/about)
+- [AiraSilicon on GitHub](https://github.com/AiraSilicon)
 - [Engagement models](https://www.airasilicon.in/solutions)
 - [Contact the engineering team](https://www.airasilicon.in/contact) or email [contact@airasilicon.in](mailto:contact@airasilicon.in).
 - [Careers and current openings](https://www.airasilicon.in/careers)
@@ -25,3 +26,10 @@
 - [Board bring-up and cold-start failures](https://www.airasilicon.in/bring-up-log) — A board boots after a warm reset but intermittently fails from power-off. Power sequencing, reset timing and boot traffic can narrow the fault before firmware logs begin.
 - [Ready/valid monitoring under backpressure](https://www.airasilicon.in/ready-valid-stalls) — Run a Python experiment with 256 ready patterns to see when a transaction monitor duplicates transfers or drops identical words.
 - [Boot latency from power-on to service readiness](https://www.airasilicon.in/boot-time-measurement) — A faster boot banner can conceal a slower product start. Measuring the first successful service request shows where startup time goes and what the user experiences.
+
+## Runnable engineering examples
+
+- [Check a ready/valid monitor](https://github.com/AiraSilicon/rtl-verification) — Run SystemVerilog assertions across 256 backpressure patterns and compare two Python monitors.
+- [Trace an FPGA interrupt](https://github.com/AiraSilicon/fpga-prototyping) — Simulate an interrupt while masked and test what happens when a new event coincides with a clear.
+- [Test a sensor driver in C](https://github.com/AiraSilicon/embedded-firmware) — Use a simulated peripheral to check whether a sample arriving on the last allowed poll is accepted.
+- [Measure boot latency with Python](https://github.com/AiraSilicon/silicon-validation) — Compare synthetic boot captures and report timeouts separately from successful runs.

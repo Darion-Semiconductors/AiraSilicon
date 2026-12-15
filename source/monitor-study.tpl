@@ -29,5 +29,6 @@
 <details><summary>Run the experiment in Python 3</summary>
 <p>Save the code as handshake.py and run <code>python3 handshake.py</code>. The output lists the sequence count and the two mismatch counts in table order.</p>
 <pre tabindex="0" aria-label="Python experiment source"><code>@source</code></pre></details>
+<a class="resource-link" href="@github/rtl-verification/blob/main/handshake.py">View the Python source on GitHub ↗</a>
 </div>
 </section>

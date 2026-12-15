@@ -178,6 +178,7 @@
 <h3>We help engineering teams make hardware and software work together.</h3>
 <p>A design can pass simulation and still behave differently when firmware runs on a board. Our engineers follow a problem across those boundaries, comparing the design specification with simulation results, firmware logs and measurements from the lab.</p>
 <p>We can take responsibility for a specific milestone or join your team across multiple releases. In either case, we document what we tested, what we learned and what still needs attention.</p>
+<a class="resource-link" href="@github">Explore AiraSilicon’s engineering examples on GitHub ↗</a>
 <details id="leadership">
 <summary>Technical Leadership Team</summary>
 <p>The founder leads client discussions and agrees on project scope, equipment needs and delivery responsibilities.</p>
@@ -387,6 +388,7 @@ Telangana 500081, India</p>
 </div>
 <div class="footer-contact">
 <a class="location-link" href="/contact#location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>T-Works, Hyderabad, India</a>
+<a class="resource-link" href="@github">GitHub <span aria-hidden="true">↗</span></a>
 <a class="linkedin" href="@linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
 </div>
 <details id="msa">

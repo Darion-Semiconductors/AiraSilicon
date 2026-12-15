@@ -213,8 +213,8 @@ section{overflow-wrap:anywhere}
 .company-overview p{margin:0 0 10px}
 
 .footer-contact{display:flex;align-items:center;flex-wrap:wrap;gap:0 28px}
-.linkedin{min-height:44px;gap:6px}
-.linkedin span{font:18px Arial}
+.linkedin,.resource-link{min-height:44px;gap:6px}
+.linkedin span,.resource-link span{font:18px Arial}
 .skip{position:fixed;top:8px;left:8px;z-index:5;padding:12px;background:white;transform:translateY(-150%)}
 .skip:focus{transform:none}
 .byline{margin:0;padding:16px var(--edge);font-size:14px;border-bottom:var(--line)}

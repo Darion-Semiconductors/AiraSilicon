@@ -1,102 +1,102 @@
 {
   "https://www.airasilicon.in/": {
-    "hash": "8d5c7785002cd95ba080966adaa97902d179cf6b36b992cfa195d35a36eb3251",
+    "hash": "061780589af4fc7e87180e9e222ac96568e1d3b9c2c11082269711d7566231cf",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/capabilities": {
-    "hash": "02a8a3a5dca2dfaa67689746a172355fba6117038e12c4af659b15627b0eb1e6",
+    "hash": "81818b4938e5727089636e17dd9538e2bf2799341376e554c83ab6e5c5fb335f",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/insights": {
-    "hash": "b37cec93822858f49787f704398c797ee7652fb0a50f6dcae145bbe259c33eb1",
+    "hash": "72b9a95c3a07205a13fb205f5388dcfab7329ff063742e336700e39b56684693",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/fpga": {
-    "hash": "01fcdafc767ca385a5421f4fd772ed47f61f184091a42e887ab9d84e9f900cdd",
+    "hash": "c8bf01fb3c423b1dcfa20cbd5bba966a222a1f278ae9b6e1d0bdd5f229a32d5f",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/rtl": {
-    "hash": "7a967183f60b4aa0deab668a21e2bea857dd39783c860d75924959089ff5937f",
+    "hash": "06dfb93030e4642ab935bc6b275bb7dfb26d1ba878d4201fa21914fc87431382",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/lab": {
-    "hash": "9546f9f726198bf756b67f9fbb308f623e01cb2a85239b32f987ac20d563c03f",
+    "hash": "02dd68ea9af49b257c43d45e12d63c70eb7b51b85166b5222a3829e0447b3241",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/teams": {
-    "hash": "f66e83f76d03b4edb0bc6881a3ea3617d1f405bbfb5e6cffa864aef3f7b74721",
+    "hash": "7d235a2a95aa5c9e7d46cf09381006775c60bfc4e3dcaeb46f27ffe470fe337a",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/firmware": {
-    "hash": "f9e82533261fb9daaed6e1535c5f27a012b71f5601c8195fefe20ea20808224b",
+    "hash": "7365ad5ec01a474d8602447f5793877f72b937bf29b66e39ef6422021b841b60",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/prototype-plan": {
-    "hash": "89d38a8e09461eb1b7c989ae471a912663546d432730ae808d9b239ae3523f3d",
+    "hash": "b84381ed289dd8599ed22ef48fec5900dd51a69a2df8afd952cdd0cb2a56b01b",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/coverage-review": {
-    "hash": "ed718a741bfc4b0278b8789e7cf3e6ef80d0e1be6237313388234053c89615c9",
+    "hash": "ce7ec02abd4a808fae793f873ed97adfccbf7fa431e69914ead6b9a14eaef105",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/bring-up-log": {
-    "hash": "c670a371f93073d08f4cb0f2c416dd1f12ea497cec5c16cffcc084ddd63c5191",
+    "hash": "93f4af82c0c871afcbd445047c111705e8d6fe0ec22030667d6b136577ca2173",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/solutions": {
-    "hash": "3daab5216123bfd931724dd7dcb6a1c485ce8a2dcb00c8238a36e0b3fec93499",
+    "hash": "f62e48b821868c73232e15c1972f166b11fb267e4bd57a8f04c092da787510d9",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/about": {
-    "hash": "b5b76730dd784c00332d7ce53da1ec230cc6ca3e17de1cdbd71781d825d6dd83",
+    "hash": "804948f5b8499fba62065ba3bc3f0a1a96b91c6d710ea34698dd03e20f7c7de0",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/careers-fpga-verification": {
-    "hash": "fc0d53cb50e5835f8f306e323b39d100ac97b869ef6ca8f55f6a6da7393dc132",
+    "hash": "2c07639177214f264e098b1ab9f15e5bc8ce13cbf19ae2819c7656d946897719",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/careers-post-silicon-validation": {
-    "hash": "642ab7cc29b0655c964634065947f96bb32a1afd5d88c214ff6e75a302d36a82",
+    "hash": "45bee20a3150ed9f2b7ac0852d46ea69c6366064035ee32651122debf4532ed6",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/careers-embedded-firmware-test": {
-    "hash": "4c2fc1475367776d66239a3a360a7e782e57a237159ee74c99a0cfaf94a7a7ca",
+    "hash": "0474e08a8614cefd67814b65914b46adb8109e4ef185b096e04b4a1ec7fe96dd",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/careers-graduate-silicon-verification": {
-    "hash": "df9454730daa3049f17ebf24276c02f7149d066f11b453033c7a2298bf9e8cc9",
+    "hash": "bf49aae480688fd4024336e17909606096d399ff7536efa97824769148caf56e",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/careers": {
-    "hash": "0acda40c318e396c2fe5780087fb72fdb90636a06945e6f7519d4942b8d48717",
+    "hash": "2f68726521cc4d1b624a40caca16cc5bdb5a7a30fb421dcb0ac8bae7762a8675",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/contact": {
-    "hash": "7755cafeb49ebec9587ebc8e945b88449128095a6209b413831abc0a7a337f0f",
+    "hash": "43a71e35d4553ca9f74a91eb688437c86d034b0b0cf2060fe44aeeb4a2decc47",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/life-at-airasilicon": {
-    "hash": "d8c6c7f37df40503d7278b910777b6109c67de9bc69dfebe672769685e5025d5",
+    "hash": "b6e6bc63b09889f40aae5496c6f339048ae47afe8e6c9319a61fbbab22801f69",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/womens-accommodation": {
-    "hash": "168f1ed15d64eb446b38a8776ffe382033cc054e59361298600d17178c9af2a8",
+    "hash": "07a8df8ff0c42d453db59a8d810c7ee89d00f1db8b50604a8db9dc1de9672c41",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/shecare": {
-    "hash": "3caebf2b7db0f4322011be82fb7debe928d56ea3c309e43b65fe50aaebedab9e",
+    "hash": "39d3b6bc69e69947a18c34f810a72950b1a1aec4ef7d7f93e735fb86934e0281",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/ready-valid-stalls": {
-    "hash": "4a760dcb2abfef65ccff298ceaca5c81ede0fd6fe437a3e72c4bf761439ac34e",
+    "hash": "00f02bb2dfae6a7ef199d6a780d79f57aa44862ba3db577443dbff69cdb9a696",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/boot-time-measurement": {
-    "hash": "f8f1105d6cceb4352dd6e704e7b8f48f016beecb7ab2a7a8b873412761f6402a",
+    "hash": "e2b1ebe0ee67c1dd3ccbd781c13140fec4c78813fe23f7833769c45f70d87874",
     "lastmod": "2026-12-16"
   },
   "https://www.airasilicon.in/masters-sponsorship": {
-    "hash": "7c7c0ac5c31ccdad70ed74002e7567c5ec4cd9fe26467e84a811d79bc704df50",
+    "hash": "b05609172e54ac366519e3995b72bc90dbada7a872cb704c529ca2bcb5eadd06",
     "lastmod": "2026-12-16"
   }
 }
