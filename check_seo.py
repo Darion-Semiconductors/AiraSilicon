@@ -48,6 +48,11 @@ for url, file in files.items():
     org = next(node for node in graph if node['@type']=='Organization')
     assert profile in org['sameAs'], file
     assert f'href="{profile}"' in html.split('<footer>')[1], file
+    if file.stem.startswith('careers-'):
+        role=file.stem.removeprefix('careers-')
+        assert f'href="https://hiring.airasilicon.in/application?role={role}"' in html, file
+    if file.stem=='careers':
+        assert 'href="https://hiring.airasilicon.in/track"' in html
     if file.stem in ('contact', 'careers'):
         assert f'href="{profile}"' in html.split('<main id="content">')[1].split('</main>')[0], file
     current = next(item for item in graph if item['@id']==url+'#page')
@@ -63,6 +68,7 @@ for url, file in files.items():
         for entry in entries:
             assert entry['url'] in urls and f'href="{urlsplit(entry["url"]).path}"' in html.split('<main id="content">')[1].split('</main>')[0]
     if entity.get('@type')=='TechArticle':
+        assert f'datetime="{entity["dateModified"]}"' in html, file
         assert entity['headline'] == one('<h1>(.*?)</h1>'), file
         assert entity['url'] == url and entity['description'] == desc, file
         assert 'associatedMedia' not in entity and '#worksheet' not in html, file

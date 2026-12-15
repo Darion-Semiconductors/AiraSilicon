@@ -64,15 +64,44 @@ function reveal() {
 }
 window.onhashchange = reveal
 reveal()
-const email = document.querySelector('#email')
-if (email) {
-email.oninput = () => email.setCustomValidity(/@(gmail|hotmail|yahoo|outlook|icloud|protonmail|live)\./i.test(email.value) ? 'Enter your business email address.' : '')
-document.querySelector('form').onsubmit = e => {
-  e.preventDefault()
-  const body = Array.from(new FormData(e.target), ([k,v]) => k + ': ' + v).join('\n')
-  location.href = 'mailto:contact@airasilicon.in?subject=' + encodeURIComponent(scope.value) + '&body=' + encodeURIComponent(body)
-  e.target.querySelector('p').textContent = 'If your email app didn’t open, send your inquiry to contact@airasilicon.in.'
-}
+const inquiry = document.querySelector('#project')
+if (inquiry && scope) {
+  const status = inquiry.querySelector('[role="status"]')
+  const manual = inquiry.querySelector('#manual-copy')
+  const copy = inquiry.querySelector('#copy-inquiry')
+  const recipient = 'contact@airasilicon.in'
+  const body = () => Array.from(new FormData(inquiry), ([key, value]) => key + ': ' + value.trim()).join('\n')
+  inquiry.addEventListener('input', () => {
+    manual.hidden = true
+    manual.querySelector('textarea').value = ''
+    status.textContent = 'Review your inquiry before sending it.'
+  })
+  inquiry.onsubmit = event => {
+    event.preventDefault()
+    const url = 'mailto:' + recipient + '?subject=' + encodeURIComponent(scope.value) + '&body=' + encodeURIComponent(body())
+    if (url.length > 1900) {
+      status.textContent = 'This draft may be too long for an email link. Use Copy inquiry and send it to ' + recipient + '.'
+      return
+    }
+    status.textContent = 'Send the draft in your email app. If it didn’t open, use Copy inquiry and email ' + recipient + '.'
+    location.href = url
+  }
+  copy.onclick = async () => {
+    if (!inquiry.reportValidity()) return
+    const message = body()
+    try {
+      await navigator.clipboard.writeText(message)
+      status.textContent = 'Inquiry copied. Paste it into an email to ' + recipient + ' and send it.'
+    } catch {
+      manual.hidden = false
+      const text = manual.querySelector('textarea')
+      text.value = message
+      text.focus()
+      text.select()
+      status.textContent = 'Copy the selected text and send it to ' + recipient + '.'
+    }
+  }
+  inquiry.querySelector('button[type="submit"]').disabled = copy.disabled = false
 }
 
 // Preserve bookmarks from the original single-page site.

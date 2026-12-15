@@ -98,6 +98,7 @@ def metadata(slug,title,description,url,group):
         current['mainEntity']={'@type':'TechArticle','headline':title,'description':description,'publisher':{'@id':org['@id']},'url':url}
         current['mainEntity']['mainEntityOfPage']={'@id':current['@id']}
         current['mainEntity']['author']={'@id':org['@id']}
+        current['mainEntity']['dateModified']=article_update
     if slug!='index':
         trail=[('Home',base)]
         if group:
@@ -222,10 +223,25 @@ articles = [
         ('Release comparison', 'Keep cold starts and warm resets in separate populations. Report the build, board revision, network conditions, polling interval and number of attempts alongside the latency distribution. Include timeouts in the failure count so a build that fails on its slowest starts cannot appear faster simply because those runs disappeared.')])
 ]
 
+article_update = '2026-12-15'
+handoffs = {
+    'fpga': ('Driver handoff note', 'The driver reads the device ID and receives a completion interrupt. The memory model responds immediately. Release this build for register and interrupt tests. Keep timeout testing open until the model can delay a response.'),
+    'rtl': ('Coverage review decision', 'A test issues two reads, but the first response arrives before the second request is accepted. Leave the coverage gap open. Rerun with a delayed response and check that both reads are outstanding when the timeout occurs.'),
+    'lab': ('Cold-start finding', 'Reset releases 4 ms after power good on a passing boot and 3 ms before it on a failed boot. Capture the individual supply rails before deciding whether to change the reset circuit.'),
+    'teams': ('Weekly engineering handoff', 'Firmware reaches its startup banner earlier, but the first service response arrives later. The firmware owner will log network readiness. The validation owner will repeat the run with a shorter polling interval before the release review.')
+}
+article_checks = {
+    'prototype-plan': 'Ask the firmware lead which driver paths still depend on behaviour the prototype cannot reproduce.',
+    'coverage-review': 'Ask the verification lead to trace one open bin back to a requirement, an observed transaction and a decision owner.',
+    'bring-up-log': 'Ask the board designer to compare the measured sequence with the required voltage and clock limits for this device revision.',
+    'ready-valid-stalls': 'Ask the interface owner which clock edge commits a transfer and when the payload must remain stable.',
+    'boot-time-measurement': 'Ask the product owner which service must be usable and what timing resolution the acceptance test needs.'
+}
 catalog=''.join(item(*s[:3]) for s in services)
 library=''.join(item(*g[:3]) for g in articles)
 home=template.split('<main>')[1].split('<section id="capabilities">')[0]
 home+= '<div id="capabilities">'+split('How we support your engineering team',catalog,'Capabilities')+'</div>'
+home+=split('Why did one board boot and the other stall?',item('bring-up-log#trace','Compare two cold-start traces','See how the order of reset and power good changes the next measurement.'),'Illustrative lab report')
 home+=split('Engineering insights',library,'Technical articles')+split('Work with us',item('solutions','Plan an engagement','Compare milestone delivery and dedicated teams.')+item('about','About AiraSilicon','See how our hardware and firmware engineers work together.')+item('careers','Careers','Explore open engineering roles.'))
 page('index','AiraSilicon',company,home)
 def landing(slug,title,desc,content):
@@ -238,16 +254,22 @@ for i,(slug,title,desc,question,example,inputs) in enumerate(services):
     body=hero('Service',title,desc,cta(i),'Capabilities',photo=slug if slug=='teams' else None)
     body+=split(question,f'<p>{example}</p>','Illustrative scenario')
     body+=split('Scope of work',re.search('<ul>.*?</ul>',source,re.S)[0]+f'<h3>What you receive</h3><p>{output}</p>')
+    heading,decision=handoffs[slug]
+    evidence=['prototype-plan','coverage-review','bring-up-log#trace','boot-time-measurement'][i]
+    body+=split(heading,f'<p>{decision}</p><a href="/{evidence}">Examine the engineering example →</a>','Illustrative deliverable')
     body+=split('Start a conversation',f'<p>Include these details in your inquiry.</p><p>{inputs}</p>'+cta(i))
     related = [2,0,3,1][i]
-    resource = item(*articles[i][:3]) if i<3 else item('solutions','Engagement models','Plan responsibilities and delivery milestones.')
+    resource = item('solutions','Engagement models','Plan responsibilities and delivery milestones.') if i<3 else item('insights','Engineering articles','See examples of technical decisions across disciplines.')
     body+=split('Explore further',resource+item(*services[related][:3]))
     page(slug,title,desc,body,'capabilities')
 def publish_article(slug,title,desc,i,sections):
     body=hero('Technical article',title,desc,parent='Insights')
-    body+='<p class="byline">By AiraSilicon</p>'
+    body+=f'<p class="byline">By AiraSilicon · Updated <time datetime="{article_update}">15 December 2026</time></p>'
     for heading,copy in sections:
         body+=split(heading,f'<p>{copy}</p>')
+        if slug=='bring-up-log' and heading=='Reset releases before power-good':
+            body+=Path('source/cold-start.tpl').read_text()
+    body+=split('Question for the review',f'<p>{article_checks[slug]}</p>')
     related = next(a for a in articles if a[3] == i and a[0] != slug) if i else articles[2]
     body+=split('Related reading',item(*services[i][:3])+item(*related[:3]))
     page(slug,title,desc,'<article>'+body+'</article>','insights')
@@ -259,11 +281,12 @@ split('Milestone delivery','<p>Choose this model when you can define a testable 
 split('Dedicated team','<p>Choose this model when multiple releases share a changing backlog. Your technical lead sets priorities and our engineers track progress, blockers and test results in your team’s tools.</p>'+item(*services[3][:3]))+
 split('Kickoff and review','<ol><li>Describe the next engineering decision and its deadline.</li><li>Agree on confidentiality, access boundaries, deliverables and ownership before sharing design files.</li><li>Review the first test evidence together and agree on the next milestone.</li></ol>'+cta()))
 about=block('section',' id="about"')
-landing('about','About AiraSilicon','Based in India, AiraSilicon works with product teams from the first digital designs through firmware integration and testing on physical hardware.',about+split('How we work',item('solutions','Client partnerships','See how we organize a project and define ownership.')+item('careers','Join the team','Explore engineering roles.')))
+landing('about','About AiraSilicon','Based in India, AiraSilicon works with product teams from the first digital designs through firmware integration and testing on physical hardware.',about+split('What goes into a technical review?', '<p>For a startup failure, a validation engineer records the board revision, firmware build and measured signals. A design reviewer checks the sequence against the device requirements. The handoff identifies the next measurement and who will make the release decision.</p>'+item('bring-up-log#trace','Read an illustrative lab report','Compare the evidence from a passing and a failed cold start.'))+split('How we work',item('solutions','Client partnerships','See how we organize a project and define ownership.')+item('careers','Join the team','Explore engineering roles.')))
 jobs=block('section',' id="careers"').replace('Build Real Hardware With Us.','Open engineering roles')
 # Keep the original fragment IDs for previously shared links.
 def role_page(match):
     anchor,name,intro,body,apply,email=match.groups()
+    assert apply == 'https://hiring.airasilicon.in/application?role='+anchor, anchor
     slug='careers-'+anchor
     parts=re.findall(r'<h3>(.*?)</h3>(.*?)(?=<h3>|$)',body,re.S)
     assert len(parts)>=5
@@ -290,7 +313,7 @@ jobs,n_roles=re.subn(r'<details id="([^"]+)">\s*<summary>(.*?)</summary>\s*<p>(.
 assert n_roles==4
 careers_title = 'Careers at AiraSilicon'
 careers_intro = 'Explore our graduate trainee role in silicon verification and openings in FPGA verification, post-silicon validation and embedded firmware.'
-careers_nav = '<div class="actions"><a class="cta" href="#careers">View open roles ↓</a><a id="life" href="/life-at-airasilicon">Life at AiraSilicon →</a></div>'
+careers_nav = '<div class="actions"><a class="cta" href="#careers">View open roles ↓</a><a href="https://hiring.airasilicon.in/track">My applications ↗</a><a id="life" href="/life-at-airasilicon">Life at AiraSilicon →</a></div>'
 careers_body = hero('Open positions',careers_title,careers_intro,careers_nav,photo='careers')+jobs
 careers_body += split('Learning and support',
     item('masters-sponsorship','Proposed master’s sponsorship','See how full-time engineers could combine work with postgraduate study.')+

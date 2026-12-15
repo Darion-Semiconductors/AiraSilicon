@@ -252,7 +252,7 @@
 <h3>What to share when applying</h3>
 <p>Describe a design you verified and one failure you investigated personally. Explain how you chose the test, which signal first contradicted your expectation and how you checked the correction. A small public testbench, annotated waveform or timing analysis can illustrate your contribution. Keep proprietary RTL, customer names and internal reports out of your submission.</p>
 </div>
-<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=0">Apply online ↗</a>
+<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=fpga-verification">Apply online ↗</a>
 <a href="mailto:careers@airasilicon.in?subject=FPGA%20Verification%20Engineer">Apply by email ↗</a></div>
 </details>
 <details id="post-silicon-validation">
@@ -271,7 +271,7 @@
 <h3>What to share when applying</h3>
 <p>Choose a lab investigation you can discuss publicly. Describe the symptom, the equipment you used, the control experiment and the outcome. Include a short script, chart or annotated trace if it helps explain a decision you made. Tell us what you ruled out and what you would investigate next if the failure returned.</p>
 </div>
-<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=1">Apply online ↗</a>
+<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=post-silicon-validation">Apply online ↗</a>
 <a href="mailto:careers@airasilicon.in?subject=Post-Silicon%20Validation%20Engineer">Apply by email ↗</a></div>
 </details>
 <details id="embedded-firmware-test">
@@ -290,7 +290,7 @@
 <h3>What to share when applying</h3>
 <p>Walk us through a driver or embedded test you built. Explain the interface, a failure you could reproduce and how you verified your change on hardware. A small code sample, public repository or test report is welcome. If the work is confidential, use a simplified example and identify the parts you implemented yourself.</p>
 </div>
-<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=2">Apply online ↗</a>
+<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=embedded-firmware-test">Apply online ↗</a>
 <a href="mailto:careers@airasilicon.in?subject=Embedded%20Firmware%20%26%20Test%20Engineer">Apply by email ↗</a></div>
 </details>
 <details id="graduate-silicon-verification">
@@ -309,7 +309,7 @@
 <h3>What to share when applying</h3>
 <p>Choose a lab exercise, academic project or personal design. Tell us what the circuit was meant to do, how you checked it and what you learned from a result that surprised you. You can include a simple timing diagram, a public repository or a short description of a test case you would add next.</p>
 </div>
-<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=3">Apply online ↗</a>
+<div class="actions"><a class="cta" href="https://hiring.airasilicon.in/application?role=graduate-silicon-verification">Apply online ↗</a>
 <a href="mailto:careers@airasilicon.in?subject=Graduate%20Engineer%20Trainee%20in%20Silicon%20Verification">Apply by email ↗</a></div>
 </details>
 <p>For help with an application, email <a href="mailto:careers@airasilicon.in">careers@airasilicon.in</a> and include the role title.</p>
@@ -340,7 +340,7 @@ Telangana 500081, India</p>
 <form>
 <label>Full Name<input required name="Full Name" type="text" pattern=".*\S.*">
 </label>
-<label>Corporate Email<input required name="Corporate Email" type="email" id="email" pattern=".+@.+[.].+">
+<label>Email<input required name="Email" type="email" id="email" autocomplete="email" pattern=".+@.+[.].+">
 </label>
 <label>Company / Entity<input required name="Company / Entity" type="text" pattern=".*\S.*">
 </label>
@@ -355,9 +355,13 @@ Telangana 500081, India</p>
 <label>Project Specifications<textarea rows="4" name="Project" placeholder="Project goals, current challenges and target timeline">
 </textarea>
 </label>
-<button class="cta">Create email draft <i>↗</i>
-</button>
-<p role="status">Review and send the draft in your email app.</p>
+<div class="actions">
+<button class="cta" type="submit" disabled>Create email draft <i>↗</i></button>
+<button type="button" id="copy-inquiry" disabled>Copy inquiry</button>
+</div>
+<p role="status">Review and send the draft in your email app, or copy your inquiry into webmail.</p>
+<label hidden id="manual-copy">Select and copy your inquiry<textarea rows="8" readonly></textarea></label>
+<noscript>Email your inquiry directly to contact@airasilicon.in.</noscript>
 </form>
 </section>
 </main>
@@ -404,7 +408,7 @@ Telangana 500081, India</p>
 <div><h3>Website visits</h3>
 <p>This site uses locally hosted fonts and images. The pages contain no advertising pixels or analytics scripts. Our hosting provider, Vercel, receives browser requests to deliver the site.</p></div>
 <div><h3>Project inquiries</h3>
-<p>Creating a draft passes your name, business email, company, selected service and project notes to your email app. The website does not save these entries. Review the draft before sending it.</p></div>
+<p>Creating a draft passes your name, email address, company, selected service and project notes to your email app. The website does not save these entries. Copy inquiry puts the same details on your device’s clipboard. Review the message before sending it.</p></div>
 <div><h3>Job applications</h3>
 <p>You can apply online or by email. The hiring portal uses email verification and stores application records. Hiring staff can also register applications received by email. Leave out confidential project material.</p>
 <p><a href="https://hiring.airasilicon.in/privacy">Read the applicant privacy notice →</a></p>

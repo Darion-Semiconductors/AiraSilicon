@@ -2,8 +2,8 @@
 <div>
 <div class="crumb"><a href="/careers">Careers</a> / <a href="/life-at-airasilicon">Life at AiraSilicon</a></div>
 <h1>Master’s sponsorship</h1>
-<p class="care-lead">Study for a master’s in engineering while keeping your full-time role and salary.</p>
-<p><strong>Proposed programme · Applications have not opened.</strong> AiraSilicon is considering tuition support, paid study leave and technical mentoring for employees. Funding, eligibility and start dates are under review.</p>
+<p class="care-lead">AiraSilicon is considering a programme that would let engineers pursue a master’s while keeping their full-time role and salary.</p>
+<p><strong>Proposed programme · Applications have not opened.</strong> The proposal includes tuition support, paid study leave and technical mentoring. Funding, eligibility and start dates are under review.</p>
 <div class="actions"><a class="cta" href="#eligibility">Explore the proposal ↓</a><a href="#prepare">How to prepare ↓</a></div>
 </div>
 @workshop

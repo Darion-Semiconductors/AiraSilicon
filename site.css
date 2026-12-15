@@ -291,3 +291,16 @@ section p a[href*="#worksheet"]{display:inline;font:inherit;text-decoration:unde
 .stay p a{font:inherit}
 @media(max-width:800px){.stay aside nav{margin-block:14px}.stay aside nav a{padding:9px 0}}
 .care .priority-render{margin:20px 0 26px}.care #priority-card{scroll-margin-top:24px}
+
+#project [hidden]{display:none}
+#project .actions{flex-wrap:wrap;gap:12px 24px}
+#project .actions button{min-height:44px;margin:0}
+#copy-inquiry,.stay article p a{text-decoration:underline;text-underline-offset:.18em}
+.stay article p a{display:inline;overflow-wrap:anywhere}
+#project [role="status"]{overflow-wrap:anywhere}
+
+.trace{border-collapse:collapse;width:100%;table-layout:fixed;font-size:clamp(14px,1vw,17px);line-height:1.45}
+.trace caption{text-align:left;font:600 20px Space;margin-bottom:16px}
+.trace th,.trace td{text-align:left;vertical-align:top;padding:12px 6px;border-bottom:var(--line);overflow-wrap:anywhere}
+.trace th:first-child{width:38%}
+.trace thead{color:var(--blue)}
